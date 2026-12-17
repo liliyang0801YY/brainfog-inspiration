@@ -5,14 +5,15 @@
     "categories": [
       {
         "key": "B",
-        "label": "Web / B 端",
+        "label": "B 端",
         "groups": [
           {
             "name": "高校与教育",
             "children": [
+              "门户端",
               "教师端",
               "学生端",
-              "管理后台"
+              "管理端"
             ]
           },
           {

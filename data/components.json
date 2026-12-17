@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-17",
+  "tip": "以下组件库均为开源、可免费商用，并有 Figma 设计资源可复用。Figma 社区链接对自动检测返回 403（Figma 限制爬虫访问），人工在浏览器中可正常打开。",
+  "groups": [
+    "B 端 / Web 后台",
+    "移动端 / 小程序"
+  ],
+  "items": [
+    {
+      "id": "antd",
+      "name": "Ant Design 5",
+      "group": "B 端 / Web 后台",
+      "ends": [
+        "B 端 Web"
+      ],
+      "style": "企业级、稳重规范，组件覆盖最全",
+      "license": "MIT 免费商用",
+      "highlights": [
+        "Design Token 主题定制",
+        "暗色算法",
+        "图表 / 表格等后台组件齐全"
+      ],
+      "docs": "https://ant.design/",
+      "figma": "https://www.figma.com/community/file/831698976089873405",
+      "figmaLabel": "Ant Design Open Source（Figma 社区）"
+    },
+    {
+      "id": "semi",
+      "name": "Semi Design（字节）",
+      "group": "B 端 / Web 后台",
+      "ends": [
+        "B 端 Web"
+      ],
+      "style": "现代简洁，主题可深度定制",
+      "license": "MIT 免费商用",
+      "highlights": [
+        "Design Token / DSM 主题",
+        "暗色模式",
+        "设计转代码插件"
+      ],
+      "docs": "https://semi.design/",
+      "figma": "https://www.figma.com/@semi",
+      "figmaLabel": "Semi Design 官方 Figma 主页"
+    },
+    {
+      "id": "arco",
+      "name": "Arco Design（字节）",
+      "group": "B 端 / Web 后台",
+      "ends": [
+        "B 端 Web"
+      ],
+      "style": "轻盈克制，适合中后台",
+      "license": "MIT 免费商用",
+      "highlights": [
+        "样式变量体系",
+        "暗色模式",
+        "主题商店可生成主题"
+      ],
+      "docs": "https://arco.design/",
+      "figma": "https://arco.design/docs/spec/introduce",
+      "figmaLabel": "Arco 设计规范页（含 Figma 资源入口）"
+    },
+    {
+      "id": "tdesign",
+      "name": "TDesign（腾讯）",
+      "group": "B 端 / Web 后台",
+      "ends": [
+        "B 端 Web"
+      ],
+      "style": "清爽统一，多技术栈一致",
+      "license": "MIT 免费商用",
+      "highlights": [
+        "Design Token",
+        "暗色模式",
+        "Vue / React / 小程序多端统一"
+      ],
+      "docs": "https://tdesign.tencent.com/",
+      "figma": "https://tdesign.tencent.com/design/resource",
+      "figmaLabel": "TDesign 设计资源页（含 Figma 资源）"
+    },
+    {
+      "id": "element-plus",
+      "name": "Element Plus",
+      "group": "B 端 / Web 后台",
+      "ends": [
+        "B 端 Web"
+      ],
+      "style": "经典后台风格，上手快",
+      "license": "MIT 免费商用",
+      "highlights": [
+        "CSS 变量主题",
+        "暗色模式",
+        "Vue 3 生态"
+      ],
+      "docs": "https://element-plus.org/",
+      "figma": "https://element-plus.org/zh-CN/guide/design.html",
+      "figmaLabel": "Element Plus 设计资源页（含 Figma 资源）"
+    },
+    {
+      "id": "shadcn",
+      "name": "shadcn/ui",
+      "group": "B 端 / Web 后台",
+      "ends": [
+        "B 端 Web",
+        "AI 产品"
+      ],
+      "style": "极简现代，适合 AI 产品与新式后台",
+      "license": "MIT 免费商用",
+      "highlights": [
+        "CSS 变量 / Token",
+        "暗色模式",
+        "组件代码可直接复制修改"
+      ],
+      "docs": "https://ui.shadcn.com/",
+      "figma": "https://ui.shadcn.com/docs/figma",
+      "figmaLabel": "shadcn/ui Figma 资源说明页"
+    },
+    {
+      "id": "vant",
+      "name": "Vant 4",
+      "group": "移动端 / 小程序",
+      "ends": [
+        "移动端",
+        "小程序"
+      ],
+      "style": "轻量移动端，电商与工具常用",
+      "license": "MIT 免费商用",
+      "highlights": [
+        "主题变量定制",
+        "暗色模式",
+        "H5 与小程序思路通用"
+      ],
+      "docs": "https://vant-ui.github.io/vant/",
+      "figma": "https://github.com/youzan/vant",
+      "figmaLabel": "Vant GitHub 仓库（README 提供设计资源）"
+    },
+    {
+      "id": "tdesign-mobile",
+      "name": "TDesign Mobile / 小程序",
+      "group": "移动端 / 小程序",
+      "ends": [
+        "移动端",
+        "小程序"
+      ],
+      "style": "与 TDesign 桌面端同一套视觉语言",
+      "license": "MIT 免费商用",
+      "highlights": [
+        "Design Token",
+        "与桌面端风格统一",
+        "移动端 / 小程序组件"
+      ],
+      "docs": "https://tdesign.tencent.com/mobile-vue/",
+      "figma": "https://tdesign.tencent.com/design/resource",
+      "figmaLabel": "TDesign 设计资源页（含 Figma 资源）"
+    }
+  ]
+}

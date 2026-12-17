@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>脑雾灵感库 · 设计参考 / 成套图标 / 产品文档</title>
-<meta name="description" content="脑雾灵感库：按 Web / B 端、移动端与平面分类的设计灵感集、成套风格图标库与产品经理和 AI 协作文档模板。">
+<meta name="description" content="脑雾灵感库：按 B 端、移动端与平面分类的设计灵感集、图标与组件资源库与产品经理和 AI 协作文档模板。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232FB597'/%3E%3Ccircle cx='12' cy='13' r='5' fill='%23FFFFFF'/%3E%3Crect x='15' y='16' width='10' height='10' rx='3' fill='%23FFC59E'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -17,7 +17,7 @@
     </a>
     <nav class="tabs" role="tablist" aria-label="主导航">
       <button class="tab" role="tab" data-tab="inspiration">灵感集</button>
-      <button class="tab" role="tab" data-tab="icons">图标库</button>
+      <button class="tab" role="tab" data-tab="icons">资源库</button>
       <button class="tab" role="tab" data-tab="docs">产品文档</button>
     </nav>
     <label class="search">
@@ -52,6 +52,7 @@
             <label class="sel"><span>页面</span><select id="page-select" aria-label="页面类型"></select></label>
             <label class="sel"><span>风格</span><select id="style-select" aria-label="视觉风格"></select></label>
             <button class="link-btn" id="insp-reset" hidden>清除筛选</button>
+            <div class="deleted-wrap" id="deleted-wrap" hidden><button class="deleted-btn" id="deleted-btn">已删 <span id="deleted-n">0</span> 条</button><div class="deleted-panel" id="deleted-panel" hidden></div></div>
           </div>
         </div>
         <div class="grid insp-grid" id="insp-grid"></div>
@@ -62,12 +63,20 @@
 
   <section id="view-icons" class="view" hidden>
     <div class="intro">
-      <h1>成套图标库</h1>
-      <p id="icon-tip">一套设计只用一套图标，避免风格混搭。</p>
+      <h1>资源库</h1>
+          </div>
+    <div class="res-tabs" id="res-tabs" role="tablist"><button role="tab" data-res="icons">Icon 图标</button><button role="tab" data-res="components">组件库</button></div>
+    <div id="res-icons">
+    <div class="filters"><div class="filter-row"><span class="filter-label">分类</span><div class="chips" id="icon-scene-chips"></div></div></div>
+    <p class="res-tip" id="icon-tip"></p>
+    <div class="result-bar"><span id="icon-count"></span></div>
+    <div class="grid icon-grid" id="icon-grid"></div>
+    <div class="empty" id="icon-empty" hidden>没有符合条件的图标库。</div>
     </div>
-    <div class="filters">
-      <div class="filter-row"><span class="filter-label">风格</span><div class="chips" id="icon-style-chips"></div></div>
-      <div class="filter-row"><span class="filter-label">场景</span><div class="chips" id="icon-scene-chips"></div></div>
+    <div id="res-components" hidden>
+    <p class="res-tip" id="comp-tip"></p>
+    <div id="comp-groups"></div>
+    <div class="empty" id="comp-empty" hidden>没有符合条件的组件库。</div>
     </div>
     <div class="result-bar"><span id="icon-count"></span></div>
     <div class="grid icon-grid" id="icon-grid"></div>
