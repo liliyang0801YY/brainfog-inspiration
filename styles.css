@@ -264,3 +264,9 @@ body{background-color:var(--bg);background-image:
 .md th{background:#F3F9F6}
 .md li.task input{accent-color:var(--accent)}
 .toast{background:#1F7F6C}
+
+/* 文档代码块：可直接复制的话术 / 模板 */
+.md .codeblock{position:relative;margin:10px 0 14px}
+.md .codeblock pre{margin:0;padding:14px 64px 14px 16px;background:#F4F8F6;border:1px solid #E1ECE7;border-radius:10px;font-family:var(--mono);font-size:12.5px;line-height:1.7;white-space:pre-wrap;word-break:break-word;color:#23332E}
+.md .code-copy{position:absolute;top:8px;right:8px;border:1px solid var(--line);background:#fff;border-radius:7px;padding:2px 10px;font-size:12px;color:var(--deep);cursor:pointer}
+.md .code-copy:hover{border-color:var(--accent-line);background:var(--accent-soft)}

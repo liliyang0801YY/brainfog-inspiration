@@ -157,6 +157,7 @@
       var h = l.match(/^(#{1,3})\s+(.*)/);
       if (h) { out.push("<h" + h[1].length + ">" + inline(h[2]) + "</h" + h[1].length + ">"); i++; continue; }
       if (/^---+\s*$/.test(l)) { out.push("<hr>"); i++; continue; }
+      if (/^\s*```/.test(l)) { var code = []; i++; while (i < lines.length && !/^\s*```/.test(lines[i])) { code.push(lines[i]); i++; } i++; out.push('<div class="codeblock"><button class="code-copy" data-copy-code>\u590d\u5236</button><pre>' + esc(code.join("\n")) + "</pre></div>"); continue; }
       if (/^>/.test(l)) { var q = []; while (i < lines.length && /^>/.test(lines[i])) { q.push("<p>" + inline(lines[i].replace(/^>\s?/, "")) + "</p>"); i++; } out.push("<blockquote>" + q.join("") + "</blockquote>"); continue; }
       if (/^\|/.test(l)) {
         var rows = []; while (i < lines.length && /^\|/.test(lines[i])) { rows.push(lines[i]); i++; }
@@ -208,6 +209,7 @@
     if (ds.doc) return openDoc(ds.doc);
     if (ds.hex) return copy(ds.hex, "已复制色值 " + ds.hex);
     if (ds.copyIcon) { var s = DATA.icons.sets.filter(function (x) { return x.id === ds.copyIcon; })[0]; return copy(iconUsage(s), "已复制 " + s.name + " 调用说明"); }
+    if (t.hasAttribute("data-copy-code")) { var pre = t.parentNode.querySelector("pre"); return copy(pre.textContent, "\u5df2\u590d\u5236\u8fd9\u6bb5\u8bdd\u672f"); }
     if (ds.copyMd) { var d = DATA.docs.docs.filter(function (x) { return x.id === ds.copyMd; })[0]; return copy(d.content, "已复制 Markdown"); }
     if (ds.copyRef) { var it = DATA.insp.items.filter(function (x) { return x.id === ds.copyRef; })[0]; return copy("参考图：" + it.title + "（" + it.subtitle + "）\n来源：" + it.sourceUrl + "\n配色：" + it.colors.join(" / ") + "\n借鉴点：\n- " + it.notes.join("\n- "), "已复制参考说明"); }
     if (t.hasAttribute("data-close")) return closeModal();

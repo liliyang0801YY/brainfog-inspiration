@@ -62,6 +62,169 @@
   },
   "items": [
     {
+      "id": "bs-lowpoly-helsinki",
+      "title": "Lowpoly Helsinki 实时交通数字孪生",
+      "subtitle": "Design Compass · 低多边形 3D 城市 + 实时电车",
+      "category": "B",
+      "subcats": [
+        "AI / 数据大屏"
+      ],
+      "platform": "Web",
+      "isFullSet": false,
+      "styles": [],
+      "colors": [
+        "#505350",
+        "#707376",
+        "#A1A49D"
+      ],
+      "notes": [
+        "低多边形 3D 城市做主视口，左上是线路和天气筛选面板，右上是选中车辆的详情卡，右下是视角控制按钮，三个浮层各管一件事。",
+        "整体用低饱和灰绿色，车辆用亮色小标签标出，适合智慧园区、交通监控类大屏参考。"
+      ],
+      "source": "Design Compass",
+      "sourceUrl": "https://designcompass.org/en/2026/12/14/low-poly-helsinki-live-transit-map/",
+      "image": "assets/inspiration/bs-lowpoly-helsinki.jpg",
+      "addedAt": "2026-12-17",
+      "tags": [
+        "数字孪生",
+        "智慧城市",
+        "实时交通",
+        "低多边形"
+      ]
+    },
+    {
+      "id": "bs-ultralight-pokhara-3d",
+      "title": "Ultralight 博卡拉 3D 飞行仿真地图",
+      "subtitle": "Awwwards 提名 · 手绘风 3D 地形交互",
+      "category": "B",
+      "subcats": [
+        "AI / 数据大屏"
+      ],
+      "platform": "Web",
+      "isFullSet": false,
+      "styles": [
+        "清新实拍"
+      ],
+      "colors": [
+        "#3E8BA1",
+        "#305F39",
+        "#889866",
+        "#EFEBDF",
+        "#A9B587"
+      ],
+      "notes": [
+        "3D 地图视口占满画面，左下角放地点信息卡（名称、坐标、海拔），右下角是视角倍率和地图风格切换，控件都贴边，不挡主体。",
+        "手绘风地形配半透明浅色卡片，比常见的深色科技风更柔和，适合虚拟仿真、教学漫游类界面。"
+      ],
+      "source": "Awwwards",
+      "sourceUrl": "https://www.awwwards.com/sites/ultralight-fly-over-pokhara",
+      "image": "assets/inspiration/bs-ultralight-pokhara-3d.jpg",
+      "addedAt": "2026-12-17",
+      "tags": [
+        "3D 交互",
+        "仿真",
+        "地图",
+        "视角切换"
+      ]
+    },
+    {
+      "id": "bs-marble-activity-monitoring",
+      "title": "Marble Imaging 卫星影像活动监测",
+      "subtitle": "Awwwards 提名 · 遥感影像 + 目标框选",
+      "category": "B",
+      "subcats": [
+        "AI / 数据大屏"
+      ],
+      "platform": "Web",
+      "isFullSet": false,
+      "styles": [
+        "极简黑白"
+      ],
+      "colors": [
+        "#222222",
+        "#E9E9E9",
+        "#6B6261",
+        "#BBB6B7"
+      ],
+      "notes": [
+        "卫星影像上用红色检测框标出目标，右侧放目标属性和小地图，检测结果和影像在同一画面里对照。",
+        "浅灰底配编号列表和底部标签切换，监控类界面显得专业、克制。"
+      ],
+      "source": "Awwwards",
+      "sourceUrl": "https://www.awwwards.com/sites/marble-imaging",
+      "image": "assets/inspiration/bs-marble-activity-monitoring.jpg",
+      "addedAt": "2026-12-17",
+      "tags": [
+        "遥感",
+        "目标检测",
+        "监控",
+        "影像"
+      ]
+    },
+    {
+      "id": "bs-marble-constellation-hud",
+      "title": "Marble Imaging 卫星星座监控 HUD",
+      "subtitle": "Awwwards 提名 · 点阵世界地图 + 时间轴",
+      "category": "B",
+      "subcats": [
+        "AI / 数据大屏"
+      ],
+      "platform": "Web",
+      "isFullSet": false,
+      "styles": [
+        "低饱和深色"
+      ],
+      "colors": [
+        "#181B24"
+      ],
+      "notes": [
+        "点阵世界地图做底，卫星轨迹和时间轴叠在上方，底部用分段导航切换卫星、频段、星座，监控信息分区清楚。",
+        "深灰蓝底配灰白点阵，只用一处红色标记当前进度，数据密度高但不刺眼。"
+      ],
+      "source": "Awwwards",
+      "sourceUrl": "https://www.awwwards.com/sites/marble-imaging",
+      "image": "assets/inspiration/bs-marble-constellation-hud.jpg",
+      "addedAt": "2026-12-17",
+      "tags": [
+        "空间监控",
+        "卫星",
+        "HUD",
+        "时间轴"
+      ]
+    },
+    {
+      "id": "bs-gokyo-terrain",
+      "title": "GOKYO 三维地形数字孪生与 HUD 面板",
+      "subtitle": "Awwwards 提名 · 真实地形 WebGL 实时渲染",
+      "category": "B",
+      "subcats": [
+        "AI / 数据大屏"
+      ],
+      "platform": "Web",
+      "isFullSet": false,
+      "styles": [
+        "低饱和深色"
+      ],
+      "colors": [
+        "#3F2A2A",
+        "#17141A"
+      ],
+      "notes": [
+        "3D 视口铺满全屏，信息面板用半透明深色浮在左侧，层级靠明暗和留白区分，不靠边框堆叠。",
+        "等高线地形配暖铜色调，只在关键点位用一点亮色，整体克制，适合做指挥舱、园区孪生大屏的配色参考。"
+      ],
+      "source": "Awwwards",
+      "sourceUrl": "https://www.awwwards.com/sites/gokyo",
+      "image": "assets/inspiration/bs-gokyo-terrain.jpg",
+      "addedAt": "2026-12-17",
+      "tags": [
+        "数字孪生",
+        "三维地形",
+        "HUD",
+        "空间可视化"
+      ]
+    },
+    {
       "id": "wx-01",
       "category": "C",
       "platform": "移动端",
