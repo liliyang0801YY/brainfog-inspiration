@@ -63,7 +63,9 @@
     var tx = DATA.insp.taxonomy, items = liveItems(), q = state.treeQ.toLowerCase();
     var segs = [{ k: "all", l: "全部" }].concat(tx.categories.map(function (c) { return { k: c.key, l: c.label }; }));
     $("#side-seg").innerHTML = segs.map(function (s) { return '<button role="tab" data-cat="' + s.k + '" class="' + (state.cat === s.k ? "active" : "") + '">' + s.l + "</button>"; }).join("");
-    var html = '<button class="tn all ' + (state.cat === "all" && !state.group ? "active" : "") + '" data-node="all">' + FOLDER + '<span class="tl">全部灵感</span><span class="tc">' + items.length + "</span></button>";
+    var catItemsAll = state.cat === "all" ? items : items.filter(function (it) { return it.category === state.cat; });
+    var allLabel = state.cat === "all" ? "全部灵感" : "全部" + (state.cat === "B" ? " " : "") + catLabel(state.cat);
+    var html = '<button class="tn all ' + (!state.group ? "active" : "") + '" data-node="all">' + FOLDER + '<span class="tl">' + esc(allLabel) + '</span><span class="tc">' + catItemsAll.length + "</span></button>";
     tx.categories.forEach(function (c) {
       if (state.cat !== "all" && c.key !== state.cat) return;
       var catItems = items.filter(function (it) { return it.category === c.key; });
@@ -134,7 +136,13 @@
     renderTree(); renderToolbar();
     var list = inspFiltered();
     $("#insp-grid").innerHTML = list.map(inspCard).join("");
-    $("#insp-count").textContent = list.length + " 套" + (list.length !== liveItems().length ? " / 共 " + liveItems().length + " 套" : "");
+    var folderTotal = liveItems().filter(function (it) {
+      if (state.cat !== "all" && it.category !== state.cat) return false;
+      if (state.group && it.group !== state.group) return false;
+      if (state.child && !inChild(it, state.child)) return false;
+      return true;
+    }).length;
+    $("#insp-count").textContent = list.length !== folderTotal ? list.length + " 套 / 共 " + folderTotal + " 套" : folderTotal + " 套";
     $("#insp-empty").hidden = list.length > 0;
     $("#insp-reset").hidden = !(state.cat !== "all" || state.group || state.page || state.style || state.q);
     renderDeletedBtn();
@@ -206,14 +214,9 @@
       return matchQ([s.name, s.nameZh, s.cats.join(" "), s.styles.join(" "), s.variants.join(" "), s.note, s.license]);
     });
   }
-  /* ---------- v5 组件画廊 ---------- */
-  var cgStyle = "antd", cgPage = 1, cgSeg = "全部", cgTab = 0, cgChip = 0, cgBuilt = false;
-  var CG_STYLES = {
-    antd:  { name: "Ant Design 稳重企业风", primary: "#1677FF", radius: "6px", font: "14px", note: "经典蓝、6px 圆角、标准 B 端信息密度" },
-    semi:  { name: "Semi / 字节清爽风", primary: "#0E9F8A", radius: "8px", font: "14px", note: "低饱和现代蓝绿、8px 圆角、柔和灰底填充" },
-    shadcn:{ name: "shadcn 极简线框风", primary: "#18181B", radius: "6px", font: "14px", note: "纯黑白极简、细边框、高对比" },
-    vant:  { name: "移动端圆润风（Vant 系）", primary: "#1989FA", radius: "16px", font: "14px", note: "12–16px 大圆角、胶囊按钮、亲和触控尺寸" }
-  };
+  /* ---------- v6 组件库：场景筛选 + 卡片目录 + 点击展开实景组件规范 ---------- */
+  var cgLib = null, cgPage = 1, cgSeg = "全部", cgTab = 0, cgChip = 0;
+  var compScene = null, compQ = "";
   var CG_SPEC = {
     btn: ["按钮高度：大 40px / 中 32px（移动端 44px）/ 小 24px", "左右内边距：大 16px / 中 12–16px / 小 8px", "按钮间距 8px；图标与文字间距 6px；图标 14–16px", "主按钮一个页面区域只放一个，次要操作用次按钮或文字按钮", "禁用态透明度约 40%，不可点击"],
     tag: ["Tag 高度 22px（小 20px），左右内边距 8px，字号 12px", "状态色：进行中=主色，已完成=绿 #16A34A，待审核=橙 #D97706，异常=红 #DC2626，草稿=灰", "数量徽章最小宽 18px、高 18px，超过 99 显示 99+", "同一列表里状态色含义保持一致，不要只靠颜色，配文字"],
@@ -225,7 +228,7 @@
     mobile: ["手机画板 375×812，左右安全边距 16px", "顶部导航栏高 44px，标题 17px 中粗", "分类胶囊高 28–32px，间距 8px", "底部 TabBar 高 50px + 底部安全区，图标 22–24px，文字 10–11px", "可点击区域不小于 44×44px"]
   };
   function cgSpec(k) { return '<button class="cg-spec-btn" data-cg-spec="' + k + '">查看规范</button><div class="cg-spec" data-cg-specbox="' + k + '" hidden><ul>' + CG_SPEC[k].map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>"; }
-  function cgBlock(k, no, title, desc, body, wide) { return '<section class="cg-block' + (wide ? " wide" : "") + '"><header class="cg-head"><div><h3><span>' + no + "</span>" + title + "</h3><p>" + desc + "</p></div>" + cgSpec(k).split("<div")[0] + "</header>" + "<div" + cgSpec(k).split("<div")[1] + '<div class="cg-body">' + body + "</div></section>"; }
+  function cgBlock(k, no, title, desc, body, wide) { var sp = cgSpec(k); return '<section class="cg-block' + (wide ? " wide" : "") + '"><header class="cg-head"><div><h3><span>' + no + "</span>" + title + "</h3><p>" + desc + "</p></div>" + sp.split("<div")[0] + "</header>" + "<div" + sp.split("<div")[1] + '<div class="cg-body">' + body + "</div></section>"; }
   var CGI = {
     search: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
     plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
@@ -283,35 +286,86 @@
       '<div class="ph-tabbar" id="cg-tabbar">' + [["⌂", "首页"], ["▤", "课程"], ["✦", "AI 助手"], ["☺", "我的"]].map(function (t, i) { return '<button data-cg-tab="' + i + '" class="' + (cgTab === i ? "active" : "") + '"><b>' + t[0] + "</b>" + t[1] + "</button>"; }).join("") + "</div></div>"));
     return b.join("");
   }
-  function cgTokens() {
-    var s = CG_STYLES[cgStyle];
-    return [["主色", s.primary, s.primary], ["圆角", s.radius, ""], ["基础字号", s.font, ""], ["栅格", "8px", ""]].map(function (t) {
-      return '<button class="cg-token" data-cg-copy="' + esc(t[1]) + '" title="点击复制">' + (t[2] ? '<i style="background:' + t[2] + '"></i>' : "") + "<span>" + t[0] + "</span><b>" + esc(t[1]) + "</b></button>";
-    }).join("");
+
+  function compLibs() { return (DATA.comps && DATA.comps.items) || []; }
+  function compById(id) { return compLibs().filter(function (x) { return x.id === id; })[0]; }
+  function cgVars(x) {
+    return "--p:" + x.primary + ";--p-soft:" + x.primarySoft + ";--r:" + x.radius + ";--rb:" + x.cardRadius + ";--btn-r:" + x.btnRadius +
+      ";--bd:" + x.border + ";--fill:" + x.fill + ";--tx:" + x.text + ";--mut:" + x.muted + ";--softbtn:" + x.secondaryBg + ";--shadow:" + x.shadow +
+      ";--ctl:" + (x.scene === "移动端" ? "36px" : x.controlHeight) + ";--fs:14px";
   }
-  function renderGalleryShell() {
-    var host = $("#comp-gallery"); if (!host) return;
-    host.innerHTML = '<div class="cg-bar"><div class="cg-styles" id="cg-styles">' + Object.keys(CG_STYLES).map(function (k) { return '<button data-cg-style="' + k + '" class="' + (k === cgStyle ? "active" : "") + '"><i class="cg-sw cg-' + k + '"></i>' + CG_STYLES[k].name + "</button>"; }).join("") +
-      '</div><div class="cg-tokens" id="cg-tokens">' + cgTokens() + '</div></div><p class="cg-note" id="cg-note">' + CG_STYLES[cgStyle].note + "。组件为站内演示，尺寸参照对应体系的常见规范，可直接点按交互。</p>" +
-      '<div class="cg-stage" id="cg-stage" data-style="' + cgStyle + '">' + cgGallery() + '</div><div class="cg-modal" id="cg-modal" hidden><div class="cg-modal-mask" data-cg-close></div><div class="cg-dialog" role="dialog"><h4>确认删除这门课程？</h4><p>删除后课程内容与学生学习记录将无法恢复，请确认操作。</p><div class="cg-dialog-act"><button class="ui-btn secondary" data-cg-close>取消</button><button class="ui-btn danger solid" data-cg-confirm>确认删除</button></div></div></div>';
-    cgBuilt = true;
+  function compFiltered() {
+    var q1 = compQ.toLowerCase(), q2 = state.q.toLowerCase();
+    return compLibs().filter(function (x) {
+      if (compScene && x.scene !== compScene) return false;
+      var hay = [x.name, x.scene, x.style, x.license, x.summary, x.group, (x.ends || []).join(" "), (x.tags || []).join(" "), (x.highlights || []).join(" ")].join(" ").toLowerCase();
+      if (q1 && hay.indexOf(q1) < 0) return false;
+      if (q2 && hay.indexOf(q2) < 0) return false;
+      return true;
+    });
   }
-  function cgSetStyle(k) {
-    cgStyle = k;
-    $("#cg-stage").dataset.style = k;
-    document.querySelectorAll("[data-cg-style]").forEach(function (b) { b.classList.toggle("active", b.dataset.cgStyle === k); });
-    $("#cg-tokens").innerHTML = cgTokens();
-    $("#cg-note").textContent = CG_STYLES[k].note + "。组件为站内演示，尺寸参照对应体系的常见规范，可直接点按交互。";
+  function compCard(x) {
+    var figLabel = /figma\.com/i.test(x.figma || "") ? "Figma" : "设计资源";
+    return '<article class="comp-dir-card" data-comp-open="' + esc(x.id) + '" tabindex="0" role="button" aria-label="查看 ' + esc(x.name) + ' 组件规范" style="' + cgVars(x) + '">' +
+      '<header class="cdc-head"><div class="cdc-title"><h3>' + esc(x.name) + '</h3><span class="cdc-scene">' + esc(x.scene) + '</span></div><span class="lic">' + esc(x.license) + "</span></header>" +
+      '<div class="cdc-preview" aria-hidden="false">' +
+        '<div class="cdc-ui"><span class="ui-btn primary">主按钮</span><span class="ui-btn secondary">次按钮</span><span class="ui-tag info"><i></i>进行中</span><span class="cdc-input">' + CGI.search + "搜索</span></div>" +
+        '<div class="cdc-tokens">' +
+          '<button class="cdc-tok" data-cg-copy="' + esc(x.primary) + '" title="点击复制主色"><i style="background:' + esc(x.primary) + '"></i>主色 ' + esc(x.primary) + "</button>" +
+          '<button class="cdc-tok" data-cg-copy="' + esc(x.radius) + '" title="点击复制圆角"><i class="rad" style="border-radius:' + esc(x.radius) + '"></i>圆角 ' + esc(x.radius) + "</button>" +
+          '<button class="cdc-tok" data-cg-copy="' + esc(x.controlHeight) + '" title="点击复制控件高度">控件 ' + esc(x.controlHeight) + "</button>" +
+        "</div></div>" +
+      '<p class="cdc-note">' + esc(x.summary) + "</p>" +
+      '<div class="cdc-tags">' + (x.tags || []).map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div>" +
+      '<footer class="cdc-actions"><button class="btn primary" data-comp-open="' + esc(x.id) + '">查看组件规范</button>' +
+        '<a class="btn" href="' + esc(x.docs) + '" target="_blank" rel="noopener">' + ICON.ext + "官网</a>" +
+        (x.figma ? '<a class="btn" href="' + esc(x.figma) + '" target="_blank" rel="noopener" title="' + esc(x.figmaLabel || "") + '">' + ICON.ext + figLabel + "</a>" : "") +
+      "</footer></article>";
   }
   function renderComponents() {
     var c = DATA.comps; if (!c) return;
-    if (!cgBuilt) renderGalleryShell();
-    $("#comp-tip").textContent = "以下为开源组件库与 Figma 资源速查，均为开源、可免费商用。";
-    var list = c.items.filter(function (x) { return matchQ([x.name, x.ends.join(" "), x.style, x.license, x.highlights.join(" "), x.group]); });
-    $("#comp-groups").innerHTML = '<div class="ref-grid">' + list.map(function (x) {
-      return '<article class="ref-item"><div class="ref-main"><strong>' + esc(x.name) + '</strong><span>' + esc(x.ends.join(" / ")) + " · " + esc(x.license) + '</span></div><div class="ref-links"><a href="' + esc(x.docs) + '" target="_blank" rel="noopener">官网</a><a href="' + esc(x.figma) + '" target="_blank" rel="noopener" title="' + esc(x.figmaLabel) + '">Figma</a></div></article>';
-    }).join("") + "</div>";
+    var scenes = c.scenes || ["全部"];
+    $("#comp-scene-chips").innerHTML = scenes.map(function (v) {
+      var n = v === "全部" ? c.items.length : c.items.filter(function (x) { return x.scene === v; }).length;
+      var cur = compScene || "全部";
+      return '<button class="chip ' + (cur === v ? "active" : "") + '" data-cscene="' + esc(v) + '">' + esc(v) + '<span class="n">' + n + "</span></button>";
+    }).join("");
+    $("#comp-tip").textContent = c.tip;
+    var list = compFiltered();
+    $("#comp-dir-grid").innerHTML = list.map(compCard).join("");
+    $("#comp-count").textContent = "共 " + list.length + " 套组件库" + (list.length !== c.items.length ? "（全部 " + c.items.length + " 套）" : "") + " · 点卡片查看该组件库的实景组件规范";
     $("#comp-empty").hidden = list.length > 0;
+  }
+  function cgTokensFor(x) {
+    return [["主色", x.primary, x.primary], ["圆角", x.radiusLabel || x.radius, ""], ["控件高度", x.controlHeight, ""], ["边框", x.border, ""], ["阴影", x.shadowLabel, ""], ["基础字号", x.font, ""]].map(function (t) {
+      return '<button class="cg-token" data-cg-copy="' + esc(t[1]) + '" title="点击复制"><i' + (t[2] ? ' style="background:' + esc(t[2]) + '"' : ' class="plain"') + "></i><span>" + t[0] + "</span><b>" + esc(t[1]) + "</b></button>";
+    }).join("");
+  }
+  var cmLastFocus = null;
+  function openCompModal(id) {
+    var x = compById(id); if (!x) return;
+    cgLib = x; cgPage = 1; cgSeg = "全部"; cgTab = 0; cgChip = 0;
+    var figLabel = /figma\.com/i.test(x.figma || "") ? "Figma" : "设计资源";
+    $("#cm-head").innerHTML = '<div class="cm-top"><div class="cm-titles"><div class="cm-title-row"><h2 id="cm-title">' + esc(x.name) + '</h2><span class="cdc-scene">' + esc(x.scene) + '</span><span class="lic">' + esc(x.license) + "</span></div>" +
+      '<p class="cm-summary">' + esc(x.summary) + "</p></div>" +
+      '<div class="cm-links"><a class="btn" href="' + esc(x.docs) + '" target="_blank" rel="noopener">' + ICON.ext + '官网</a>' +
+      (x.figma ? '<a class="btn" href="' + esc(x.figma) + '" target="_blank" rel="noopener" title="' + esc(x.figmaLabel || "") + '">' + ICON.ext + figLabel + "</a>" : "") +
+      '<button class="cm-close" data-cm-close aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>' +
+      '<div class="cm-tokens"><span class="cm-tok-label">Design Token · 点击复制</span>' + cgTokensFor(x) + "</div>";
+    $("#cm-body").innerHTML = '<p class="cg-note">以下 8 组组件按 ' + esc(x.name) + " 的主色、圆角、边框与控件尺寸渲染；组件为站内演示，尺寸参照该体系常见规范，可直接点按交互，点「查看规范」可看尺寸标注。</p>" +
+      '<div class="cg-stage" id="cg-stage" data-lib="' + esc(x.id) + '" style="' + cgVars(x) + '">' + cgGallery() + "</div>" +
+      '<div class="cg-modal" id="cg-modal" hidden style="' + cgVars(x) + '"><div class="cg-modal-mask" data-cg-close></div><div class="cg-dialog" role="dialog"><h4>确认删除这门课程？</h4><p>删除后课程内容与学生学习记录将无法恢复，请确认操作。</p><div class="cg-dialog-act"><button class="ui-btn secondary" data-cg-close>取消</button><button class="ui-btn danger solid" data-cg-confirm>确认删除</button></div></div></div>';
+    cmLastFocus = document.activeElement;
+    $("#comp-modal").hidden = false;
+    document.body.style.overflow = "hidden";
+    $("#cm-body").scrollTop = 0;
+    $(".cm-close").focus();
+  }
+  function closeCompModal() {
+    var m = $("#comp-modal"); if (!m || m.hidden) return;
+    m.hidden = true; cgLib = null;
+    document.body.style.overflow = "";
+    if (cmLastFocus && cmLastFocus.focus) cmLastFocus.focus();
   }
   function renderResources() {
     document.querySelectorAll("[data-res]").forEach(function (b) { b.classList.toggle("active", b.dataset.res === resTab); b.setAttribute("aria-selected", b.dataset.res === resTab); });
@@ -425,7 +479,8 @@
 
   /* ---------- events ---------- */
   document.addEventListener("click", function (e) {
-    var t = e.target.closest("[data-cg-style],[data-cg-spec],[data-cg-page],[data-cg-seg],[data-cg-tab],[data-cg-chip],[data-cg-toast],[data-cg-modal],[data-cg-close],[data-cg-confirm],[data-cg-reset],[data-cg-copy],[data-tab],[data-res],[data-del],[data-restore],[data-restore-all],[data-copy-del],[data-svg],#deleted-btn,[data-cat],[data-fold],[data-node],[data-group],[data-child],[data-istyle],[data-iscene],[data-id],[data-doc],[data-hex],[data-copy-icon],[data-copy-md],[data-copy-ref],[data-close],[data-gidx],[data-gstep],#gcanvas,#drawer-btn,#side-close,#side-backdrop,#insp-reset");
+    if (e.target.closest && e.target.closest(".comp-dir-card a")) return;
+    var t = e.target.closest("[data-cg-style],[data-cg-spec],[data-cg-page],[data-cg-seg],[data-cg-tab],[data-cg-chip],[data-cg-toast],[data-cg-modal],[data-cg-close],[data-cg-confirm],[data-cg-reset],[data-cg-copy],[data-cscene],[data-comp-open],[data-cm-close],[data-tab],[data-res],[data-del],[data-restore],[data-restore-all],[data-copy-del],[data-svg],#deleted-btn,[data-cat],[data-fold],[data-node],[data-group],[data-child],[data-istyle],[data-iscene],[data-id],[data-doc],[data-hex],[data-copy-icon],[data-copy-md],[data-copy-ref],[data-close],[data-gidx],[data-gstep],#gcanvas,#drawer-btn,#side-close,#side-backdrop,#insp-reset");
     if (!t) return;
     var ds = t.dataset;
     if (ds.del) { e.stopPropagation(); return deleteItem(ds.del); }
@@ -435,7 +490,9 @@
     if (t.hasAttribute("data-copy-del")) { var ids = deleted.filter(function (id) { return DATA.insp.items.some(function (x) { return x.id === id; }); }); return copy("请帮我从脑雾灵感库永久删除这几条：" + ids.join(", "), "已复制删除指令，发给 Penny 即可"); }
     if (ds.res) { resTab = ds.res; return renderResources(); }
     if (ds.svg) { var pr = ds.svg.split(":"); var st = DATA.icons.sets.filter(function (x) { return x.id === pr[0]; })[0]; var sm = st.samples[+pr[1]]; if (sm.svg) return copy(sm.svg, "已复制 " + st.name + " · " + sm.name + " 的 SVG，可直接粘贴进 Figma"); return; }
-    if (ds.cgStyle) return cgSetStyle(ds.cgStyle);
+    if (ds.cscene) { compScene = ds.cscene === "全部" ? null : ds.cscene; return renderComponents(); }
+    if (t.hasAttribute("data-cm-close")) return closeCompModal();
+    if (ds.compOpen) return openCompModal(ds.compOpen);
     if (ds.cgSpec) { var sb = document.querySelector('[data-cg-specbox="' + ds.cgSpec + '"]'); sb.hidden = !sb.hidden; t.classList.toggle("open", !sb.hidden); t.textContent = sb.hidden ? "查看规范" : "收起规范"; return; }
     if (ds.cgPage) { cgPage = +ds.cgPage; $("#cg-table").innerHTML = cgTable(); return; }
     if (ds.cgSeg) { cgSeg = ds.cgSeg; document.querySelectorAll("[data-cg-seg]").forEach(function (x) { x.classList.toggle("active", x.dataset.cgSeg === cgSeg); }); return; }
@@ -450,7 +507,7 @@
     if (ds.tab) { location.hash = ds.tab; return; }
     if (t.classList.contains("caret-btn")) { collapsed[ds.fold] = !collapsed[ds.fold]; return renderTree(); }
     if (ds.fold) { collapsed[ds.fold] = !collapsed[ds.fold]; return renderTree(); }
-    if (ds.node === "all") { state.cat = "all"; state.group = null; state.child = null; closeDrawer(); return renderInsp(); }
+    if (ds.node === "all") { state.group = null; state.child = null; closeDrawer(); return renderInsp(); }
     if (ds.cat) { state.cat = ds.cat; state.group = null; state.child = null; return renderInsp(); }
     if (ds.child) { var same = state.child === ds.child && state.group === ds.group; state.cat = ds.gcat; state.group = ds.group; state.child = same ? null : ds.child; closeDrawer(); return renderInsp(); }
     if (ds.group) { var same2 = state.group === ds.group && state.cat === ds.gcat && !state.child; state.cat = ds.gcat; state.group = same2 ? null : ds.group; state.child = null; if (same2) state.cat = "all"; closeDrawer(); return renderInsp(); }
@@ -477,8 +534,11 @@
   $("#style-select").addEventListener("change", function (e) { state.style = e.target.value || null; renderInsp(); });
   $("#tree-q").addEventListener("input", function (e) { state.treeQ = e.target.value.trim(); renderTree(); });
   $("#search").addEventListener("input", function (e) { state.q = e.target.value.trim(); render(); });
+  document.addEventListener("input", function (e) { if (e.target && e.target.id === "comp-q") { compQ = e.target.value.trim(); if (DATA.comps) renderComponents(); } });
+  document.addEventListener("keydown", function (e) { var c = e.target.closest && e.target.closest(".comp-dir-card"); if (c && e.target === c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openCompModal(c.dataset.compOpen); } });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && $("#cg-modal") && !$("#cg-modal").hidden) { $("#cg-modal").hidden = true; return; }
+    if (e.key === "Escape" && $("#comp-modal") && !$("#comp-modal").hidden) { closeCompModal(); return; }
     if (e.key === "Escape" && !$("#modal").hidden) closeModal();
     else if (e.key === "Escape") closeDrawer();
     if (gal && !$("#modal").hidden && (e.key === "ArrowLeft" || e.key === "ArrowRight") && gal.pages.length > 1) { e.preventDefault(); gstep(e.key === "ArrowLeft" ? -1 : 1); }

@@ -74,15 +74,12 @@
     <div class="empty" id="icon-empty" hidden>没有符合条件的图标库。</div>
     </div>
     <div id="res-components" hidden>
-    <div id="comp-gallery"></div>
-    <h2 class="ref-title">开源组件库与 Figma 资源速查</h2>
+    <div class="filters"><div class="filter-row"><span class="filter-label">场景</span><div class="chips" id="comp-scene-chips"></div></div></div>
     <p class="res-tip" id="comp-tip"></p>
-    <div id="comp-groups"></div>
-    <div class="empty" id="comp-empty" hidden>没有符合条件的组件库。</div>
+    <div class="result-bar comp-result-bar"><span id="comp-count"></span><label class="comp-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="comp-q" type="search" placeholder="搜索组件库名称、风格或适用场景..." autocomplete="off"></label></div>
+    <div class="comp-dir-grid" id="comp-dir-grid"></div>
+    <div class="empty" id="comp-empty" hidden>没有符合条件的组件库，换个场景或关键词试试。</div>
     </div>
-    <div class="result-bar"><span id="icon-count"></span></div>
-    <div class="grid icon-grid" id="icon-grid"></div>
-    <div class="empty" id="icon-empty" hidden>没有符合条件的图标库。</div>
   </section>
 
   <section id="view-docs" class="view" hidden>
@@ -106,6 +103,13 @@
   <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <button class="modal-close" data-close aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+<div class="cmodal" id="comp-modal" hidden>
+  <div class="cmodal-backdrop" data-cm-close></div>
+  <div class="cmodal-panel" role="dialog" aria-modal="true" aria-labelledby="cm-title">
+    <div class="cmodal-head" id="cm-head"></div>
+    <div class="cmodal-body" id="cm-body"></div>
   </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
