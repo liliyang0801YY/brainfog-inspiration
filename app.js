@@ -206,24 +206,112 @@
       return matchQ([s.name, s.nameZh, s.cats.join(" "), s.styles.join(" "), s.variants.join(" "), s.note, s.license]);
     });
   }
+  /* ---------- v5 组件画廊 ---------- */
+  var cgStyle = "antd", cgPage = 1, cgSeg = "全部", cgTab = 0, cgChip = 0, cgBuilt = false;
+  var CG_STYLES = {
+    antd:  { name: "Ant Design 稳重企业风", primary: "#1677FF", radius: "6px", font: "14px", note: "经典蓝、6px 圆角、标准 B 端信息密度" },
+    semi:  { name: "Semi / 字节清爽风", primary: "#0E9F8A", radius: "8px", font: "14px", note: "低饱和现代蓝绿、8px 圆角、柔和灰底填充" },
+    shadcn:{ name: "shadcn 极简线框风", primary: "#18181B", radius: "6px", font: "14px", note: "纯黑白极简、细边框、高对比" },
+    vant:  { name: "移动端圆润风（Vant 系）", primary: "#1989FA", radius: "16px", font: "14px", note: "12–16px 大圆角、胶囊按钮、亲和触控尺寸" }
+  };
+  var CG_SPEC = {
+    btn: ["按钮高度：大 40px / 中 32px（移动端 44px）/ 小 24px", "左右内边距：大 16px / 中 12–16px / 小 8px", "按钮间距 8px；图标与文字间距 6px；图标 14–16px", "主按钮一个页面区域只放一个，次要操作用次按钮或文字按钮", "禁用态透明度约 40%，不可点击"],
+    tag: ["Tag 高度 22px（小 20px），左右内边距 8px，字号 12px", "状态色：进行中=主色，已完成=绿 #16A34A，待审核=橙 #D97706，异常=红 #DC2626，草稿=灰", "数量徽章最小宽 18px、高 18px，超过 99 显示 99+", "同一列表里状态色含义保持一致，不要只靠颜色，配文字"],
+    filter: ["筛选控件高度与按钮一致（32px，移动端 44px）", "控件间距 8–12px，筛选区与表格间距 16px", "搜索框宽 200–280px，下拉 140–180px，日期范围 240–280px", "「查询」为主按钮放右侧，「重置」为次按钮", "标签文字 14px，占位文字用浅灰"],
+    form: ["单选 / 复选框 16px，与文字间距 8px，选项间距 16–24px", "Switch 宽 40–44px、高 22–24px，移动端可放大到 52×32px", "滑块轨道高 4px，滑块直径 14–16px", "分段控制器高度 32px，内边距 2px，选中项白底 + 轻阴影"],
+    kpi: ["卡片内边距 20–24px，卡片间距 16px", "指标名称 14px 灰色，主数字 28–32px 半粗", "环比标签 12px，上升绿 / 下降红，配箭头", "迷你趋势条高 32–40px，柱间距 4px"],
+    table: ["表头高 44–48px，背景浅灰，字号 14px 中粗", "数据行高 48px（紧凑 40px），单元格左右内边距 16px", "状态用胶囊 Tag；操作列文字按钮间距 12–16px", "分页器高 32px，与表格间距 16px，右对齐", "数字列右对齐，文本列左对齐"],
+    feedback: ["Toast 距顶部 24px 或底部居中，停留 2–3 秒", "确认弹窗宽 400–520px，内边距 24px，按钮右对齐间距 8px", "危险操作确认按钮用危险色", "空状态插画 80–120px，说明文字 14px 灰色，可附一个主操作按钮"],
+    mobile: ["手机画板 375×812，左右安全边距 16px", "顶部导航栏高 44px，标题 17px 中粗", "分类胶囊高 28–32px，间距 8px", "底部 TabBar 高 50px + 底部安全区，图标 22–24px，文字 10–11px", "可点击区域不小于 44×44px"]
+  };
+  function cgSpec(k) { return '<button class="cg-spec-btn" data-cg-spec="' + k + '">查看规范</button><div class="cg-spec" data-cg-specbox="' + k + '" hidden><ul>' + CG_SPEC[k].map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>"; }
+  function cgBlock(k, no, title, desc, body, wide) { return '<section class="cg-block' + (wide ? " wide" : "") + '"><header class="cg-head"><div><h3><span>' + no + "</span>" + title + "</h3><p>" + desc + "</p></div>" + cgSpec(k).split("<div")[0] + "</header>" + "<div" + cgSpec(k).split("<div")[1] + '<div class="cg-body">' + body + "</div></section>"; }
+  var CGI = {
+    search: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+    plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+    down: '<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>',
+    empty: '<svg viewBox="0 0 120 80"><rect x="24" y="14" width="72" height="54" rx="8"/><path d="M24 30h72M36 42h30M36 52h44"/><circle cx="88" cy="58" r="12"/><path d="m97 67 8 8"/></svg>'
+  };
+  var CG_ROWS = [
+    ["KC-101", "UI 设计基础", "教师端", "林老师", "进行中"], ["KC-102", "交互设计方法", "学生端", "周老师", "已完成"], ["KC-103", "品牌视觉实训", "教师端", "陈老师", "待审核"],
+    ["KC-104", "三维建模入门", "管理端", "王老师", "草稿"], ["KC-105", "AIGC 图像创作", "学生端", "赵老师", "进行中"], ["KC-106", "版式设计", "教师端", "孙老师", "异常告警"],
+    ["KC-107", "动态图形设计", "学生端", "李老师", "已完成"], ["KC-108", "用户研究方法", "管理端", "郑老师", "待审核"], ["KC-109", "信息可视化", "教师端", "钱老师", "进行中"]
+  ];
+  var CG_TONE = { "进行中": "info", "已完成": "ok", "待审核": "warn", "异常告警": "bad", "草稿": "gray" };
+  function cgTable() {
+    var rows = CG_ROWS.slice((cgPage - 1) * 3, cgPage * 3);
+    return '<div class="ui-table-wrap"><table class="ui-table"><thead><tr><th>课程编号</th><th>课程名称</th><th>所属端</th><th>负责人</th><th>状态</th><th class="r">操作</th></tr></thead><tbody>' +
+      rows.map(function (r) { return "<tr><td class=\"mono\">" + r[0] + "</td><td>" + r[1] + "</td><td>" + r[2] + "</td><td>" + r[3] + '</td><td><span class="ui-tag ' + CG_TONE[r[4]] + '">' + r[4] + '</span></td><td class="r"><button class="ui-link" data-cg-toast="已打开「' + r[1] + "」详情\">查看</button><button class=\"ui-link\" data-cg-toast=\"进入「" + r[1] + "」编辑\">编辑</button></td></tr>"; }).join("") +
+      '</tbody></table></div><div class="ui-pager"><span>共 ' + CG_ROWS.length + ' 条</span>' + [1, 2, 3].map(function (n) { return '<button class="pg' + (n === cgPage ? " active" : "") + '" data-cg-page="' + n + '">' + n + "</button>"; }).join("") + "</div>";
+  }
+  function cgBars(vals) { return '<div class="kpi-bars">' + vals.map(function (v, i) { return '<i style="height:' + v + '%" class="' + (i === vals.length - 1 ? "last" : "") + '"></i>'; }).join("") + "</div>"; }
+  function cgGallery() {
+    var b = [];
+    b.push(cgBlock("btn", "①", "按钮与操作层级", "主次分明，点一下有按压反馈",
+      '<div class="cg-row"><button class="ui-btn primary">主按钮</button><button class="ui-btn secondary">次按钮</button><button class="ui-btn outline">线框按钮</button><button class="ui-btn text">文字按钮</button><button class="ui-btn danger">危险按钮</button><button class="ui-btn secondary icon" aria-label="新增">' + CGI.plus + '</button><button class="ui-btn primary" disabled>禁用态</button></div>' +
+      '<div class="cg-row cg-sub"><span class="cg-lbl">尺寸</span><button class="ui-btn primary lg">大 40</button><button class="ui-btn primary">中 32</button><button class="ui-btn primary sm">小 24</button></div>'));
+    b.push(cgBlock("tag", "②", "状态标签与徽章", "B 端高频状态、数量徽章、角色标签",
+      '<div class="cg-row">' + ["进行中", "已完成", "待审核", "异常告警", "草稿"].map(function (t) { return '<span class="ui-tag ' + CG_TONE[t] + '"><i></i>' + t + "</span>"; }).join("") + "</div>" +
+      '<div class="cg-row cg-sub"><span class="cg-lbl">徽章</span><span class="ui-badge-wrap">消息<span class="ui-badge">8</span></span><span class="ui-badge-wrap">待办<span class="ui-badge">99+</span></span><span class="ui-dot"></span></div>' +
+      '<div class="cg-row cg-sub"><span class="cg-lbl">角色</span><span class="ui-role">教师端</span><span class="ui-role">学生端</span><span class="ui-role">管理端</span></div>'));
+    b.push(cgBlock("filter", "③", "输入框与筛选栏", "列表页顶部标准筛选组合，可直接输入和点选",
+      '<div class="ui-filter"><label class="ui-input">' + CGI.search + '<input type="search" placeholder="搜索课程名称 / 编号"></label>' +
+      '<label class="ui-select"><select><option>全部所属端</option><option>教师端</option><option>学生端</option><option>管理端</option></select>' + CGI.down + "</label>" +
+      '<label class="ui-select"><select><option>全部状态</option><option>进行中</option><option>已完成</option><option>待审核</option></select>' + CGI.down + "</label>" +
+      '<span class="ui-date"><input type="date" aria-label="开始日期"><em>至</em><input type="date" aria-label="结束日期"></span>' +
+      '<button class="ui-btn secondary" data-cg-reset>重置</button><button class="ui-btn primary" data-cg-toast="已按条件查询">查询</button></div>', true));
+    b.push(cgBlock("form", "④", "表单控件与开关", "单选、复选、开关、滑块、分段控制器，都可点按",
+      '<div class="cg-row"><label class="ui-radio"><input type="radio" name="cg-r" checked><i></i>按课程</label><label class="ui-radio"><input type="radio" name="cg-r"><i></i>按教师</label></div>' +
+      '<div class="cg-row cg-sub"><label class="ui-check"><input type="checkbox" checked><i></i>站内通知</label><label class="ui-check"><input type="checkbox"><i></i>邮件通知</label><label class="ui-check"><input type="checkbox" disabled><i></i>禁用</label></div>' +
+      '<div class="cg-row cg-sub"><span class="cg-lbl">开关</span><label class="ui-switch"><input type="checkbox" checked><i></i></label><span class="cg-lbl">滑块</span><input class="ui-range" type="range" min="0" max="100" value="60" aria-label="滑块"></div>' +
+      '<div class="cg-row cg-sub"><div class="ui-seg" id="cg-seg">' + ["全部", "本周", "本月"].map(function (s) { return '<button data-cg-seg="' + s + '" class="' + (cgSeg === s ? "active" : "") + '">' + s + "</button>"; }).join("") + "</div></div>"));
+    b.push(cgBlock("kpi", "⑤", "指标卡片（KPI Card）", "仪表盘 / 教务后台常用数据卡",
+      '<div class="kpi-grid">' + [
+        ["在学学生", "12,480", "+8.2%", "up", [40, 55, 48, 62, 70, 66, 82]],
+        ["本学期开课", "326", "+3.1%", "up", [60, 52, 58, 50, 64, 70, 74]],
+        ["作业逾期率", "4.6%", "-1.4%", "down", [80, 72, 75, 64, 58, 52, 46]]
+      ].map(function (k) { return '<div class="kpi"><span class="kpi-name">' + k[0] + '</span><div class="kpi-main"><strong>' + k[1] + '</strong>' + cgBars(k[4]) + '</div><span class="kpi-trend ' + k[3] + '">' + (k[3] === "up" ? "↑" : "↓") + " " + k[2] + " 较上月</span></div>"; }).join("") + "</div>", true));
+    b.push(cgBlock("table", "⑥", "B 端数据表格与分页", "教务 / 课程管理示例表，点分页可切页", '<div id="cg-table">' + cgTable() + "</div>", true));
+    b.push(cgBlock("feedback", "⑦", "反馈与弹窗", "轻提示、确认弹窗、空状态",
+      '<div class="fb-grid"><div class="fb-left"><div class="cg-row"><button class="ui-btn primary" data-cg-toast="保存成功">弹出 Toast</button><button class="ui-btn danger" data-cg-modal>打开确认弹窗</button></div>' +
+      '<div class="ui-toast-demo"><i>✓</i><span>保存成功，课程已发布</span></div><p class="cg-hint">Toast 轻提示样式示例</p></div>' +
+      '<div class="ui-empty">' + CGI.empty + "<strong>暂无数据</strong><span>还没有符合条件的课程，试试调整筛选条件</span><button class=\"ui-btn primary\" data-cg-toast=\"已打开新建课程\">新建课程</button></div></div>"));
+    b.push(cgBlock("mobile", "⑧", "移动端常用组件", "手机框内预览，分类胶囊和底部 TabBar 可切换",
+      '<div class="phone"><div class="ph-status"><span>9:41</span><span>●●●</span></div><div class="ph-nav"><span>‹</span><strong>课程中心</strong><span>⌕</span></div>' +
+      '<div class="ph-chips" id="cg-chips">' + ["全部", "设计基础", "交互", "AIGC", "品牌"].map(function (c, i) { return '<button data-cg-chip="' + i + '" class="' + (cgChip === i ? "active" : "") + '">' + c + "</button>"; }).join("") + "</div>" +
+      '<div class="ph-cards"><div class="ph-card"><div class="ph-thumb a"></div><div><strong>UI 设计基础</strong><span>林老师 · 32 课时</span><em>进行中</em></div></div><div class="ph-card"><div class="ph-thumb b"></div><div><strong>AIGC 图像创作</strong><span>赵老师 · 24 课时</span><em>待开始</em></div></div></div>' +
+      '<div class="ph-tabbar" id="cg-tabbar">' + [["⌂", "首页"], ["▤", "课程"], ["✦", "AI 助手"], ["☺", "我的"]].map(function (t, i) { return '<button data-cg-tab="' + i + '" class="' + (cgTab === i ? "active" : "") + '"><b>' + t[0] + "</b>" + t[1] + "</button>"; }).join("") + "</div></div>"));
+    return b.join("");
+  }
+  function cgTokens() {
+    var s = CG_STYLES[cgStyle];
+    return [["主色", s.primary, s.primary], ["圆角", s.radius, ""], ["基础字号", s.font, ""], ["栅格", "8px", ""]].map(function (t) {
+      return '<button class="cg-token" data-cg-copy="' + esc(t[1]) + '" title="点击复制">' + (t[2] ? '<i style="background:' + t[2] + '"></i>' : "") + "<span>" + t[0] + "</span><b>" + esc(t[1]) + "</b></button>";
+    }).join("");
+  }
+  function renderGalleryShell() {
+    var host = $("#comp-gallery"); if (!host) return;
+    host.innerHTML = '<div class="cg-bar"><div class="cg-styles" id="cg-styles">' + Object.keys(CG_STYLES).map(function (k) { return '<button data-cg-style="' + k + '" class="' + (k === cgStyle ? "active" : "") + '"><i class="cg-sw cg-' + k + '"></i>' + CG_STYLES[k].name + "</button>"; }).join("") +
+      '</div><div class="cg-tokens" id="cg-tokens">' + cgTokens() + '</div></div><p class="cg-note" id="cg-note">' + CG_STYLES[cgStyle].note + "。组件为站内演示，尺寸参照对应体系的常见规范，可直接点按交互。</p>" +
+      '<div class="cg-stage" id="cg-stage" data-style="' + cgStyle + '">' + cgGallery() + '</div><div class="cg-modal" id="cg-modal" hidden><div class="cg-modal-mask" data-cg-close></div><div class="cg-dialog" role="dialog"><h4>确认删除这门课程？</h4><p>删除后课程内容与学生学习记录将无法恢复，请确认操作。</p><div class="cg-dialog-act"><button class="ui-btn secondary" data-cg-close>取消</button><button class="ui-btn danger solid" data-cg-confirm>确认删除</button></div></div></div>';
+    cgBuilt = true;
+  }
+  function cgSetStyle(k) {
+    cgStyle = k;
+    $("#cg-stage").dataset.style = k;
+    document.querySelectorAll("[data-cg-style]").forEach(function (b) { b.classList.toggle("active", b.dataset.cgStyle === k); });
+    $("#cg-tokens").innerHTML = cgTokens();
+    $("#cg-note").textContent = CG_STYLES[k].note + "。组件为站内演示，尺寸参照对应体系的常见规范，可直接点按交互。";
+  }
   function renderComponents() {
     var c = DATA.comps; if (!c) return;
-    $("#comp-tip").textContent = c.tip;
-    var total = 0;
-    $("#comp-groups").innerHTML = c.groups.map(function (g) {
-      var list = c.items.filter(function (x) { return x.group === g && matchQ([x.name, x.ends.join(" "), x.style, x.license, x.highlights.join(" "), x.group]); });
-      total += list.length;
-      if (!list.length) return "";
-      return '<section class="doc-section comp-section"><h2>' + esc(g) + '</h2><div class="grid comp-grid">' + list.map(function (x) {
-        return '<article class="card comp-card"><div class="comp-head"><h3>' + esc(x.name) + '</h3><span class="lic">' + esc(x.license) + "</span></div>" +
-          '<div class="tags">' + x.ends.map(function (e) { return '<span class="tag end">' + esc(e) + "</span>"; }).join("") + "</div>" +
-          '<p class="comp-style">' + esc(x.style) + "</p>" +
-          '<ul class="notes comp-hl">' + x.highlights.map(function (h) { return "<li>" + esc(h) + "</li>"; }).join("") + "</ul>" +
-          '<div class="icon-actions"><a class="btn primary" href="' + esc(x.docs) + '" target="_blank" rel="noopener">' + ICON.ext + "官方文档</a><a class=\"btn\" href=\"" + esc(x.figma) + '" target="_blank" rel="noopener" title="' + esc(x.figmaLabel) + '">' + ICON.ext + "Figma 资源</a></div>" +
-          '<p class="comp-fig">' + esc(x.figmaLabel) + "</p></article>";
-      }).join("") + "</div></section>";
-    }).join("");
-    $("#comp-empty").hidden = total > 0;
+    if (!cgBuilt) renderGalleryShell();
+    $("#comp-tip").textContent = "以下为开源组件库与 Figma 资源速查，均为开源、可免费商用。";
+    var list = c.items.filter(function (x) { return matchQ([x.name, x.ends.join(" "), x.style, x.license, x.highlights.join(" "), x.group]); });
+    $("#comp-groups").innerHTML = '<div class="ref-grid">' + list.map(function (x) {
+      return '<article class="ref-item"><div class="ref-main"><strong>' + esc(x.name) + '</strong><span>' + esc(x.ends.join(" / ")) + " · " + esc(x.license) + '</span></div><div class="ref-links"><a href="' + esc(x.docs) + '" target="_blank" rel="noopener">官网</a><a href="' + esc(x.figma) + '" target="_blank" rel="noopener" title="' + esc(x.figmaLabel) + '">Figma</a></div></article>';
+    }).join("") + "</div>";
+    $("#comp-empty").hidden = list.length > 0;
   }
   function renderResources() {
     document.querySelectorAll("[data-res]").forEach(function (b) { b.classList.toggle("active", b.dataset.res === resTab); b.setAttribute("aria-selected", b.dataset.res === resTab); });
@@ -337,7 +425,7 @@
 
   /* ---------- events ---------- */
   document.addEventListener("click", function (e) {
-    var t = e.target.closest("[data-tab],[data-res],[data-del],[data-restore],[data-restore-all],[data-copy-del],[data-svg],#deleted-btn,[data-cat],[data-fold],[data-node],[data-group],[data-child],[data-istyle],[data-iscene],[data-id],[data-doc],[data-hex],[data-copy-icon],[data-copy-md],[data-copy-ref],[data-close],[data-gidx],[data-gstep],#gcanvas,#drawer-btn,#side-close,#side-backdrop,#insp-reset");
+    var t = e.target.closest("[data-cg-style],[data-cg-spec],[data-cg-page],[data-cg-seg],[data-cg-tab],[data-cg-chip],[data-cg-toast],[data-cg-modal],[data-cg-close],[data-cg-confirm],[data-cg-reset],[data-cg-copy],[data-tab],[data-res],[data-del],[data-restore],[data-restore-all],[data-copy-del],[data-svg],#deleted-btn,[data-cat],[data-fold],[data-node],[data-group],[data-child],[data-istyle],[data-iscene],[data-id],[data-doc],[data-hex],[data-copy-icon],[data-copy-md],[data-copy-ref],[data-close],[data-gidx],[data-gstep],#gcanvas,#drawer-btn,#side-close,#side-backdrop,#insp-reset");
     if (!t) return;
     var ds = t.dataset;
     if (ds.del) { e.stopPropagation(); return deleteItem(ds.del); }
@@ -347,6 +435,18 @@
     if (t.hasAttribute("data-copy-del")) { var ids = deleted.filter(function (id) { return DATA.insp.items.some(function (x) { return x.id === id; }); }); return copy("请帮我从脑雾灵感库永久删除这几条：" + ids.join(", "), "已复制删除指令，发给 Penny 即可"); }
     if (ds.res) { resTab = ds.res; return renderResources(); }
     if (ds.svg) { var pr = ds.svg.split(":"); var st = DATA.icons.sets.filter(function (x) { return x.id === pr[0]; })[0]; var sm = st.samples[+pr[1]]; if (sm.svg) return copy(sm.svg, "已复制 " + st.name + " · " + sm.name + " 的 SVG，可直接粘贴进 Figma"); return; }
+    if (ds.cgStyle) return cgSetStyle(ds.cgStyle);
+    if (ds.cgSpec) { var sb = document.querySelector('[data-cg-specbox="' + ds.cgSpec + '"]'); sb.hidden = !sb.hidden; t.classList.toggle("open", !sb.hidden); t.textContent = sb.hidden ? "查看规范" : "收起规范"; return; }
+    if (ds.cgPage) { cgPage = +ds.cgPage; $("#cg-table").innerHTML = cgTable(); return; }
+    if (ds.cgSeg) { cgSeg = ds.cgSeg; document.querySelectorAll("[data-cg-seg]").forEach(function (x) { x.classList.toggle("active", x.dataset.cgSeg === cgSeg); }); return; }
+    if (ds.cgTab != null) { cgTab = +ds.cgTab; document.querySelectorAll("[data-cg-tab]").forEach(function (x) { x.classList.toggle("active", +x.dataset.cgTab === cgTab); }); return; }
+    if (ds.cgChip != null) { cgChip = +ds.cgChip; document.querySelectorAll("[data-cg-chip]").forEach(function (x) { x.classList.toggle("active", +x.dataset.cgChip === cgChip); }); return; }
+    if (ds.cgToast) return toast(ds.cgToast);
+    if (t.hasAttribute("data-cg-modal")) { $("#cg-modal").hidden = false; return; }
+    if (t.hasAttribute("data-cg-confirm")) { $("#cg-modal").hidden = true; return toast("已删除课程（演示）"); }
+    if (t.hasAttribute("data-cg-close")) { $("#cg-modal").hidden = true; return; }
+    if (t.hasAttribute("data-cg-reset")) { document.querySelectorAll(".ui-filter input").forEach(function (i) { i.value = ""; }); document.querySelectorAll(".ui-filter select").forEach(function (i) { i.selectedIndex = 0; }); return toast("已重置筛选条件"); }
+    if (ds.cgCopy) return copy(ds.cgCopy, "已复制 " + ds.cgCopy);
     if (ds.tab) { location.hash = ds.tab; return; }
     if (t.classList.contains("caret-btn")) { collapsed[ds.fold] = !collapsed[ds.fold]; return renderTree(); }
     if (ds.fold) { collapsed[ds.fold] = !collapsed[ds.fold]; return renderTree(); }
@@ -378,6 +478,7 @@
   $("#tree-q").addEventListener("input", function (e) { state.treeQ = e.target.value.trim(); renderTree(); });
   $("#search").addEventListener("input", function (e) { state.q = e.target.value.trim(); render(); });
   document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && $("#cg-modal") && !$("#cg-modal").hidden) { $("#cg-modal").hidden = true; return; }
     if (e.key === "Escape" && !$("#modal").hidden) closeModal();
     else if (e.key === "Escape") closeDrawer();
     if (gal && !$("#modal").hidden && (e.key === "ArrowLeft" || e.key === "ArrowRight") && gal.pages.length > 1) { e.preventDefault(); gstep(e.key === "ArrowLeft" ? -1 : 1); }
