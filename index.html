@@ -24,7 +24,6 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="search" type="search" placeholder="搜索标题、标签、风格…" autocomplete="off">
     </label>
-    <button class="coop-btn" id="coop-open" type="button" data-coop-open aria-haspopup="dialog" aria-controls="coop-modal" title="合作与赞助"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.5 10.5 15a1.6 1.6 0 0 0 2.3 0l3.2-3.2"/><path d="m3 8 3.5-2.5a3 3 0 0 1 3.4-.1L12 6.8l2.1-1.4a3 3 0 0 1 3.4.1L21 8l-2 7.5-2.2 2.2a1.5 1.5 0 0 1-2.1-2.1"/><path d="m14.5 17.4-1 1a1.5 1.5 0 0 1-2.1-2.1"/><path d="m11.4 18.4-1 1a1.5 1.5 0 0 1-2.1-2.1L5 15.5 3 8"/></svg><span>合作</span></button>
   </div>
 </header>
 
@@ -96,7 +95,7 @@
 
 <footer class="site-footer wrap">
   <span>脑雾灵感库 · 由 Penny 每周五整理更新</span>
-  <span class="footer-right"><button class="footer-coop" type="button" data-coop-open aria-haspopup="dialog" aria-controls="coop-modal">设计合作 · 工具赞助</button><span id="updated"></span></span>
+  <span id="updated"></span>
 </footer>
 
 <div class="modal" id="modal" hidden>
@@ -111,51 +110,6 @@
   <div class="cmodal-panel" role="dialog" aria-modal="true" aria-labelledby="cm-title">
     <div class="cmodal-head" id="cm-head"></div>
     <div class="cmodal-body" id="cm-body"></div>
-  </div>
-</div>
-<div class="coop-modal" id="coop-modal" hidden>
-  <div class="coop-backdrop" data-coop-close></div>
-  <div class="coop-panel" role="dialog" aria-modal="true" aria-labelledby="coop-title">
-    <div class="coop-head">
-      <div class="coop-head-text">
-        <span class="coop-kicker">脑雾灵感库 · Collaboration</span>
-        <h2 id="coop-title">合作与赞助</h2>
-        <p>由 8 年 B/C 端 UI 设计师维护 · 兼顾审美与落地</p>
-      </div>
-      <button class="coop-close" type="button" data-coop-close aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    </div>
-    <div class="coop-body">
-      <section class="coop-sec">
-        <div class="coop-sec-head"><span class="coop-no">01</span><h3>商业设计 / 整包合作</h3></div>
-        <div class="coop-cards">
-          <article class="coop-card"><span class="coop-ico sky"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M9 9v11M12.5 13h5M12.5 16h3"/></svg></span><h4>B 端后台与 SaaS 系统</h4><p>教务/管理后台、数据工作台、多端设计规范与 Figma 组件库搭建</p></article>
-          <article class="coop-card"><span class="coop-ico mint"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span><h4>小程序与移动端 App</h4><p>从需求梳理、原型交互到高保真 UI，可配固定开发搭档整包交付</p></article>
-          <article class="coop-card"><span class="coop-ico peach"><svg viewBox="0 0 24 24"><path d="M12 3.5 13.8 9l5.7 1.8-5.7 1.8L12 18.3l-1.8-5.7L4.5 10.8 10.2 9z"/><path d="M18.5 16.5v4M16.5 18.5h4"/></svg></span><h4>AI 产品界面与官网</h4><p>AI 对话/工作流界面、作品展示页、企业官网视觉升级</p></article>
-        </div>
-      </section>
-
-      <section class="coop-sec">
-        <div class="coop-sec-head"><span class="coop-no">02</span><h3>代表项目经历</h3></div>
-        <ol class="coop-exp">
-          <li><h4>高校 AI 教学平台（四端 0-1）</h4><p>独立负责门户、管理、教师、学生四端产品架构、权限逻辑与高保真规范</p></li>
-          <li><h4>医疗与皮肤 AI 检测多端产品</h4><p>覆盖 App 与多端工作流，搭建高复用率移动端组件规范</p></li>
-          <li><h4>高校虚拟仿真教学系统（5 套已上线）</h4><p>负责 VR 与 PC 端 UI/交互与引擎适配</p></li>
-        </ol>
-      </section>
-
-      <section class="coop-sec">
-        <div class="coop-sec-head"><span class="coop-no">03</span><h3>工具赞助与推广合作</h3></div>
-        <div class="coop-sponsor">
-          <span class="coop-ico mint"><svg viewBox="0 0 24 24"><path d="M4 7h16v4H4zM5.5 11v9h13v-9M12 7v13"/><path d="M12 7c-1.5-3.5-5-3.5-5-1.5S10 7 12 7zm0 0c1.5-3.5 5-3.5 5-1.5S14 7 12 7z"/></svg></span>
-          <p>「脑雾灵感库」面向 UI 设计师、产品经理与独立开发者，<br class="coop-br">开放「资源库」克制推荐位，欢迎优质设计 / AI 工具长期合作。</p>
-        </div>
-      </section>
-
-      <section class="coop-sec">
-        <div class="coop-sec-head"><span class="coop-no">04</span><h3>联系与对接</h3></div>
-        <div class="coop-contact" id="coop-contact"></div>
-      </section>
-    </div>
   </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
