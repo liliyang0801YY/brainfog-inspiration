@@ -371,7 +371,7 @@
     if (t.hasAttribute("data-close")) return closeModal();
     if (t.id === "insp-reset") { state.cat = "all"; state.group = null; state.child = null; state.page = null; state.style = null; state.q = ""; $("#search").value = ""; return renderInsp(); }
   });
-  document.addEventListener("click", function (e) { var pn = $("#deleted-panel"); if (pn && !pn.hidden && !e.target.closest("#deleted-wrap")) pn.hidden = true; });
+  document.addEventListener("click", function (e) { var pn = $("#deleted-panel"); if (pn && !pn.hidden && !e.target.closest("#deleted-wrap") && !(e.composedPath && e.composedPath().some(function (n) { return n.id === "deleted-wrap"; }))) pn.hidden = true; });
   document.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("icard")) { e.preventDefault(); openInsp(e.target.dataset.id); } });
   $("#page-select").addEventListener("change", function (e) { state.page = e.target.value || null; renderInsp(); });
   $("#style-select").addEventListener("change", function (e) { state.style = e.target.value || null; renderInsp(); });
