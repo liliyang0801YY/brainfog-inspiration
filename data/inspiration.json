@@ -26,6 +26,18 @@
           "工具效率",
           "内容社区"
         ]
+      },
+      {
+        "key": "P",
+        "label": "平面",
+        "subcats": [
+          "节日海报",
+          "电商视觉",
+          "活动主视觉",
+          "品牌 / VI",
+          "包装 / 物料",
+          "社媒配图"
+        ]
       }
     ],
     "styles": [
@@ -44,7 +56,8 @@
       "Web",
       "桌面端",
       "大屏",
-      "小程序"
+      "小程序",
+      "平面"
     ]
   },
   "items": [
@@ -706,6 +719,142 @@
       ],
       "isFullSet": false,
       "addedAt": "2026-12-17"
+    },
+    {
+      "id": "p-dino-packaging",
+      "title": "Diextingtion 荧光恐龙可降解包装",
+      "subtitle": "Koto 与 Diextingtion 合作的可堆肥包装品牌，把已灭绝的恐龙画成主角，配荧光色。",
+      "category": "P",
+      "subcats": [
+        "包装 / 物料",
+        "品牌 / VI"
+      ],
+      "platform": "平面",
+      "isFullSet": false,
+      "styles": [],
+      "colors": [
+        "#7FAEDF",
+        "#323826",
+        "#C3C6DD",
+        "#0A0B11",
+        "#8F7A74"
+      ],
+      "notes": [
+        "深色包装底上用荧光色画恐龙线稿，醒目又不杂乱。",
+        "品牌名、图形和材质语言统一，包装本身就是品牌识别。",
+        "可借鉴：文创、礼盒类包装怎么用插画建立系列感。"
+      ],
+      "source": "Design Compass",
+      "sourceUrl": "https://designcompass.org/en/2026/11/27/de-extinction-dinosaur-packaging/",
+      "image": "assets/inspiration/p-dino-packaging.jpg",
+      "addedAt": "2026-12-17",
+      "tags": [
+        "包装",
+        "恐龙",
+        "荧光色",
+        "可持续"
+      ]
+    },
+    {
+      "id": "p-gob-earplugs",
+      "title": "GOB 耳塞品牌与包装",
+      "subtitle": "Walk a Thought 为耳塞品牌 GOB 做的视觉识别和包装，logo 由三个相连的椭圆组成。",
+      "category": "P",
+      "subcats": [
+        "品牌 / VI",
+        "包装 / 物料"
+      ],
+      "platform": "平面",
+      "isFullSet": false,
+      "styles": [],
+      "colors": [
+        "#03050B",
+        "#044677",
+        "#315C74",
+        "#688599",
+        "#082139"
+      ],
+      "notes": [
+        "三个相连的椭圆构成 logo，简单、好记，直接呼应产品形态。",
+        "深蓝渐变底配大面积 logo，品牌气质安静、克制。",
+        "可借鉴：用产品形态抽象出品牌图形的思路。"
+      ],
+      "source": "Design Compass",
+      "sourceUrl": "https://designcompass.org/en/2026/12/04/gob-earplugs-brand-identity-packaging/",
+      "image": "assets/inspiration/p-gob-earplugs.jpg",
+      "addedAt": "2026-12-17",
+      "tags": [
+        "品牌",
+        "logo",
+        "渐变"
+      ]
+    },
+    {
+      "id": "p-milano-olympics-poster",
+      "title": "米兰冬奥会海报 · 美食 × 运动",
+      "subtitle": "2026 米兰-科尔蒂纳冬奥会把意大利美食放进运动海报，让赛事宣传更有记忆点。",
+      "category": "P",
+      "subcats": [
+        "活动主视觉",
+        "节日海报"
+      ],
+      "platform": "平面",
+      "isFullSet": false,
+      "styles": [],
+      "colors": [
+        "#D7D6D6",
+        "#ADA9A0",
+        "#806F5E"
+      ],
+      "notes": [
+        "把甜筒冰淇淋和滑雪小人拼在一起，一个画面同时讲运动和美食。",
+        "浅灰底加暖色食物，画面干净，主体突出。",
+        "可借鉴：活动主视觉怎么用一个巧思把两个主题合在一起。"
+      ],
+      "source": "Design Compass",
+      "sourceUrl": "https://designcompass.org/en/2026/02/10/milano-winter-olympics-poster-a-fusion-of-gastronomy-and-sports/",
+      "image": "assets/inspiration/p-milano-olympics-poster.jpg",
+      "addedAt": "2026-12-17",
+      "tags": [
+        "海报",
+        "冬奥",
+        "创意合成"
+      ]
+    },
+    {
+      "id": "p-brand-advent-christmas",
+      "title": "品牌圣诞降临日历合集",
+      "subtitle": "多个品牌通过圣诞降临日历表达各自的节日态度，节日设计已经不只是礼盒堆叠。",
+      "category": "P",
+      "subcats": [
+        "节日海报",
+        "包装 / 物料"
+      ],
+      "platform": "平面",
+      "isFullSet": false,
+      "styles": [],
+      "colors": [
+        "#DDD9D1",
+        "#21130C",
+        "#263A2F",
+        "#564634",
+        "#848273"
+      ],
+      "notes": [
+        "节日视觉用品牌自己的图形语言来做，不会千篇一律。",
+        "包装、插画和产品陈列组合成一组节日物料。",
+        "可借鉴：节日海报、节日礼盒和社媒配图的系列化做法。"
+      ],
+      "source": "Design Compass",
+      "sourceUrl": "https://designcompass.org/en/2025/12/24/five-brand-advent-calendars-that-beautifully-celebrate-christmas/",
+      "image": "assets/inspiration/p-brand-advent-christmas.jpg",
+      "addedAt": "2026-12-17",
+      "tags": [
+        "圣诞",
+        "节日",
+        "降临日历",
+        "礼盒"
+      ]
     }
   ]
 }

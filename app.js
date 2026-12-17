@@ -4,6 +4,8 @@
   var DATA = { insp: null, icons: null, docs: null };
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var CATL = { B: "B 端", C: "C 端", P: "平面" };
+  function catLabel(k) { return CATL[k] || k; }
   var ICON = {
     copy: '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
     ext: '<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
@@ -38,7 +40,7 @@
       if (ignore !== "sub" && state.sub && it.subcats.indexOf(state.sub) < 0) return false;
       if (ignore !== "style" && state.style && it.styles.indexOf(state.style) < 0) return false;
       if (state.fullset && !it.isFullSet) return false;
-      return matchQ([it.title, it.subtitle, it.subcats.join(" "), it.styles.join(" "), (it.tags || []).join(" "), it.source, it.platform, it.category + "端"]);
+      return matchQ([it.title, it.subtitle, it.subcats.join(" "), it.styles.join(" "), (it.tags || []).join(" "), it.source, it.platform, catLabel(it.category)]);
     });
   }
   function renderInspFilters() {
@@ -51,7 +53,7 @@
     }).join("");
     var subBase = inspFiltered("sub");
     var groups = tx.categories.filter(function (c) { return state.cat === "all" || c.key === state.cat; });
-    $("#sub-label").textContent = state.cat === "B" ? "行业" : state.cat === "C" ? "场景" : "行业 / 场景";
+    $("#sub-label").textContent = state.cat === "B" ? "行业" : state.cat === "C" ? "场景" : state.cat === "P" ? "平面分类" : "分类";
     $("#sub-chips").innerHTML = groups.map(function (g) {
       var head = groups.length > 1 ? '<span class="chip group">' + g.label + "</span>" : "";
       return head + g.subcats.map(function (s) {
@@ -67,7 +69,7 @@
     $("#fullset").checked = state.fullset;
   }
   function inspCard(it) {
-    var badges = '<span class="badge dark">' + it.category + " 端</span>" + (it.isFullSet ? '<span class="badge">整套 · ' + (it.screens || "多") + " 屏</span>" : "");
+    var badges = '<span class="badge cat-' + it.category.toLowerCase() + '">' + esc(catLabel(it.category)) + "</span>" + (it.isFullSet ? '<span class="badge">整套 · ' + (it.screens || "多") + " 屏</span>" : "");
     var tags = it.subcats.slice(0, 2).concat(it.styles.slice(0, 1)).map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("");
     var dots = it.colors.slice(0, 4).map(function (c) { return '<i style="background:' + c + '"></i>'; }).join("");
     return '<button class="card" data-id="' + esc(it.id) + '" aria-label="查看 ' + esc(it.title) + '">' +
@@ -86,7 +88,7 @@
   function openInsp(id) {
     var it = DATA.insp.items.filter(function (x) { return x.id === id; })[0]; if (!it) return;
     var sw = it.colors.map(function (c) { return '<button class="swatch" data-hex="' + c + '" title="点击复制 ' + c + '"><i style="background:' + c + '"></i><span>' + c + "</span></button>"; }).join("");
-    var tags = [it.category + " 端", it.platform].concat(it.subcats, it.styles, it.tags || []).filter(function (v, i, a) { return a.indexOf(v) === i; }).map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("");
+    var tags = [catLabel(it.category), it.platform].concat(it.subcats, it.styles, it.tags || []).filter(function (v, i, a) { return a.indexOf(v) === i; }).map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("");
     var notes = it.notes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("");
     $("#modal-body").innerHTML = '<div class="detail"><div class="detail-img"><img src="' + esc(it.image) + '" alt="' + esc(it.title) + '"></div>' +
       '<div class="detail-info"><div><h2 id="modal-title">' + esc(it.title) + '</h2><p class="sub">' + esc(it.subtitle) + (it.isFullSet ? " · 整套案例" : "") + "</p></div>" +

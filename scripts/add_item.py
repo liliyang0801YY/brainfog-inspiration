@@ -19,7 +19,7 @@ def palette(im, n=5):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--id", required=True); ap.add_argument("--title", required=True)
-    ap.add_argument("--subtitle", default=""); ap.add_argument("--category", choices=["B", "C"], required=True)
+    ap.add_argument("--subtitle", default=""); ap.add_argument("--category", choices=["B", "C", "P"], required=True)
     ap.add_argument("--subcats", required=True, help="逗号分隔，取自 taxonomy")
     ap.add_argument("--platform", default="Web"); ap.add_argument("--styles", default="")
     ap.add_argument("--notes", default="", help="用 | 分隔多条借鉴点")
