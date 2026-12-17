@@ -29,21 +29,35 @@
 
 <main class="wrap">
   <section id="view-inspiration" class="view" hidden>
-    <div class="intro">
-      <h1>灵感集</h1>
-      <p>按 B 端 / C 端 / 平面分类，再用行业、场景、平面分类和视觉风格交叉筛选。每周五更新。</p>
-    </div>
-    <div class="filters">
-      <div class="filter-row">
-        <div class="seg" id="cat-seg"></div>
-        <label class="switch"><input type="checkbox" id="fullset"><span class="track"><span class="thumb"></span></span><span>仅看整套案例</span></label>
+    <div class="insp-layout">
+      <aside class="side" id="side" aria-label="灵感分类">
+        <div class="side-head">
+          <div class="side-seg" id="side-seg" role="tablist"></div>
+          <button class="side-close" id="side-close" aria-label="关闭分类">×</button>
+        </div>
+        <nav class="tree" id="tree"></nav>
+        <label class="tree-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="tree-q" type="search" placeholder="搜索分类..." autocomplete="off">
+        </label>
+      </aside>
+      <div class="side-backdrop" id="side-backdrop" hidden></div>
+      <div class="insp-main">
+        <div class="insp-toolbar">
+          <div class="insp-heading">
+            <button class="drawer-btn" id="drawer-btn" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>分类</button>
+            <h1 id="insp-title">全部灵感</h1><span class="insp-count" id="insp-count"></span>
+          </div>
+          <div class="insp-tools">
+            <label class="sel"><span>页面</span><select id="page-select" aria-label="页面类型"></select></label>
+            <label class="sel"><span>风格</span><select id="style-select" aria-label="视觉风格"></select></label>
+            <button class="link-btn" id="insp-reset" hidden>清除筛选</button>
+          </div>
+        </div>
+        <div class="grid insp-grid" id="insp-grid"></div>
+        <div class="empty" id="insp-empty" hidden>没有符合条件的灵感，换个分类或筛选试试。</div>
       </div>
-      <div class="filter-row"><span class="filter-label" id="sub-label">行业 / 场景</span><div class="chips" id="sub-chips"></div></div>
-      <div class="filter-row"><span class="filter-label">视觉风格</span><div class="chips" id="style-chips"></div></div>
     </div>
-    <div class="result-bar"><span id="insp-count"></span><button class="link-btn" id="insp-reset" hidden>清除筛选</button></div>
-    <div class="grid insp-grid" id="insp-grid"></div>
-    <div class="empty" id="insp-empty" hidden>没有符合条件的灵感，换个筛选试试。</div>
   </section>
 
   <section id="view-icons" class="view" hidden>

@@ -1,44 +1,98 @@
 {
-  "version": 1,
+  "version": 3,
   "updatedAt": "2026-12-17",
   "taxonomy": {
     "categories": [
       {
         "key": "B",
         "label": "B 端",
-        "subcats": [
-          "教育",
-          "医疗",
-          "金融",
-          "AI / 数据大屏",
-          "通用后台"
+        "groups": [
+          {
+            "name": "高校与教育",
+            "children": [
+              "教师端",
+              "学生端",
+              "管理后台"
+            ]
+          },
+          {
+            "name": "通用 SaaS 后台",
+            "children": [
+              "仪表盘",
+              "列表与筛选",
+              "表单与配置"
+            ]
+          },
+          {
+            "name": "医疗与健康"
+          },
+          {
+            "name": "金融与风控"
+          },
+          {
+            "name": "AI 与数据大屏"
+          }
         ]
       },
       {
         "key": "C",
         "label": "C 端",
-        "subcats": [
-          "移动端 App",
-          "Web 官网 / 作品集",
-          "AI 交互",
-          "出行",
-          "健康",
-          "工具效率",
-          "内容社区"
+        "groups": [
+          {
+            "name": "健康与运动"
+          },
+          {
+            "name": "出行与地图"
+          },
+          {
+            "name": "工具与效率"
+          },
+          {
+            "name": "内容与影音"
+          },
+          {
+            "name": "AI 交互"
+          },
+          {
+            "name": "电商与消费"
+          }
         ]
       },
       {
         "key": "P",
         "label": "平面",
-        "subcats": [
-          "节日海报",
-          "电商视觉",
-          "活动主视觉",
-          "品牌 / VI",
-          "包装 / 物料",
-          "社媒配图"
+        "groups": [
+          {
+            "name": "节日海报"
+          },
+          {
+            "name": "电商视觉"
+          },
+          {
+            "name": "活动主视觉"
+          },
+          {
+            "name": "品牌与 VI"
+          },
+          {
+            "name": "包装与物料"
+          },
+          {
+            "name": "社媒配图"
+          }
         ]
       }
+    ],
+    "pageTypes": [
+      "引导页",
+      "登录注册",
+      "首页",
+      "列表与筛选",
+      "详情页",
+      "弹窗",
+      "表单",
+      "仪表盘",
+      "播放器"
     ],
     "styles": [
       "毛玻璃",
@@ -62,180 +116,14 @@
   },
   "items": [
     {
-      "id": "bs-lowpoly-helsinki",
-      "title": "Lowpoly Helsinki 实时交通数字孪生",
-      "subtitle": "Design Compass · 低多边形 3D 城市 + 实时电车",
-      "category": "B",
-      "subcats": [
-        "AI / 数据大屏"
-      ],
-      "platform": "Web",
-      "isFullSet": false,
-      "styles": [],
-      "colors": [
-        "#505350",
-        "#707376",
-        "#A1A49D"
-      ],
-      "notes": [
-        "低多边形 3D 城市做主视口，左上是线路和天气筛选面板，右上是选中车辆的详情卡，右下是视角控制按钮，三个浮层各管一件事。",
-        "整体用低饱和灰绿色，车辆用亮色小标签标出，适合智慧园区、交通监控类大屏参考。"
-      ],
-      "source": "Design Compass",
-      "sourceUrl": "https://designcompass.org/en/2026/12/14/low-poly-helsinki-live-transit-map/",
-      "image": "assets/inspiration/bs-lowpoly-helsinki.jpg",
-      "addedAt": "2026-12-17",
-      "tags": [
-        "数字孪生",
-        "智慧城市",
-        "实时交通",
-        "低多边形"
-      ]
-    },
-    {
-      "id": "bs-ultralight-pokhara-3d",
-      "title": "Ultralight 博卡拉 3D 飞行仿真地图",
-      "subtitle": "Awwwards 提名 · 手绘风 3D 地形交互",
-      "category": "B",
-      "subcats": [
-        "AI / 数据大屏"
-      ],
-      "platform": "Web",
-      "isFullSet": false,
-      "styles": [
-        "清新实拍"
-      ],
-      "colors": [
-        "#3E8BA1",
-        "#305F39",
-        "#889866",
-        "#EFEBDF",
-        "#A9B587"
-      ],
-      "notes": [
-        "3D 地图视口占满画面，左下角放地点信息卡（名称、坐标、海拔），右下角是视角倍率和地图风格切换，控件都贴边，不挡主体。",
-        "手绘风地形配半透明浅色卡片，比常见的深色科技风更柔和，适合虚拟仿真、教学漫游类界面。"
-      ],
-      "source": "Awwwards",
-      "sourceUrl": "https://www.awwwards.com/sites/ultralight-fly-over-pokhara",
-      "image": "assets/inspiration/bs-ultralight-pokhara-3d.jpg",
-      "addedAt": "2026-12-17",
-      "tags": [
-        "3D 交互",
-        "仿真",
-        "地图",
-        "视角切换"
-      ]
-    },
-    {
-      "id": "bs-marble-activity-monitoring",
-      "title": "Marble Imaging 卫星影像活动监测",
-      "subtitle": "Awwwards 提名 · 遥感影像 + 目标框选",
-      "category": "B",
-      "subcats": [
-        "AI / 数据大屏"
-      ],
-      "platform": "Web",
-      "isFullSet": false,
-      "styles": [
-        "极简黑白"
-      ],
-      "colors": [
-        "#222222",
-        "#E9E9E9",
-        "#6B6261",
-        "#BBB6B7"
-      ],
-      "notes": [
-        "卫星影像上用红色检测框标出目标，右侧放目标属性和小地图，检测结果和影像在同一画面里对照。",
-        "浅灰底配编号列表和底部标签切换，监控类界面显得专业、克制。"
-      ],
-      "source": "Awwwards",
-      "sourceUrl": "https://www.awwwards.com/sites/marble-imaging",
-      "image": "assets/inspiration/bs-marble-activity-monitoring.jpg",
-      "addedAt": "2026-12-17",
-      "tags": [
-        "遥感",
-        "目标检测",
-        "监控",
-        "影像"
-      ]
-    },
-    {
-      "id": "bs-marble-constellation-hud",
-      "title": "Marble Imaging 卫星星座监控 HUD",
-      "subtitle": "Awwwards 提名 · 点阵世界地图 + 时间轴",
-      "category": "B",
-      "subcats": [
-        "AI / 数据大屏"
-      ],
-      "platform": "Web",
-      "isFullSet": false,
-      "styles": [
-        "低饱和深色"
-      ],
-      "colors": [
-        "#181B24"
-      ],
-      "notes": [
-        "点阵世界地图做底，卫星轨迹和时间轴叠在上方，底部用分段导航切换卫星、频段、星座，监控信息分区清楚。",
-        "深灰蓝底配灰白点阵，只用一处红色标记当前进度，数据密度高但不刺眼。"
-      ],
-      "source": "Awwwards",
-      "sourceUrl": "https://www.awwwards.com/sites/marble-imaging",
-      "image": "assets/inspiration/bs-marble-constellation-hud.jpg",
-      "addedAt": "2026-12-17",
-      "tags": [
-        "空间监控",
-        "卫星",
-        "HUD",
-        "时间轴"
-      ]
-    },
-    {
-      "id": "bs-gokyo-terrain",
-      "title": "GOKYO 三维地形数字孪生与 HUD 面板",
-      "subtitle": "Awwwards 提名 · 真实地形 WebGL 实时渲染",
-      "category": "B",
-      "subcats": [
-        "AI / 数据大屏"
-      ],
-      "platform": "Web",
-      "isFullSet": false,
-      "styles": [
-        "低饱和深色"
-      ],
-      "colors": [
-        "#3F2A2A",
-        "#17141A"
-      ],
-      "notes": [
-        "3D 视口铺满全屏，信息面板用半透明深色浮在左侧，层级靠明暗和留白区分，不靠边框堆叠。",
-        "等高线地形配暖铜色调，只在关键点位用一点亮色，整体克制，适合做指挥舱、园区孪生大屏的配色参考。"
-      ],
-      "source": "Awwwards",
-      "sourceUrl": "https://www.awwwards.com/sites/gokyo",
-      "image": "assets/inspiration/bs-gokyo-terrain.jpg",
-      "addedAt": "2026-12-17",
-      "tags": [
-        "数字孪生",
-        "三维地形",
-        "HUD",
-        "空间可视化"
-      ]
-    },
-    {
       "id": "wx-01",
-      "category": "C",
-      "platform": "移动端",
-      "isFullSet": true,
-      "screens": 3,
       "title": "蓝调毛玻璃音乐 App",
       "subtitle": "引导页 · 推荐歌单 · 播放器",
-      "subcats": [
-        "移动端 App",
-        "内容社区"
-      ],
+      "category": "C",
+      "group": "内容与影音",
+      "platform": "移动端",
+      "isFullSet": true,
+      "split": true,
       "styles": [
         "毛玻璃"
       ],
@@ -257,22 +145,39 @@
         "玻璃拟态"
       ],
       "image": "assets/inspiration/wx-01.jpg",
+      "screens": [
+        {
+          "no": "01",
+          "label": "引导页",
+          "pageType": "引导页",
+          "image": "assets/inspiration/wx-01-01.jpg"
+        },
+        {
+          "no": "02",
+          "label": "推荐歌单",
+          "pageType": "列表与筛选",
+          "image": "assets/inspiration/wx-01-02.jpg"
+        },
+        {
+          "no": "03",
+          "label": "播放器",
+          "pageType": "播放器",
+          "image": "assets/inspiration/wx-01-03.jpg"
+        }
+      ],
       "source": "UI范 / 微信",
       "sourceUrl": "https://mp.weixin.qq.com/s/CoCUFfR6WNvkIgIgyJepGQ",
       "addedAt": "2026-12-17"
     },
     {
       "id": "wx-02",
-      "category": "B",
-      "platform": "移动端",
-      "isFullSet": true,
-      "screens": 3,
       "title": "深橄榄绿网络安全风控 App",
       "subtitle": "风险事件 · 供应商详情 · 风险时间线",
-      "subcats": [
-        "通用后台",
-        "AI / 数据大屏"
-      ],
+      "category": "B",
+      "group": "金融与风控",
+      "platform": "移动端",
+      "isFullSet": true,
+      "split": true,
       "styles": [
         "低饱和深色"
       ],
@@ -295,22 +200,39 @@
         "B 端移动"
       ],
       "image": "assets/inspiration/wx-02.jpg",
+      "screens": [
+        {
+          "no": "01",
+          "label": "风险概览",
+          "pageType": "详情页",
+          "image": "assets/inspiration/wx-02-01.jpg"
+        },
+        {
+          "no": "02",
+          "label": "供应商详情",
+          "pageType": "详情页",
+          "image": "assets/inspiration/wx-02-02.jpg"
+        },
+        {
+          "no": "03",
+          "label": "风险时间线",
+          "pageType": "仪表盘",
+          "image": "assets/inspiration/wx-02-03.jpg"
+        }
+      ],
       "source": "UI范 / 微信",
       "sourceUrl": "https://mp.weixin.qq.com/s/CoCUFfR6WNvkIgIgyJepGQ",
       "addedAt": "2026-12-17"
     },
     {
       "id": "wx-03",
-      "category": "C",
-      "platform": "移动端",
-      "isFullSet": true,
-      "screens": 3,
       "title": "清新实拍植物养护 App",
       "subtitle": "我的植物 · 天气养护 · 植物详情",
-      "subcats": [
-        "移动端 App",
-        "工具效率"
-      ],
+      "category": "C",
+      "group": "工具与效率",
+      "platform": "移动端",
+      "isFullSet": true,
+      "split": true,
       "styles": [
         "清新实拍"
       ],
@@ -332,22 +254,39 @@
         "实拍"
       ],
       "image": "assets/inspiration/wx-03.jpg",
+      "screens": [
+        {
+          "no": "01",
+          "label": "我的植物",
+          "pageType": "首页",
+          "image": "assets/inspiration/wx-03-01.jpg"
+        },
+        {
+          "no": "02",
+          "label": "天气与养护",
+          "pageType": "首页",
+          "image": "assets/inspiration/wx-03-02.jpg"
+        },
+        {
+          "no": "03",
+          "label": "植物详情",
+          "pageType": "详情页",
+          "image": "assets/inspiration/wx-03-03.jpg"
+        }
+      ],
       "source": "UI范 / 微信",
       "sourceUrl": "https://mp.weixin.qq.com/s/CoCUFfR6WNvkIgIgyJepGQ",
       "addedAt": "2026-12-17"
     },
     {
       "id": "wx-04",
-      "category": "C",
-      "platform": "移动端",
-      "isFullSet": true,
-      "screens": 3,
       "title": "黑白极简观影匹配 App",
       "subtitle": "引导 · 影片卡片 · 心情选择",
-      "subcats": [
-        "移动端 App",
-        "内容社区"
-      ],
+      "category": "C",
+      "group": "内容与影音",
+      "platform": "移动端",
+      "isFullSet": true,
+      "split": true,
       "styles": [
         "极简黑白"
       ],
@@ -369,22 +308,39 @@
         "黑白"
       ],
       "image": "assets/inspiration/wx-04.jpg",
+      "screens": [
+        {
+          "no": "01",
+          "label": "引导页",
+          "pageType": "引导页",
+          "image": "assets/inspiration/wx-04-01.jpg"
+        },
+        {
+          "no": "02",
+          "label": "影片详情",
+          "pageType": "详情页",
+          "image": "assets/inspiration/wx-04-02.jpg"
+        },
+        {
+          "no": "03",
+          "label": "心情选择",
+          "pageType": "表单",
+          "image": "assets/inspiration/wx-04-03.jpg"
+        }
+      ],
       "source": "UI范 / 微信",
       "sourceUrl": "https://mp.weixin.qq.com/s/CoCUFfR6WNvkIgIgyJepGQ",
       "addedAt": "2026-12-17"
     },
     {
       "id": "wx-05",
-      "category": "C",
-      "platform": "移动端",
-      "isFullSet": true,
-      "screens": 3,
       "title": "活力撞色羽毛球约课 App",
       "subtitle": "引导页 · 课程首页 · 场馆详情与预约",
-      "subcats": [
-        "移动端 App",
-        "健康"
-      ],
+      "category": "C",
+      "group": "健康与运动",
+      "platform": "移动端",
+      "isFullSet": true,
+      "split": true,
       "styles": [
         "活力撞色"
       ],
@@ -407,22 +363,39 @@
         "攀岩小程序可参考"
       ],
       "image": "assets/inspiration/wx-05.jpg",
+      "screens": [
+        {
+          "no": "01",
+          "label": "引导页",
+          "pageType": "引导页",
+          "image": "assets/inspiration/wx-05-01.jpg"
+        },
+        {
+          "no": "02",
+          "label": "课程首页",
+          "pageType": "首页",
+          "image": "assets/inspiration/wx-05-02.jpg"
+        },
+        {
+          "no": "03",
+          "label": "场馆详情",
+          "pageType": "详情页",
+          "image": "assets/inspiration/wx-05-03.jpg"
+        }
+      ],
       "source": "UI范 / 微信",
       "sourceUrl": "https://mp.weixin.qq.com/s/CoCUFfR6WNvkIgIgyJepGQ",
       "addedAt": "2026-12-17"
     },
     {
       "id": "wx-06",
-      "category": "C",
-      "platform": "移动端",
-      "isFullSet": true,
-      "screens": 3,
       "title": "薄荷绿压力与健身 App",
       "subtitle": "压力评估 · 今日数据 · 训练计划",
-      "subcats": [
-        "移动端 App",
-        "健康"
-      ],
+      "category": "C",
+      "group": "健康与运动",
+      "platform": "移动端",
+      "isFullSet": true,
+      "split": false,
       "styles": [
         "毛玻璃"
       ],
@@ -444,22 +417,36 @@
         "数据可视化"
       ],
       "image": "assets/inspiration/wx-06.jpg",
+      "screens": [
+        {
+          "no": "01",
+          "label": "压力评估",
+          "pageType": "表单"
+        },
+        {
+          "no": "02",
+          "label": "今日数据",
+          "pageType": "首页"
+        },
+        {
+          "no": "03",
+          "label": "训练计划",
+          "pageType": "列表与筛选"
+        }
+      ],
       "source": "UI范 / 微信",
       "sourceUrl": "https://mp.weixin.qq.com/s/CoCUFfR6WNvkIgIgyJepGQ",
       "addedAt": "2026-12-17"
     },
     {
       "id": "wx-07",
-      "category": "C",
-      "platform": "移动端",
-      "isFullSet": true,
-      "screens": 3,
       "title": "鼠尾草绿营养补剂 App",
       "subtitle": "补剂计划 · 身体状态 · 产品推荐",
-      "subcats": [
-        "移动端 App",
-        "健康"
-      ],
+      "category": "C",
+      "group": "健康与运动",
+      "platform": "移动端",
+      "isFullSet": true,
+      "split": false,
       "styles": [
         "毛玻璃",
         "产品展示"
@@ -482,22 +469,36 @@
         "环形图表"
       ],
       "image": "assets/inspiration/wx-07.jpg",
+      "screens": [
+        {
+          "no": "01",
+          "label": "补剂计划",
+          "pageType": "首页"
+        },
+        {
+          "no": "02",
+          "label": "身体状态",
+          "pageType": "表单"
+        },
+        {
+          "no": "03",
+          "label": "产品推荐",
+          "pageType": "列表与筛选"
+        }
+      ],
       "source": "UI范 / 微信",
       "sourceUrl": "https://mp.weixin.qq.com/s/CoCUFfR6WNvkIgIgyJepGQ",
       "addedAt": "2026-12-17"
     },
     {
       "id": "wx-08",
-      "category": "C",
-      "platform": "移动端",
-      "isFullSet": true,
-      "screens": 3,
       "title": "奶油米色任务管理 App",
       "subtitle": "引导页 · 今日任务 · 日程",
-      "subcats": [
-        "移动端 App",
-        "工具效率"
-      ],
+      "category": "C",
+      "group": "工具与效率",
+      "platform": "移动端",
+      "isFullSet": true,
+      "split": true,
       "styles": [
         "奶油暖色"
       ],
@@ -519,22 +520,39 @@
         "课表可参考"
       ],
       "image": "assets/inspiration/wx-08.jpg",
+      "screens": [
+        {
+          "no": "01",
+          "label": "引导页",
+          "pageType": "引导页",
+          "image": "assets/inspiration/wx-08-01.jpg"
+        },
+        {
+          "no": "02",
+          "label": "今日任务",
+          "pageType": "首页",
+          "image": "assets/inspiration/wx-08-02.jpg"
+        },
+        {
+          "no": "03",
+          "label": "日程安排",
+          "pageType": "列表与筛选",
+          "image": "assets/inspiration/wx-08-03.jpg"
+        }
+      ],
       "source": "UI范 / 微信",
       "sourceUrl": "https://mp.weixin.qq.com/s/CoCUFfR6WNvkIgIgyJepGQ",
       "addedAt": "2026-12-17"
     },
     {
       "id": "wx-09",
-      "category": "C",
-      "platform": "移动端",
-      "isFullSet": true,
-      "screens": 3,
       "title": "深棕暖光智能家居 App",
       "subtitle": "引导页 · 设备总览 · 温控",
-      "subcats": [
-        "移动端 App",
-        "工具效率"
-      ],
+      "category": "C",
+      "group": "工具与效率",
+      "platform": "移动端",
+      "isFullSet": true,
+      "split": true,
       "styles": [
         "深色暖光 3D",
         "产品展示"
@@ -557,22 +575,39 @@
         "深色模式"
       ],
       "image": "assets/inspiration/wx-09.jpg",
+      "screens": [
+        {
+          "no": "01",
+          "label": "引导页",
+          "pageType": "引导页",
+          "image": "assets/inspiration/wx-09-01.jpg"
+        },
+        {
+          "no": "02",
+          "label": "设备总览",
+          "pageType": "首页",
+          "image": "assets/inspiration/wx-09-02.jpg"
+        },
+        {
+          "no": "03",
+          "label": "温控详情",
+          "pageType": "详情页",
+          "image": "assets/inspiration/wx-09-03.jpg"
+        }
+      ],
       "source": "UI范 / 微信",
       "sourceUrl": "https://mp.weixin.qq.com/s/CoCUFfR6WNvkIgIgyJepGQ",
       "addedAt": "2026-12-17"
     },
     {
       "id": "wx-10",
-      "category": "C",
-      "platform": "移动端",
-      "isFullSet": true,
-      "screens": 3,
       "title": "浅灰薄荷电单车出行 App",
       "subtitle": "车辆首页 · 车型详情 · 骑行导航",
-      "subcats": [
-        "移动端 App",
-        "出行"
-      ],
+      "category": "C",
+      "group": "出行与地图",
+      "platform": "移动端",
+      "isFullSet": true,
+      "split": true,
       "styles": [
         "清新实拍",
         "产品展示"
@@ -595,429 +630,30 @@
         "导航"
       ],
       "image": "assets/inspiration/wx-10.jpg",
+      "screens": [
+        {
+          "no": "01",
+          "label": "车辆首页",
+          "pageType": "首页",
+          "image": "assets/inspiration/wx-10-01.jpg"
+        },
+        {
+          "no": "02",
+          "label": "车型详情",
+          "pageType": "详情页",
+          "image": "assets/inspiration/wx-10-02.jpg"
+        },
+        {
+          "no": "03",
+          "label": "骑行导航",
+          "pageType": "详情页",
+          "image": "assets/inspiration/wx-10-03.jpg"
+        }
+      ],
       "source": "UI范 / 微信",
       "sourceUrl": "https://mp.weixin.qq.com/s/CoCUFfR6WNvkIgIgyJepGQ",
       "addedAt": "2026-12-17"
-    },
-    {
-      "id": "aw-calcom",
-      "title": "Cal.com 日程预约 SaaS 官网",
-      "subtitle": "Awwwards 提名 · 2026-11",
-      "category": "B",
-      "subcats": [
-        "通用后台"
-      ],
-      "platform": "Web",
-      "styles": [
-        "极简黑白"
-      ],
-      "colors": [
-        "#F7F7F7",
-        "#FFFFFF",
-        "#111111",
-        "#B4B4B2",
-        "#6B6B6B"
-      ],
-      "notes": [
-        "SaaS 官网的教科书写法：一句大标题加两个按钮，下面直接放产品界面截图。",
-        "黑白灰为主，产品截图就是最好的视觉。",
-        "可借鉴：B 端产品官网首屏、预约/排期类功能的界面。"
-      ],
-      "source": "Awwwards",
-      "sourceUrl": "https://www.awwwards.com/sites/cal-com-2",
-      "image": "assets/inspiration/aw-calcom.jpg",
-      "tags": [
-        "SaaS",
-        "预约",
-        "官网"
-      ],
-      "isFullSet": false,
-      "addedAt": "2026-12-17"
-    },
-    {
-      "id": "aw-sums-labs",
-      "title": "Sums Labs 金融数据平台",
-      "subtitle": "Awwwards 提名 · 2026-11",
-      "category": "B",
-      "subcats": [
-        "金融",
-        "AI / 数据大屏"
-      ],
-      "platform": "Web",
-      "styles": [
-        "活力撞色"
-      ],
-      "colors": [
-        "#E5E4DF",
-        "#FF4715",
-        "#3C1B12",
-        "#1A1A1A",
-        "#FFFFFF"
-      ],
-      "notes": [
-        "把复杂财务数据做成可追溯的关系图，主标语「Make complex data human-readable」。",
-        "大面积橙红配米灰，加像素点阵元素，金融产品也能有个性。",
-        "可借鉴：数据关系图、溯源类可视化的表达方式。"
-      ],
-      "source": "Awwwards",
-      "sourceUrl": "https://www.awwwards.com/sites/sums-labs",
-      "image": "assets/inspiration/aw-sums-labs.jpg",
-      "tags": [
-        "金融",
-        "数据可视化",
-        "关系图"
-      ],
-      "isFullSet": false,
-      "addedAt": "2026-12-17"
-    },
-    {
-      "id": "aw-voyc",
-      "title": "Voyc 金融合规对话分析",
-      "subtitle": "Awwwards 提名 · 2026-12",
-      "category": "B",
-      "subcats": [
-        "金融",
-        "AI / 数据大屏"
-      ],
-      "platform": "Web",
-      "styles": [
-        "弥散渐变"
-      ],
-      "colors": [
-        "#E9E9E9",
-        "#F4C9B8",
-        "#A9C4F0",
-        "#CDB5BA",
-        "#1C1C1C"
-      ],
-      "notes": [
-        "面向受监管金融机构的 AI 对话分析产品，用两个对话的人物剪影表达「沟通」。",
-        "柔和的粉蓝弥散渐变，让严肃的合规产品显得友好。",
-        "可借鉴：AI 类 B 端产品的品牌视觉，不必一律科技蓝。"
-      ],
-      "source": "Awwwards",
-      "sourceUrl": "https://www.awwwards.com/sites/voyc",
-      "image": "assets/inspiration/aw-voyc.jpg",
-      "tags": [
-        "AI",
-        "金融",
-        "合规",
-        "品牌"
-      ],
-      "isFullSet": false,
-      "addedAt": "2026-12-17"
-    },
-    {
-      "id": "aw-instinctor-chat",
-      "title": "Instinctor 智能客服对话",
-      "subtitle": "Awwwards 提名 · 2026-12",
-      "category": "B",
-      "subcats": [
-        "AI / 数据大屏"
-      ],
-      "platform": "Web",
-      "styles": [
-        "低饱和深色"
-      ],
-      "colors": [
-        "#080B19",
-        "#0D3A3C",
-        "#2A6573",
-        "#4FC3C8",
-        "#D8E1E3"
-      ],
-      "notes": [
-        "网站内嵌 AI 客服：按企业自己的资料回答、对接日历预约、可转人工。",
-        "深蓝绿底配手机里的对话气泡，AI 产品展示很直观。",
-        "可借鉴：AI 问答界面的气泡样式和产品展示方式，可参考做南传 AI 问答区。"
-      ],
-      "source": "Awwwards",
-      "sourceUrl": "https://www.awwwards.com/sites/instinctor-smart-chat",
-      "image": "assets/inspiration/aw-instinctor-chat.jpg",
-      "tags": [
-        "AI 问答",
-        "客服",
-        "对话"
-      ],
-      "isFullSet": false,
-      "addedAt": "2026-12-17"
-    },
-    {
-      "id": "aw-content-architecture",
-      "title": "The Content Architecture 开发套件",
-      "subtitle": "Awwwards 每日最佳 SOTD · 2026-12-15",
-      "category": "B",
-      "subcats": [
-        "通用后台"
-      ],
-      "platform": "Web",
-      "styles": [
-        "极简黑白"
-      ],
-      "colors": [
-        "#EFEEE9",
-        "#1D1D1D",
-        "#8A8B8B",
-        "#4A4A4B",
-        "#ADADAD"
-      ],
-      "notes": [
-        "给工程师和 AI Agent 用的内容架构套件，用 IDE 风格展示内容。",
-        "米灰底加黑色等宽字体，技术感强但很克制。",
-        "可借鉴：文档、知识库、开发者工具类页面的排版。"
-      ],
-      "source": "Awwwards",
-      "sourceUrl": "https://www.awwwards.com/sites/the-content-architecture",
-      "image": "assets/inspiration/aw-content-architecture.jpg",
-      "tags": [
-        "开发者工具",
-        "文档",
-        "知识库"
-      ],
-      "isFullSet": false,
-      "addedAt": "2026-12-17"
-    },
-    {
-      "id": "aw-pedagogia-parma",
-      "title": "Pedagogia Parma 教育专家网站",
-      "subtitle": "Awwwards 提名 · 2026-11",
-      "category": "C",
-      "subcats": [
-        "Web 官网 / 作品集"
-      ],
-      "platform": "Web",
-      "styles": [
-        "极简黑白"
-      ],
-      "colors": [
-        "#EAEBEF",
-        "#F2B8A2",
-        "#A7C7E7",
-        "#C9E3B5",
-        "#2B2B2B"
-      ],
-      "notes": [
-        "一位教育学者的个人网站，像翻笔记本一样展开她的教学方法。",
-        "浅灰底加四块柔和的 3D 拼图，教育主题温和不幼稚。",
-        "可借鉴：教育类官网、课程介绍页的插画和留白。"
-      ],
-      "source": "Awwwards",
-      "sourceUrl": "https://www.awwwards.com/sites/pedagogia-parma",
-      "image": "assets/inspiration/aw-pedagogia-parma.jpg",
-      "tags": [
-        "教育",
-        "个人网站",
-        "3D 拼图"
-      ],
-      "isFullSet": false,
-      "addedAt": "2026-12-17"
-    },
-    {
-      "id": "aw-yogi-suria",
-      "title": "Yogi Suria — One Thread 作品集",
-      "subtitle": "Awwwards 每日最佳 SOTD · 2026-12-14",
-      "category": "C",
-      "subcats": [
-        "Web 官网 / 作品集"
-      ],
-      "platform": "Web",
-      "styles": [
-        "深色暖光 3D"
-      ],
-      "colors": [
-        "#160B11",
-        "#840210",
-        "#FF2A2A",
-        "#46030B",
-        "#7F524F"
-      ],
-      "notes": [
-        "设计工程师的作品集，一段不切镜头的 3D 滚动叙事，一根红线串起 6 个章节。",
-        "只有黑和红两种颜色，叙事感很强。",
-        "可借鉴：作品集怎么用一条主线串起各个章节。"
-      ],
-      "source": "Awwwards",
-      "sourceUrl": "https://www.awwwards.com/sites/yogi-suria-one-thread",
-      "image": "assets/inspiration/aw-yogi-suria.jpg",
-      "tags": [
-        "作品集",
-        "3D",
-        "滚动叙事"
-      ],
-      "isFullSet": false,
-      "addedAt": "2026-12-17"
-    },
-    {
-      "id": "dc-openai-skydive",
-      "title": "OpenAI Skydive 屏幕指引助手",
-      "subtitle": "Design Compass · 2026-12-16",
-      "category": "C",
-      "subcats": [
-        "AI 交互",
-        "工具效率"
-      ],
-      "platform": "桌面端",
-      "styles": [
-        "弥散渐变"
-      ],
-      "colors": [
-        "#7FD3F4",
-        "#E2EEF7",
-        "#3D7BF0",
-        "#B698BD",
-        "#F5F5F7"
-      ],
-      "notes": [
-        "问它怎么用某个功能，它会直接在你打开的软件上画圈，告诉你点哪里。",
-        "图标用柔和的蓝色云朵加弥散光，延续 macOS 的质感。",
-        "可借鉴：AI 引导、新手教程怎么直接标在界面上，而不是另开说明页。"
-      ],
-      "source": "Design Compass",
-      "sourceUrl": "https://designcompass.org/en/2026/12/16/openai-skydive-mac-interface/",
-      "image": "assets/inspiration/dc-openai-skydive.jpg",
-      "tags": [
-        "AI 交互",
-        "引导",
-        "桌面端"
-      ],
-      "isFullSet": false,
-      "addedAt": "2026-12-17"
-    },
-    {
-      "id": "p-dino-packaging",
-      "title": "Diextingtion 荧光恐龙可降解包装",
-      "subtitle": "Koto 与 Diextingtion 合作的可堆肥包装品牌，把已灭绝的恐龙画成主角，配荧光色。",
-      "category": "P",
-      "subcats": [
-        "包装 / 物料",
-        "品牌 / VI"
-      ],
-      "platform": "平面",
-      "isFullSet": false,
-      "styles": [],
-      "colors": [
-        "#7FAEDF",
-        "#323826",
-        "#C3C6DD",
-        "#0A0B11",
-        "#8F7A74"
-      ],
-      "notes": [
-        "深色包装底上用荧光色画恐龙线稿，醒目又不杂乱。",
-        "品牌名、图形和材质语言统一，包装本身就是品牌识别。",
-        "可借鉴：文创、礼盒类包装怎么用插画建立系列感。"
-      ],
-      "source": "Design Compass",
-      "sourceUrl": "https://designcompass.org/en/2026/11/27/de-extinction-dinosaur-packaging/",
-      "image": "assets/inspiration/p-dino-packaging.jpg",
-      "addedAt": "2026-12-17",
-      "tags": [
-        "包装",
-        "恐龙",
-        "荧光色",
-        "可持续"
-      ]
-    },
-    {
-      "id": "p-gob-earplugs",
-      "title": "GOB 耳塞品牌与包装",
-      "subtitle": "Walk a Thought 为耳塞品牌 GOB 做的视觉识别和包装，logo 由三个相连的椭圆组成。",
-      "category": "P",
-      "subcats": [
-        "品牌 / VI",
-        "包装 / 物料"
-      ],
-      "platform": "平面",
-      "isFullSet": false,
-      "styles": [],
-      "colors": [
-        "#03050B",
-        "#044677",
-        "#315C74",
-        "#688599",
-        "#082139"
-      ],
-      "notes": [
-        "三个相连的椭圆构成 logo，简单、好记，直接呼应产品形态。",
-        "深蓝渐变底配大面积 logo，品牌气质安静、克制。",
-        "可借鉴：用产品形态抽象出品牌图形的思路。"
-      ],
-      "source": "Design Compass",
-      "sourceUrl": "https://designcompass.org/en/2026/12/04/gob-earplugs-brand-identity-packaging/",
-      "image": "assets/inspiration/p-gob-earplugs.jpg",
-      "addedAt": "2026-12-17",
-      "tags": [
-        "品牌",
-        "logo",
-        "渐变"
-      ]
-    },
-    {
-      "id": "p-milano-olympics-poster",
-      "title": "米兰冬奥会海报 · 美食 × 运动",
-      "subtitle": "2026 米兰-科尔蒂纳冬奥会把意大利美食放进运动海报，让赛事宣传更有记忆点。",
-      "category": "P",
-      "subcats": [
-        "活动主视觉",
-        "节日海报"
-      ],
-      "platform": "平面",
-      "isFullSet": false,
-      "styles": [],
-      "colors": [
-        "#D7D6D6",
-        "#ADA9A0",
-        "#806F5E"
-      ],
-      "notes": [
-        "把甜筒冰淇淋和滑雪小人拼在一起，一个画面同时讲运动和美食。",
-        "浅灰底加暖色食物，画面干净，主体突出。",
-        "可借鉴：活动主视觉怎么用一个巧思把两个主题合在一起。"
-      ],
-      "source": "Design Compass",
-      "sourceUrl": "https://designcompass.org/en/2026/02/10/milano-winter-olympics-poster-a-fusion-of-gastronomy-and-sports/",
-      "image": "assets/inspiration/p-milano-olympics-poster.jpg",
-      "addedAt": "2026-12-17",
-      "tags": [
-        "海报",
-        "冬奥",
-        "创意合成"
-      ]
-    },
-    {
-      "id": "p-brand-advent-christmas",
-      "title": "品牌圣诞降临日历合集",
-      "subtitle": "多个品牌通过圣诞降临日历表达各自的节日态度，节日设计已经不只是礼盒堆叠。",
-      "category": "P",
-      "subcats": [
-        "节日海报",
-        "包装 / 物料"
-      ],
-      "platform": "平面",
-      "isFullSet": false,
-      "styles": [],
-      "colors": [
-        "#DDD9D1",
-        "#21130C",
-        "#263A2F",
-        "#564634",
-        "#848273"
-      ],
-      "notes": [
-        "节日视觉用品牌自己的图形语言来做，不会千篇一律。",
-        "包装、插画和产品陈列组合成一组节日物料。",
-        "可借鉴：节日海报、节日礼盒和社媒配图的系列化做法。"
-      ],
-      "source": "Design Compass",
-      "sourceUrl": "https://designcompass.org/en/2025/12/24/five-brand-advent-calendars-that-beautifully-celebrate-christmas/",
-      "image": "assets/inspiration/p-brand-advent-christmas.jpg",
-      "addedAt": "2026-12-17",
-      "tags": [
-        "圣诞",
-        "节日",
-        "降临日历",
-        "礼盒"
-      ]
     }
-  ]
+  ],
+  "screenSchema": "screens 为逐屏数组：no 编号、label 页面名称、pageType 页面类型（取 taxonomy.pageTypes）、image 单屏图路径（可选）。split=false 表示原稿为倾斜/重叠样机，未拆单屏，画廊只展示整套高清图，screens 仍记录每屏的名称与页面类型。"
 }

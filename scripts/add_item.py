@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
-"""Add one inspiration item to data/inspiration.json.
-Downloads (or copies) the image, resizes to 960px-wide JPEG, extracts a palette."""
+"""Add one inspiration item to data/inspiration.json (v3 schema).
+Downloads (or copies) the cover image, resizes to 1280px-wide JPEG, extracts a palette.
+
+v3 目录：--category B|C|P，--group 取该大类下的一级目录（如 金融与风控 / 健康与运动），
+--subgroups 可选，三级目录（如 教师端 / 仪表盘）。
+逐屏：--screen "01|引导页|引导页|/path/or/url" 可重复；第三段为页面类型（taxonomy.pageTypes），
+第四段可选，为该单屏图片（本地路径或 URL），没有单屏图时省略（倾斜样机整套展示）。"""
 import argparse, json, os, sys, io, datetime, urllib.request
 from PIL import Image
 
@@ -20,7 +25,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--id", required=True); ap.add_argument("--title", required=True)
     ap.add_argument("--subtitle", default=""); ap.add_argument("--category", choices=["B", "C", "P"], required=True)
-    ap.add_argument("--subcats", required=True, help="逗号分隔，取自 taxonomy")
+    ap.add_argument("--group", required=True, help="一级目录，取自 taxonomy.categories[].groups[].name")
+    ap.add_argument("--subgroups", default="", help="可选，三级目录，逗号分隔")
+    ap.add_argument("--screen", action="append", default=[], help="逐屏：编号|页面名称|页面类型|单屏图(可选)")
+    ap.add_argument("--width", type=int, default=1280, help="封面输出宽度，默认 1280")
     ap.add_argument("--platform", default="Web"); ap.add_argument("--styles", default="")
     ap.add_argument("--notes", default="", help="用 | 分隔多条借鉴点")
     ap.add_argument("--source", required=True); ap.add_argument("--source-url", required=True)
@@ -35,19 +43,41 @@ def main():
         im = Image.open(io.BytesIO(urllib.request.urlopen(req, timeout=30).read()))
     elif a.image_file: im = Image.open(a.image_file)
     else: sys.exit("需要 --image-url 或 --image-file")
-    im = im.convert("RGB"); w = 960; h = round(im.height * w / im.width)
+    def load(src):
+        if src.startswith("http"):
+            req = urllib.request.Request(src, headers={"User-Agent": "Mozilla/5.0"})
+            return Image.open(io.BytesIO(urllib.request.urlopen(req, timeout=30).read()))
+        return Image.open(src)
+    def save(im, rel, width, q):
+        im = im.convert("RGB")
+        if im.width > width:
+            im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+        im.save(os.path.join(ROOT, rel), "JPEG", quality=q, optimize=True, progressive=True)
+        return im
     rel = "assets/inspiration/%s.jpg" % a.id
-    im.resize((w, h), Image.LANCZOS).save(os.path.join(ROOT, rel), "JPEG", quality=82, optimize=True, progressive=True)
+    im = save(im, rel, a.width, 90)
     split = lambda s, sep=",": [x.strip() for x in s.split(sep) if x.strip()]
-    tx = data["taxonomy"]; valid = [s for c in tx["categories"] if c["key"] == a.category for s in c["subcats"]]
-    for s in split(a.subcats):
-        if s not in valid: sys.exit("subcat 不在 taxonomy 中: %s（可选：%s）" % (s, "、".join(valid)))
+    tx = data["taxonomy"]; cat = [c for c in tx["categories"] if c["key"] == a.category][0]
+    groups = {g["name"]: g for g in cat["groups"]}
+    if a.group not in groups: sys.exit("group 不在 %s 目录中（可选：%s）" % (cat["label"], "、".join(groups)))
+    for s in split(a.subgroups):
+        if s not in groups[a.group].get("children", []): sys.exit("subgroup 不在「%s」下（可选：%s）" % (a.group, "、".join(groups[a.group].get("children", [])) or "无"))
+    screens = []
+    for k, raw in enumerate(a.screen):
+        parts = [x.strip() for x in raw.split("|")]
+        if len(parts) < 3: sys.exit("--screen 格式：编号|页面名称|页面类型|单屏图(可选)")
+        if parts[2] not in tx["pageTypes"]: sys.exit("页面类型不在 taxonomy.pageTypes 中：%s（可选：%s）" % (parts[2], "、".join(tx["pageTypes"])))
+        sc = {"no": parts[0] or "%02d" % (k + 1), "label": parts[1], "pageType": parts[2]}
+        if len(parts) > 3 and parts[3]:
+            srel = "assets/inspiration/%s-%s.jpg" % (a.id, sc["no"])
+            save(load(parts[3]), srel, 900, 92); sc["image"] = srel
+        screens.append(sc)
     item = {"id": a.id, "title": a.title, "subtitle": a.subtitle, "category": a.category,
-            "subcats": split(a.subcats), "platform": a.platform, "isFullSet": a.full_set,
+            "group": a.group, "subgroups": split(a.subgroups), "platform": a.platform, "isFullSet": a.full_set, "split": any("image" in x for x in screens),
             "styles": split(a.styles), "colors": split(a.colors) or palette(im),
             "notes": split(a.notes, "|"), "source": a.source, "sourceUrl": a.source_url,
             "image": rel, "addedAt": datetime.date.today().isoformat(), "tags": split(a.tags)}
-    if a.screens: item["screens"] = a.screens
+    item["screens"] = screens if screens else ([{"no": "%02d" % (k + 1), "label": "", "pageType": ""} for k in range(a.screens)] if a.screens else [])
     data["items"].insert(0, item); data["updatedAt"] = item["addedAt"]
     json.dump(data, open(DATA, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     print("added", a.id, "->", rel, "total", len(data["items"]))

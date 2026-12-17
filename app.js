@@ -1,6 +1,8 @@
 (function () {
   "use strict";
-  var state = { tab: "inspiration", q: "", cat: "all", sub: null, style: null, fullset: false, iconStyle: null, iconScene: null };
+  var state = { tab: "inspiration", q: "", cat: "all", group: null, child: null, page: null, style: null, treeQ: "", iconStyle: null, iconScene: null };
+  var collapsed = {};
+  var gal = null;
   var DATA = { insp: null, icons: null, docs: null };
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
@@ -34,71 +36,138 @@
   }
 
   /* ---------- inspiration ---------- */
+  function pages(it) { var a = [{ no: "00", label: "整套展示", pageType: "整套", image: it.image, full: true }]; (it.screens || []).forEach(function (s) { if (s.image) a.push(s); }); return a; }
+  function screenCount(it) { return (it.screens || []).length || 1; }
+  function pageTypesOf(it) { var a = []; (it.screens || []).forEach(function (s) { if (s.pageType && a.indexOf(s.pageType) < 0) a.push(s.pageType); }); return a; }
+  function inChild(it, child) { return (it.subgroups || []).indexOf(child) > -1 || pageTypesOf(it).indexOf(child) > -1; }
   function inspFiltered(ignore) {
     return DATA.insp.items.filter(function (it) {
-      if (ignore !== "cat" && state.cat !== "all" && it.category !== state.cat) return false;
-      if (ignore !== "sub" && state.sub && it.subcats.indexOf(state.sub) < 0) return false;
+      if (ignore !== "tree" && state.cat !== "all" && it.category !== state.cat) return false;
+      if (ignore !== "tree" && state.group && it.group !== state.group) return false;
+      if (ignore !== "tree" && state.child && !inChild(it, state.child)) return false;
+      if (ignore !== "page" && state.page && pageTypesOf(it).indexOf(state.page) < 0) return false;
       if (ignore !== "style" && state.style && it.styles.indexOf(state.style) < 0) return false;
-      if (state.fullset && !it.isFullSet) return false;
-      return matchQ([it.title, it.subtitle, it.subcats.join(" "), it.styles.join(" "), (it.tags || []).join(" "), it.source, it.platform, catLabel(it.category)]);
+      var sc = (it.screens || []).map(function (s) { return s.label + " " + s.pageType; }).join(" ");
+      return matchQ([it.title, it.subtitle, it.group || "", (it.subgroups || []).join(" "), sc, it.styles.join(" "), (it.tags || []).join(" "), it.source, it.platform, catLabel(it.category)]);
     });
   }
-  function renderInspFilters() {
-    var tx = DATA.insp.taxonomy, all = DATA.insp.items;
-    var catBase = inspFiltered("cat");
+  var FOLDER = '<svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
+  var CARET = '<svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+  function renderTree() {
+    var tx = DATA.insp.taxonomy, items = DATA.insp.items, q = state.treeQ.toLowerCase();
     var segs = [{ k: "all", l: "全部" }].concat(tx.categories.map(function (c) { return { k: c.key, l: c.label }; }));
-    $("#cat-seg").innerHTML = segs.map(function (s) {
-      var n = catBase.filter(function (it) { return s.k === "all" || it.category === s.k; }).length;
-      return '<button data-cat="' + s.k + '" class="' + (state.cat === s.k ? "active" : "") + '">' + s.l + '<span class="n">' + n + "</span></button>";
+    $("#side-seg").innerHTML = segs.map(function (s) { return '<button role="tab" data-cat="' + s.k + '" class="' + (state.cat === s.k ? "active" : "") + '">' + s.l + "</button>"; }).join("");
+    var html = '<button class="tn all ' + (state.cat === "all" && !state.group ? "active" : "") + '" data-node="all">' + FOLDER + '<span class="tl">全部灵感</span><span class="tc">' + items.length + "</span></button>";
+    tx.categories.forEach(function (c) {
+      if (state.cat !== "all" && c.key !== state.cat) return;
+      var catItems = items.filter(function (it) { return it.category === c.key; });
+      var catHit = !q || c.label.toLowerCase().indexOf(q) > -1;
+      var groups = c.groups.map(function (g) {
+        var kids = (g.children || []).filter(function (k) { return !q || catHit || g.name.toLowerCase().indexOf(q) > -1 || k.toLowerCase().indexOf(q) > -1; });
+        var hit = catHit || g.name.toLowerCase().indexOf(q) > -1 || kids.length > 0;
+        return { g: g, kids: q ? kids : (g.children || []), hit: hit };
+      }).filter(function (x) { return x.hit; });
+      if (q && !groups.length) return;
+      var ckey = "c:" + c.key, cOpen = q ? true : !collapsed[ckey];
+      if (state.cat === "all") {
+        html += '<button class="tn cat ' + (cOpen ? "open" : "") + '" data-fold="' + ckey + '">' + CARET + FOLDER + '<span class="tl">' + esc(c.label) + '</span><span class="tc">' + catItems.length + "</span></button>";
+      }
+      if (!cOpen && state.cat === "all") return;
+      html += '<div class="tg' + (state.cat === "all" ? " nested" : "") + '">';
+      groups.forEach(function (x) {
+        var g = x.g, gItems = catItems.filter(function (it) { return it.group === g.name; });
+        var gkey = "g:" + c.key + ":" + g.name, hasKids = (g.children || []).length > 0;
+        var gOpen = q ? true : !collapsed[gkey];
+        var gActive = state.group === g.name && state.cat === c.key && !state.child;
+        html += '<div class="tn-row"><button class="tn grp ' + (gActive ? "active" : "") + (gOpen ? " open" : "") + '" data-group="' + esc(g.name) + '" data-gcat="' + c.key + '">' +
+          (hasKids ? '<span class="caret-btn" data-fold="' + gkey + '">' + CARET + "</span>" : '<span class="caret-sp"></span>') + FOLDER + '<span class="tl">' + esc(g.name) + '</span><span class="tc">' + gItems.length + "</span></button></div>";
+        if (hasKids && gOpen) {
+          html += '<div class="tk">';
+          x.kids.forEach(function (k) {
+            var n = gItems.filter(function (it) { return inChild(it, k); }).length;
+            var on = state.child === k && state.group === g.name;
+            html += '<button class="tn kid ' + (on ? "active" : "") + (n ? "" : " zero") + '" data-child="' + esc(k) + '" data-group="' + esc(g.name) + '" data-gcat="' + c.key + '"><span class="dot"></span><span class="tl">' + esc(k) + '</span><span class="tc">' + n + "</span></button>";
+          });
+          html += "</div>";
+        }
+      });
+      html += "</div>";
+    });
+    if (q && html.indexOf("tn grp") < 0) html += '<p class="tree-empty">没有匹配的分类</p>';
+    $("#tree").innerHTML = html;
+  }
+  function renderToolbar() {
+    var tx = DATA.insp.taxonomy;
+    var title = "全部灵感";
+    if (state.child) title = state.group + " · " + state.child;
+    else if (state.group) title = state.group;
+    else if (state.cat !== "all") title = catLabel(state.cat);
+    $("#insp-title").textContent = title;
+    var pb = inspFiltered("page"), sb = inspFiltered("style");
+    $("#page-select").innerHTML = '<option value="">全部页面</option>' + tx.pageTypes.map(function (p) {
+      var n = pb.filter(function (it) { return pageTypesOf(it).indexOf(p) > -1; }).length;
+      return '<option value="' + esc(p) + '"' + (state.page === p ? " selected" : "") + (n ? "" : " disabled") + ">" + esc(p) + (n ? " · " + n : "") + "</option>";
     }).join("");
-    var subBase = inspFiltered("sub");
-    var groups = tx.categories.filter(function (c) { return state.cat === "all" || c.key === state.cat; });
-    $("#sub-label").textContent = state.cat === "B" ? "行业" : state.cat === "C" ? "场景" : state.cat === "P" ? "平面分类" : "分类";
-    $("#sub-chips").innerHTML = groups.map(function (g) {
-      var head = groups.length > 1 ? '<span class="chip group">' + g.label + "</span>" : "";
-      return head + g.subcats.map(function (s) {
-        var n = subBase.filter(function (it) { return it.category === g.key && it.subcats.indexOf(s) > -1; }).length;
-        return '<button class="chip ' + (state.sub === s ? "active" : "") + (n ? "" : " zero") + '" data-sub="' + esc(s) + '">' + esc(s) + '<span class="n">' + n + "</span></button>";
-      }).join("");
+    $("#style-select").innerHTML = '<option value="">全部风格</option>' + tx.styles.map(function (s) {
+      var n = sb.filter(function (it) { return it.styles.indexOf(s) > -1; }).length;
+      return '<option value="' + esc(s) + '"' + (state.style === s ? " selected" : "") + (n ? "" : " disabled") + ">" + esc(s) + (n ? " · " + n : "") + "</option>";
     }).join("");
-    var styleBase = inspFiltered("style");
-    $("#style-chips").innerHTML = tx.styles.map(function (s) {
-      var n = styleBase.filter(function (it) { return it.styles.indexOf(s) > -1; }).length;
-      return '<button class="chip ' + (state.style === s ? "active" : "") + (n ? "" : " zero") + '" data-style="' + esc(s) + '">' + esc(s) + '<span class="n">' + n + "</span></button>";
-    }).join("");
-    $("#fullset").checked = state.fullset;
   }
   function inspCard(it) {
-    var badges = '<span class="badge cat-' + it.category.toLowerCase() + '">' + esc(catLabel(it.category)) + "</span>" + (it.isFullSet ? '<span class="badge">整套 · ' + (it.screens || "多") + " 屏</span>" : "");
-    var tags = it.subcats.slice(0, 2).concat(it.styles.slice(0, 1)).map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("");
-    var dots = it.colors.slice(0, 4).map(function (c) { return '<i style="background:' + c + '"></i>'; }).join("");
-    return '<button class="card" data-id="' + esc(it.id) + '" aria-label="查看 ' + esc(it.title) + '">' +
-      '<div class="thumb-wrap"><img loading="lazy" src="' + esc(it.image) + '" alt="' + esc(it.title) + '" width="960" height="720"><div class="badge-row">' + badges + "</div></div>" +
-      '<div class="card-body"><h3 class="card-title">' + esc(it.title) + '</h3><p class="card-sub">' + esc(it.subtitle) + "</p>" +
-      '<div class="tags">' + tags + '</div><div class="meta-row"><span class="source">' + esc(it.source) + " · " + esc(it.platform) + '</span><span class="dots">' + dots + "</span></div></div></button>";
+    var n = screenCount(it);
+    var pts = pageTypesOf(it).slice(0, 3).join(" / ");
+    return '<button class="card icard" data-id="' + esc(it.id) + '" aria-label="查看 ' + esc(it.title) + '">' +
+      '<div class="thumb-wrap"><img loading="lazy" src="' + esc(it.image) + '" alt="' + esc(it.title) + '">' +
+      '<span class="cat-pill cat-' + it.category.toLowerCase() + '">' + esc(catLabel(it.category)) + "</span>" +
+      '<div class="hover-card"><div class="hc-in"><strong>' + esc(it.title) + "</strong><span>" + esc(it.source) + " · " + esc(it.group || "") + "</span>" +
+      '<div class="hc-tags">' + (it.screens || []).map(function (s) { return "<i>" + esc(s.no) + " " + esc(s.label) + "</i>"; }).join("") + "</div></div></div></div>" +
+      '<div class="icard-foot"><h3>' + esc(it.title) + '</h3><span class="icard-meta" title="' + esc(pts) + '">' + n + " 屏</span></div></button>";
   }
   function renderInsp() {
-    renderInspFilters();
+    renderTree(); renderToolbar();
     var list = inspFiltered();
     $("#insp-grid").innerHTML = list.map(inspCard).join("");
-    $("#insp-count").textContent = "共 " + list.length + " 条灵感" + (list.length !== DATA.insp.items.length ? "（全部 " + DATA.insp.items.length + " 条）" : "");
+    $("#insp-count").textContent = list.length + " 套" + (list.length !== DATA.insp.items.length ? " / 共 " + DATA.insp.items.length + " 套" : "");
     $("#insp-empty").hidden = list.length > 0;
-    $("#insp-reset").hidden = !(state.cat !== "all" || state.sub || state.style || state.fullset || state.q);
+    $("#insp-reset").hidden = !(state.cat !== "all" || state.group || state.page || state.style || state.q);
   }
+
+  /* ---------- gallery modal ---------- */
   function openInsp(id) {
     var it = DATA.insp.items.filter(function (x) { return x.id === id; })[0]; if (!it) return;
-    var sw = it.colors.map(function (c) { return '<button class="swatch" data-hex="' + c + '" title="点击复制 ' + c + '"><i style="background:' + c + '"></i><span>' + c + "</span></button>"; }).join("");
-    var tags = [catLabel(it.category), it.platform].concat(it.subcats, it.styles, it.tags || []).filter(function (v, i, a) { return a.indexOf(v) === i; }).map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("");
-    var notes = it.notes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("");
-    $("#modal-body").innerHTML = '<div class="detail"><div class="detail-img"><img src="' + esc(it.image) + '" alt="' + esc(it.title) + '"></div>' +
-      '<div class="detail-info"><div><h2 id="modal-title">' + esc(it.title) + '</h2><p class="sub">' + esc(it.subtitle) + (it.isFullSet ? " · 整套案例" : "") + "</p></div>" +
-      '<div><p class="block-title">配色 · 点击复制色值</p><div class="swatches">' + sw + "</div></div>" +
-      '<div><p class="block-title">标签</p><div class="tags">' + tags + "</div></div>" +
-      '<div><p class="block-title">为什么值得借鉴</p><ul class="notes">' + notes + "</ul></div>" +
-      '<div class="detail-actions"><a class="btn primary" href="' + esc(it.sourceUrl) + '" target="_blank" rel="noopener">' + ICON.ext + "查看原文 · " + esc(it.source) + '</a><button class="btn" data-copy-ref="' + esc(it.id) + '">' + ICON.copy + "复制参考说明</button></div>" +
-      '<p class="source">收录于 ' + esc(it.addedAt) + "</p></div></div>";
-    openModal();
+    gal = { it: it, pages: pages(it), idx: 0, zoom: false };
+    if (state.page) { var k = gal.pages.map(function (p) { return p.pageType; }).indexOf(state.page); if (k > -1) gal.idx = k; }
+    renderGallery(); openModal(); $("#modal").classList.add("gallery-mode");
   }
+  function renderGallery() {
+    var it = gal.it, p = gal.pages[gal.idx], multi = gal.pages.length > 1;
+    var sw = it.colors.map(function (c) { return '<button class="swatch" data-hex="' + c + '" title="点击复制 ' + c + '"><i style="background:' + c + '"></i><span>' + c + "</span></button>"; }).join("");
+    var crumb = [catLabel(it.category), it.group].concat(it.subgroups || []).filter(Boolean).map(function (t) { return "<span>" + esc(t) + "</span>"; }).join('<i>›</i>');
+    var pts = pageTypesOf(it).map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("");
+    var thumbs = gal.pages.map(function (s, i) {
+      return '<button class="gthumb ' + (i === gal.idx ? "active" : "") + '" data-gidx="' + i + '"><span class="gthumb-img"><img src="' + esc(s.image) + '" alt="' + esc(s.label) + '"></span><span class="gthumb-lb"><b>' + esc(s.no) + "</b>" + esc(s.label) + "</span></button>";
+    }).join("");
+    var screenList = !it.split ? '<div class="gscreens"><p class="block-title">本套包含</p><ol>' + (it.screens || []).map(function (s) { return "<li><b>" + esc(s.no) + "</b> " + esc(s.label) + ' <span>' + esc(s.pageType) + "</span></li>"; }).join("") + '</ol><p class="ghint">原稿为倾斜构图的样机展示，未拆分单屏，保留完整高清图。</p></div>' : "";
+    $("#modal-body").innerHTML = '<div class="gallery">' +
+      '<div class="gstage">' +
+        '<div class="gcanvas' + (gal.zoom ? " zoom" : "") + (p.full ? " full" : "") + '" id="gcanvas"><img id="gimg" src="' + esc(p.image) + '" alt="' + esc(it.title + " · " + p.label) + '"></div>' +
+        (multi ? '<button class="gnav prev" data-gstep="-1" aria-label="上一页"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><button class="gnav next" data-gstep="1" aria-label="下一页"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>' : "") +
+        '<div class="gcaption"><span>' + esc(p.no) + " · " + esc(p.label) + (p.full ? "" : " · " + esc(p.pageType)) + "</span><span>" + (gal.idx + 1) + " / " + gal.pages.length + (multi ? " · 点击图片放大，← → 切换" : " · 点击图片放大") + "</span></div>" +
+        (multi ? '<div class="gthumbs">' + thumbs + "</div>" : "") +
+      "</div>" +
+      '<aside class="ginfo">' +
+        '<div class="gcrumb">' + crumb + "</div>" +
+        '<h2 id="modal-title">' + esc(it.title) + '</h2><p class="sub">' + esc(it.subtitle) + "</p>" +
+        '<div class="gblock"><p class="block-title">页面类型 · ' + screenCount(it) + ' 屏</p><div class="tags">' + pts + "</div></div>" +
+        screenList +
+        '<div class="gblock"><p class="block-title">配色 · 点击复制</p><div class="swatches">' + sw + "</div></div>" +
+        '<div class="gblock"><p class="block-title">设计拆解</p><ul class="notes">' + it.notes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul></div>" +
+        (it.styles.length ? '<div class="gblock"><p class="block-title">风格</p><div class="tags">' + it.styles.map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div></div>" : "") +
+        '<div class="gfoot"><a class="src-link" href="' + esc(it.sourceUrl) + '" target="_blank" rel="noopener">' + ICON.ext + "来源 · " + esc(it.source) + '</a><button class="src-link as-btn" data-copy-ref="' + esc(it.id) + '">' + ICON.copy + "复制参考说明</button></div>" +
+      "</aside></div>";
+  }
+  function gstep(d) { if (!gal) return; gal.idx = (gal.idx + d + gal.pages.length) % gal.pages.length; gal.zoom = false; renderGallery(); }
+  function closeDrawer() { var sd = $("#side"); if (!sd) return; sd.classList.remove("open"); $("#side-backdrop").hidden = true; $("#drawer-btn").setAttribute("aria-expanded", "false"); }
 
   /* ---------- icons ---------- */
   function iconFiltered() {
@@ -190,35 +259,47 @@
   /* ---------- modal ---------- */
   var lastFocus = null;
   function openModal() { lastFocus = document.activeElement; $("#modal").hidden = false; document.body.style.overflow = "hidden"; $("#modal-body").scrollTop = 0; $(".modal-close").focus(); }
-  function closeModal() { $("#modal").hidden = true; document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); }
+  function closeModal() { $("#modal").hidden = true; $("#modal").classList.remove("gallery-mode"); gal = null; document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); }
 
   function render() { if (!DATA.insp) return; if (state.tab === "inspiration") renderInsp(); else if (state.tab === "icons") renderIcons(); else renderDocs(); }
 
   /* ---------- events ---------- */
   document.addEventListener("click", function (e) {
-    var t = e.target.closest("[data-tab],[data-cat],[data-sub],[data-style],[data-istyle],[data-iscene],[data-id],[data-doc],[data-hex],[data-copy-icon],[data-copy-md],[data-copy-ref],[data-close],#insp-reset");
+    var t = e.target.closest("[data-tab],[data-cat],[data-fold],[data-node],[data-group],[data-child],[data-istyle],[data-iscene],[data-id],[data-doc],[data-hex],[data-copy-icon],[data-copy-md],[data-copy-ref],[data-close],[data-gidx],[data-gstep],#gcanvas,#drawer-btn,#side-close,#side-backdrop,#insp-reset");
     if (!t) return;
     var ds = t.dataset;
     if (ds.tab) { location.hash = ds.tab; return; }
-    if (ds.cat) { state.cat = ds.cat; state.sub = null; return renderInsp(); }
-    if (ds.sub) { state.sub = state.sub === ds.sub ? null : ds.sub; return renderInsp(); }
-    if (ds.style) { state.style = state.style === ds.style ? null : ds.style; return renderInsp(); }
+    if (t.classList.contains("caret-btn")) { collapsed[ds.fold] = !collapsed[ds.fold]; return renderTree(); }
+    if (ds.fold) { collapsed[ds.fold] = !collapsed[ds.fold]; return renderTree(); }
+    if (ds.node === "all") { state.cat = "all"; state.group = null; state.child = null; closeDrawer(); return renderInsp(); }
+    if (ds.cat) { state.cat = ds.cat; state.group = null; state.child = null; return renderInsp(); }
+    if (ds.child) { var same = state.child === ds.child && state.group === ds.group; state.cat = ds.gcat; state.group = ds.group; state.child = same ? null : ds.child; closeDrawer(); return renderInsp(); }
+    if (ds.group) { var same2 = state.group === ds.group && state.cat === ds.gcat && !state.child; state.cat = ds.gcat; state.group = same2 ? null : ds.group; state.child = null; if (same2) state.cat = "all"; closeDrawer(); return renderInsp(); }
     if (ds.istyle) { state.iconStyle = ds.istyle === "全部" ? null : ds.istyle; return renderIcons(); }
     if (ds.iscene) { state.iconScene = ds.iscene === "全部" ? null : ds.iscene; return renderIcons(); }
     if (ds.id) return openInsp(ds.id);
     if (ds.doc) return openDoc(ds.doc);
+    if (ds.gidx != null && gal) { gal.idx = +ds.gidx; gal.zoom = false; return renderGallery(); }
+    if (ds.gstep && gal) return gstep(+ds.gstep);
+    if (t.id === "gcanvas") { gal.zoom = !gal.zoom; t.classList.toggle("zoom", gal.zoom); return; }
     if (ds.hex) return copy(ds.hex, "已复制色值 " + ds.hex);
+    if (t.id === "drawer-btn") { $("#side").classList.add("open"); $("#side-backdrop").hidden = false; t.setAttribute("aria-expanded", "true"); return; }
+    if (t.id === "side-close" || t.id === "side-backdrop") return closeDrawer();
     if (ds.copyIcon) { var s = DATA.icons.sets.filter(function (x) { return x.id === ds.copyIcon; })[0]; return copy(iconUsage(s), "已复制 " + s.name + " 调用说明"); }
     if (t.hasAttribute("data-copy-code")) { var pre = t.parentNode.querySelector("pre"); return copy(pre.textContent, "\u5df2\u590d\u5236\u8fd9\u6bb5\u8bdd\u672f"); }
     if (ds.copyMd) { var d = DATA.docs.docs.filter(function (x) { return x.id === ds.copyMd; })[0]; return copy(d.content, "已复制 Markdown"); }
     if (ds.copyRef) { var it = DATA.insp.items.filter(function (x) { return x.id === ds.copyRef; })[0]; return copy("参考图：" + it.title + "（" + it.subtitle + "）\n来源：" + it.sourceUrl + "\n配色：" + it.colors.join(" / ") + "\n借鉴点：\n- " + it.notes.join("\n- "), "已复制参考说明"); }
     if (t.hasAttribute("data-close")) return closeModal();
-    if (t.id === "insp-reset") { state.cat = "all"; state.sub = null; state.style = null; state.fullset = false; state.q = ""; $("#search").value = ""; return renderInsp(); }
+    if (t.id === "insp-reset") { state.cat = "all"; state.group = null; state.child = null; state.page = null; state.style = null; state.q = ""; $("#search").value = ""; return renderInsp(); }
   });
-  $("#fullset").addEventListener("change", function (e) { state.fullset = e.target.checked; renderInsp(); });
+  $("#page-select").addEventListener("change", function (e) { state.page = e.target.value || null; renderInsp(); });
+  $("#style-select").addEventListener("change", function (e) { state.style = e.target.value || null; renderInsp(); });
+  $("#tree-q").addEventListener("input", function (e) { state.treeQ = e.target.value.trim(); renderTree(); });
   $("#search").addEventListener("input", function (e) { state.q = e.target.value.trim(); render(); });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && !$("#modal").hidden) closeModal();
+    else if (e.key === "Escape") closeDrawer();
+    if (gal && !$("#modal").hidden && (e.key === "ArrowLeft" || e.key === "ArrowRight") && gal.pages.length > 1) { e.preventDefault(); gstep(e.key === "ArrowLeft" ? -1 : 1); }
     if (e.key === "/" && document.activeElement.tagName !== "INPUT") { e.preventDefault(); $("#search").focus(); }
   });
   window.addEventListener("hashchange", function () { setTab(location.hash.slice(1)); });
