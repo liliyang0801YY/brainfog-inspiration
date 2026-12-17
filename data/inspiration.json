@@ -173,8 +173,8 @@
       "id": "wx-02",
       "title": "深橄榄绿网络安全风控 App",
       "subtitle": "风险事件 · 供应商详情 · 风险时间线",
-      "category": "B",
-      "group": "金融与风控",
+      "category": "C",
+      "group": "工具与效率",
       "platform": "移动端",
       "isFullSet": true,
       "split": true,
@@ -222,7 +222,8 @@
       ],
       "source": "UI范 / 微信",
       "sourceUrl": "https://mp.weixin.qq.com/s/CoCUFfR6WNvkIgIgyJepGQ",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "subgroups": []
     },
     {
       "id": "wx-03",
