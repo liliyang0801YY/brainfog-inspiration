@@ -683,3 +683,11 @@ body{background-color:var(--bg);background-image:
   .cm-links{width:100%;justify-content:flex-end}
   .cmodal-body{padding:14px 14px 24px}
 }
+
+/* ---------- 纯展示 / 只读保护 ---------- */
+.thumb-wrap img, .gstage img, .gthumbs img, .lightbox img, .samples img, .icard img, .modal img {
+  -webkit-user-select: none; user-select: none; -webkit-user-drag: none; -webkit-touch-callout: none;
+}
+.swatch { cursor: default; }
+.cdc-tok, .cg-token { cursor: default; }
+.sample { cursor: default; }

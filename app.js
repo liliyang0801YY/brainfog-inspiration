@@ -6,8 +6,10 @@
   var DATA = { insp: null, icons: null, docs: null, comps: null };
   var resTab = "icons";
   var DEL_KEY = "brainfog_deleted_ids";
-  var deleted = (function () { try { return JSON.parse(localStorage.getItem(DEL_KEY) || "[]") || []; } catch (e) { return []; } })();
-  function saveDeleted() { try { localStorage.setItem(DEL_KEY, JSON.stringify(deleted)); } catch (e) {} }
+  var READONLY = true; /* 纯展示模式：访客不可删除、复制、下载或收藏 */
+  var deleted = [];
+  try { localStorage.removeItem(DEL_KEY); } catch (e) {}
+  function saveDeleted() {}
   function liveItems() { return DATA.insp.items.filter(function (it) { return deleted.indexOf(it.id) < 0; }); }
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
@@ -22,11 +24,7 @@
   };
 
   function toast(msg) { var t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove("show"); }, 1600); }
-  function copy(text, msg) {
-    var done = function () { toast(msg || "已复制"); };
-    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(done, fallback); } else { fallback(); }
-    function fallback() { var ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); done(); } catch (e) { toast("复制失败，请手动选择"); } ta.remove(); }
-  }
+  function copy() { /* 纯展示模式：不开放复制 */ }
   function matchQ(fields) { if (!state.q) return true; var q = state.q.toLowerCase(); return fields.join(" ").toLowerCase().indexOf(q) > -1; }
 
   /* ---------- tabs ---------- */
@@ -125,7 +123,7 @@
     var n = screenCount(it);
     var pts = pageTypesOf(it).slice(0, 3).join(" / ");
     return '<div class="card icard" role="button" tabindex="0" data-id="' + esc(it.id) + '" aria-label="查看 ' + esc(it.title) + '">' +
-      '<button class="del-btn" data-del="' + esc(it.id) + '" title="删除这条灵感" aria-label="删除 ' + esc(it.title) + '">' + TRASH + "</button>" +
+      
       '<div class="thumb-wrap"><img loading="lazy" src="' + esc(it.image) + '" alt="' + esc(it.title) + '">' +
       '<span class="cat-pill cat-' + it.category.toLowerCase() + '">' + esc(catLabel(it.category)) + "</span>" +
       '<div class="hover-card"><div class="hc-in"><strong>' + esc(it.title) + "</strong><span>" + esc(it.source) + " · " + esc(it.group || "") + "</span>" +
@@ -157,7 +155,7 @@
   }
   function renderGallery() {
     var it = gal.it, p = gal.pages[gal.idx], multi = gal.pages.length > 1;
-    var sw = it.colors.map(function (c) { return '<button class="swatch" data-hex="' + c + '" title="点击复制 ' + c + '"><i style="background:' + c + '"></i><span>' + c + "</span></button>"; }).join("");
+    var sw = it.colors.map(function (c) { return '<span class="swatch" title="' + c + '"><i style="background:' + c + '"></i><span>' + c + "</span></span>"; }).join("");
     var crumb = [catLabel(it.category), it.group].concat(it.subgroups || []).filter(Boolean).map(function (t) { return "<span>" + esc(t) + "</span>"; }).join('<i>›</i>');
     var pts = pageTypesOf(it).map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("");
     var thumbs = gal.pages.map(function (s, i) {
@@ -172,15 +170,15 @@
         (multi ? '<div class="gthumbs">' + thumbs + "</div>" : "") +
       "</div>" +
       '<aside class="ginfo">' +
-        '<button class="gdel" data-del="' + esc(it.id) + '" title="删除这套灵感">' + TRASH + "删除</button>" +
+        
         '<div class="gcrumb">' + crumb + "</div>" +
         '<h2 id="modal-title">' + esc(it.title) + '</h2><p class="sub">' + esc(it.subtitle) + "</p>" +
         '<div class="gblock"><p class="block-title">页面类型 · ' + screenCount(it) + ' 屏</p><div class="tags">' + pts + "</div></div>" +
         screenList +
-        '<div class="gblock"><p class="block-title">配色 · 点击复制</p><div class="swatches">' + sw + "</div></div>" +
+        '<div class="gblock"><p class="block-title">配色</p><div class="swatches">' + sw + "</div></div>" +
         '<div class="gblock"><p class="block-title">设计拆解</p><ul class="notes">' + it.notes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul></div>" +
         (it.styles.length ? '<div class="gblock"><p class="block-title">风格</p><div class="tags">' + it.styles.map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div></div>" : "") +
-        '<div class="gfoot"><a class="src-link" href="' + esc(it.sourceUrl) + '" target="_blank" rel="noopener">' + ICON.ext + "来源 · " + esc(it.source) + '</a><button class="src-link as-btn" data-copy-ref="' + esc(it.id) + '">' + ICON.copy + "复制参考说明</button></div>" +
+        '<div class="gfoot"><a class="src-link" href="' + esc(it.sourceUrl) + '" target="_blank" rel="noopener">' + ICON.ext + "来源 · " + esc(it.source) + "</a></div>" +
       "</aside></div>";
   }
   function gstep(d) { if (!gal) return; gal.idx = (gal.idx + d + gal.pages.length) % gal.pages.length; gal.zoom = false; renderGallery(); }
@@ -198,14 +196,14 @@
     }).join("");
     var list = iconFiltered();
     $("#icon-grid").innerHTML = list.map(function (s) {
-      var samples = s.samples.map(function (x, i) { return '<button class="sample" data-svg="' + esc(s.id) + ':' + i + '" title="' + esc(x.name) + (x.svg ? " · 点击复制 SVG" : "") + '">' + (x.svg ? x.svg : '<img src="' + esc(x.png) + '" alt="' + esc(x.name) + '" loading="lazy">') + "</button>"; }).join("");
+      var samples = s.samples.map(function (x, i) { return '<button class="sample" data-svg="' + esc(s.id) + ':' + i + '" title="' + esc(x.name) + "" + '">' + (x.svg ? x.svg : '<img src="' + esc(x.png) + '" alt="' + esc(x.name) + '" loading="lazy">') + "</button>"; }).join("");
       var tags = s.cats.concat(s.styles).filter(function (v, i, a) { return a.indexOf(v) === i; }).map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("");
       return '<article class="card icon-card"><div class="icon-head"><h3>' + esc(s.name) + "</h3><span>" + esc(s.nameZh) + " · " + esc(s.count) + "</span></div>" +
         '<div class="samples">' + samples + '</div><p class="icon-note">' + esc(s.note) + "</p>" +
         '<dl class="kv res-kv"><dt>商用协议</dt><dd><span class="lic">' + esc(s.license) + "</span></dd><dt>Figma 用法</dt><dd>" + esc(s.figma) + "</dd><dt>风格</dt><dd>" + esc(s.stroke) + "</dd></dl>" +
-        '<div class="tags">' + tags + '</div><div class="icon-actions"><button class="btn primary" data-copy-icon="' + esc(s.id) + '">' + ICON.copy + '复制调用说明</button><a class="btn" href="' + esc(s.url) + '" target="_blank" rel="noopener">' + ICON.ext + "官网</a></div></article>";
+        '<div class="tags">' + tags + '</div><div class="icon-actions"><a class="btn" href="' + esc(s.url) + '" target="_blank" rel="noopener">' + ICON.ext + "官网</a></div></article>";
     }).join("");
-    $("#icon-count").textContent = "共 " + list.length + " 套图标 · 点击样例图标可复制 SVG";
+    $("#icon-count").textContent = "共 " + list.length + " 套图标 · 纯展示";
     $("#icon-empty").hidden = list.length > 0;
   }
   function iconFiltered() {
@@ -311,9 +309,9 @@
       '<div class="cdc-preview" aria-hidden="false">' +
         '<div class="cdc-ui"><span class="ui-btn primary">主按钮</span><span class="ui-btn secondary">次按钮</span><span class="ui-tag info"><i></i>进行中</span><span class="cdc-input">' + CGI.search + "搜索</span></div>" +
         '<div class="cdc-tokens">' +
-          '<button class="cdc-tok" data-cg-copy="' + esc(x.primary) + '" title="点击复制主色"><i style="background:' + esc(x.primary) + '"></i>主色 ' + esc(x.primary) + "</button>" +
-          '<button class="cdc-tok" data-cg-copy="' + esc(x.radius) + '" title="点击复制圆角"><i class="rad" style="border-radius:' + esc(x.radius) + '"></i>圆角 ' + esc(x.radius) + "</button>" +
-          '<button class="cdc-tok" data-cg-copy="' + esc(x.controlHeight) + '" title="点击复制控件高度">控件 ' + esc(x.controlHeight) + "</button>" +
+          '<button class="cdc-tok" data-cg-copy="' + esc(x.primary) + '" title="主色"><i style="background:' + esc(x.primary) + '"></i>主色 ' + esc(x.primary) + "</button>" +
+          '<button class="cdc-tok" data-cg-copy="' + esc(x.radius) + '" title="圆角"><i class="rad" style="border-radius:' + esc(x.radius) + '"></i>圆角 ' + esc(x.radius) + "</button>" +
+          '<button class="cdc-tok" data-cg-copy="' + esc(x.controlHeight) + '" title="控件高度">控件 ' + esc(x.controlHeight) + "</button>" +
         "</div></div>" +
       '<p class="cdc-note">' + esc(x.summary) + "</p>" +
       '<div class="cdc-tags">' + (x.tags || []).map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div>" +
@@ -338,7 +336,7 @@
   }
   function cgTokensFor(x) {
     return [["主色", x.primary, x.primary], ["圆角", x.radiusLabel || x.radius, ""], ["控件高度", x.controlHeight, ""], ["边框", x.border, ""], ["阴影", x.shadowLabel, ""], ["基础字号", x.font, ""]].map(function (t) {
-      return '<button class="cg-token" data-cg-copy="' + esc(t[1]) + '" title="点击复制"><i' + (t[2] ? ' style="background:' + esc(t[2]) + '"' : ' class="plain"') + "></i><span>" + t[0] + "</span><b>" + esc(t[1]) + "</b></button>";
+      return '<button class="cg-token" data-cg-copy="' + esc(t[1]) + '" title="' + esc(t[1]) + '"><i' + (t[2] ? ' style="background:' + esc(t[2]) + '"' : ' class="plain"') + "></i><span>" + t[0] + "</span><b>" + esc(t[1]) + "</b></button>";
     }).join("");
   }
   var cmLastFocus = null;
@@ -351,7 +349,7 @@
       '<div class="cm-links"><a class="btn" href="' + esc(x.docs) + '" target="_blank" rel="noopener">' + ICON.ext + '官网</a>' +
       (x.figma ? '<a class="btn" href="' + esc(x.figma) + '" target="_blank" rel="noopener" title="' + esc(x.figmaLabel || "") + '">' + ICON.ext + figLabel + "</a>" : "") +
       '<button class="cm-close" data-cm-close aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>' +
-      '<div class="cm-tokens"><span class="cm-tok-label">Design Token · 点击复制</span>' + cgTokensFor(x) + "</div>";
+      '<div class="cm-tokens"><span class="cm-tok-label">Design Token</span>' + cgTokensFor(x) + "</div>";
     $("#cm-body").innerHTML = '<p class="cg-note">以下 8 组组件按 ' + esc(x.name) + " 的主色、圆角、边框与控件尺寸渲染；组件为站内演示，尺寸参照该体系常见规范，可直接点按交互，点「查看规范」可看尺寸标注。</p>" +
       '<div class="cg-stage" id="cg-stage" data-lib="' + esc(x.id) + '" style="' + cgVars(x) + '">' + cgGallery() + "</div>" +
       '<div class="cg-modal" id="cg-modal" hidden style="' + cgVars(x) + '"><div class="cg-modal-mask" data-cg-close></div><div class="cg-dialog" role="dialog"><h4>确认删除这门课程？</h4><p>删除后课程内容与学生学习记录将无法恢复，请确认操作。</p><div class="cg-dialog-act"><button class="ui-btn secondary" data-cg-close>取消</button><button class="ui-btn danger solid" data-cg-confirm>确认删除</button></div></div></div>';
@@ -440,7 +438,7 @@
       var h = l.match(/^(#{1,3})\s+(.*)/);
       if (h) { out.push("<h" + h[1].length + ">" + inline(h[2]) + "</h" + h[1].length + ">"); i++; continue; }
       if (/^---+\s*$/.test(l)) { out.push("<hr>"); i++; continue; }
-      if (/^\s*```/.test(l)) { var code = []; i++; while (i < lines.length && !/^\s*```/.test(lines[i])) { code.push(lines[i]); i++; } i++; out.push('<div class="codeblock"><button class="code-copy" data-copy-code>\u590d\u5236</button><pre>' + esc(code.join("\n")) + "</pre></div>"); continue; }
+      if (/^\s*```/.test(l)) { var code = []; i++; while (i < lines.length && !/^\s*```/.test(lines[i])) { code.push(lines[i]); i++; } i++; out.push('<div class="codeblock"><pre>' + esc(code.join("\n")) + "</pre></div>"); continue; }
       if (/^>/.test(l)) { var q = []; while (i < lines.length && /^>/.test(lines[i])) { q.push("<p>" + inline(lines[i].replace(/^>\s?/, "")) + "</p>"); i++; } out.push("<blockquote>" + q.join("") + "</blockquote>"); continue; }
       if (/^\|/.test(l)) {
         var rows = []; while (i < lines.length && /^\|/.test(lines[i])) { rows.push(lines[i]); i++; }
@@ -466,7 +464,7 @@
   }
   function openDoc(id) {
     var x = DATA.docs.docs.filter(function (d) { return d.id === id; })[0]; if (!x) return;
-    $("#modal-body").innerHTML = '<div class="reader"><div class="reader-head"><div class="tags">' + x.tags.map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + '</div><button class="btn primary" data-copy-md="' + esc(x.id) + '">' + ICON.copy + '复制 Markdown</button></div><div class="md" id="modal-title">' + md(x.content) + "</div></div>";
+    $("#modal-body").innerHTML = '<div class="reader"><div class="reader-head"><div class="tags">' + x.tags.map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + '</div></div><div class="md" id="modal-title">' + md(x.content) + "</div></div>";
     openModal();
   }
 
@@ -529,6 +527,10 @@
     if (t.id === "insp-reset") { state.cat = "all"; state.group = null; state.child = null; state.page = null; state.style = null; state.q = ""; $("#search").value = ""; return renderInsp(); }
   });
   document.addEventListener("click", function (e) { var pn = $("#deleted-panel"); if (pn && !pn.hidden && !e.target.closest("#deleted-wrap") && !(e.composedPath && e.composedPath().some(function (n) { return n.id === "deleted-wrap"; }))) pn.hidden = true; });
+
+  /* 纯展示保护：图片禁止拖拽另存与右键保存 */
+  document.addEventListener("dragstart", function (e) { if (e.target && e.target.tagName === "IMG") e.preventDefault(); });
+  document.addEventListener("contextmenu", function (e) { if (e.target && e.target.tagName === "IMG") e.preventDefault(); });
   document.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("icard")) { e.preventDefault(); openInsp(e.target.dataset.id); } });
   $("#page-select").addEventListener("change", function (e) { state.page = e.target.value || null; renderInsp(); });
   $("#style-select").addEventListener("change", function (e) { state.style = e.target.value || null; renderInsp(); });
