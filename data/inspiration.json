@@ -5,7 +5,7 @@
     "categories": [
       {
         "key": "B",
-        "label": "B 端",
+        "label": "Web / B 端",
         "groups": [
           {
             "name": "高校与教育",
@@ -36,7 +36,7 @@
       },
       {
         "key": "C",
-        "label": "C 端",
+        "label": "移动端",
         "groups": [
           {
             "name": "健康与运动"

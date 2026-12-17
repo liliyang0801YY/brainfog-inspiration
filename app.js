@@ -6,7 +6,7 @@
   var DATA = { insp: null, icons: null, docs: null };
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
-  var CATL = { B: "B 端", C: "C 端", P: "平面" };
+  var CATL = { B: "Web / B 端", C: "移动端", P: "平面" };
   function catLabel(k) { return CATL[k] || k; }
   var ICON = {
     copy: '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
