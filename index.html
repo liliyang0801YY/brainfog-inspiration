@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>脑雾灵感库 · 设计参考 / 成套图标 / 产品文档</title>
+<meta name="description" content="脑雾灵感库：按 B 端 / C 端分类的设计灵感集、成套风格图标库与产品经理和 AI 协作文档模板。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23141518'/%3E%3Ccircle cx='12' cy='13' r='5' fill='%23F6F7F9'/%3E%3Crect x='15' y='16' width='10' height='10' rx='3' fill='%23C9D3C4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#inspiration" aria-label="脑雾灵感库首页">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#141518"/><circle cx="12" cy="13" r="5" fill="#F6F7F9"/><rect x="15" y="16" width="10" height="10" rx="3" fill="#C9D3C4"/></svg></span>
+      <span class="brand-text"><strong>脑雾灵感库</strong><small>BrainFog Inspiration · 设计参考与资源</small></span>
+    </a>
+    <nav class="tabs" role="tablist" aria-label="主导航">
+      <button class="tab" role="tab" data-tab="inspiration">灵感集</button>
+      <button class="tab" role="tab" data-tab="icons">图标库</button>
+      <button class="tab" role="tab" data-tab="docs">产品文档</button>
+    </nav>
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="search" type="search" placeholder="搜索标题、标签、风格…" autocomplete="off">
+    </label>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="view-inspiration" class="view" hidden>
+    <div class="intro">
+      <h1>灵感集</h1>
+      <p>按 B 端 / C 端分类，再用行业、场景和视觉风格交叉筛选。每周五更新。</p>
+    </div>
+    <div class="filters">
+      <div class="filter-row">
+        <div class="seg" id="cat-seg"></div>
+        <label class="switch"><input type="checkbox" id="fullset"><span class="track"><span class="thumb"></span></span><span>仅看整套案例</span></label>
+      </div>
+      <div class="filter-row"><span class="filter-label" id="sub-label">行业 / 场景</span><div class="chips" id="sub-chips"></div></div>
+      <div class="filter-row"><span class="filter-label">视觉风格</span><div class="chips" id="style-chips"></div></div>
+    </div>
+    <div class="result-bar"><span id="insp-count"></span><button class="link-btn" id="insp-reset" hidden>清除筛选</button></div>
+    <div class="grid insp-grid" id="insp-grid"></div>
+    <div class="empty" id="insp-empty" hidden>没有符合条件的灵感，换个筛选试试。</div>
+  </section>
+
+  <section id="view-icons" class="view" hidden>
+    <div class="intro">
+      <h1>成套图标库</h1>
+      <p id="icon-tip">一套设计只用一套图标，避免风格混搭。</p>
+    </div>
+    <div class="filters">
+      <div class="filter-row"><span class="filter-label">风格</span><div class="chips" id="icon-style-chips"></div></div>
+      <div class="filter-row"><span class="filter-label">场景</span><div class="chips" id="icon-scene-chips"></div></div>
+    </div>
+    <div class="result-bar"><span id="icon-count"></span></div>
+    <div class="grid icon-grid" id="icon-grid"></div>
+    <div class="empty" id="icon-empty" hidden>没有符合条件的图标库。</div>
+  </section>
+
+  <section id="view-docs" class="view" hidden>
+    <div class="intro">
+      <h1>产品与 AI 文档库</h1>
+      <p>通用模板公开在这里；项目文档放在私密仓库，只有你自己能看。</p>
+    </div>
+    <a class="private-card" id="private-card" target="_blank" rel="noopener"></a>
+    <div id="doc-sections"></div>
+    <div class="empty" id="doc-empty" hidden>没有符合条件的文档。</div>
+  </section>
+</main>
+
+<footer class="site-footer wrap">
+  <span>脑雾灵感库 · 由 Penny 每周五整理更新</span>
+  <span id="updated"></span>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button class="modal-close" data-close aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

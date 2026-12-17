@@ -1,0 +1,711 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-17",
+  "taxonomy": {
+    "categories": [
+      {
+        "key": "B",
+        "label": "B 端",
+        "subcats": [
+          "教育",
+          "医疗",
+          "金融",
+          "AI / 数据大屏",
+          "通用后台"
+        ]
+      },
+      {
+        "key": "C",
+        "label": "C 端",
+        "subcats": [
+          "移动端 App",
+          "Web 官网 / 作品集",
+          "AI 交互",
+          "出行",
+          "健康",
+          "工具效率",
+          "内容社区"
+        ]
+      }
+    ],
+    "styles": [
+      "毛玻璃",
+      "低饱和深色",
+      "奶油暖色",
+      "极简黑白",
+      "清新实拍",
+      "活力撞色",
+      "深色暖光 3D",
+      "产品展示",
+      "弥散渐变"
+    ],
+    "platforms": [
+      "移动端",
+      "Web",
+      "桌面端",
+      "大屏",
+      "小程序"
+    ]
+  },
+  "items": [
+    {
+      "id": "wx-01",
+      "category": "C",
+      "platform": "移动端",
+      "isFullSet": true,
+      "screens": 3,
+      "title": "蓝调毛玻璃音乐 App",
+      "subtitle": "引导页 · 推荐歌单 · 播放器",
+      "subcats": [
+        "移动端 App",
+        "内容社区"
+      ],
+      "styles": [
+        "毛玻璃"
+      ],
+      "colors": [
+        "#83A3CE",
+        "#ADBED4",
+        "#6B7FAD",
+        "#D4E1EC",
+        "#1F2B44"
+      ],
+      "notes": [
+        "整套只用一个蓝色系做深浅，毛玻璃卡片叠在人物照片上，层次靠透明度而不是靠颜色。",
+        "播放器把圆形转盘和控制键做成一组玻璃按钮，主操作一眼就能找到。",
+        "可借鉴：做数字人播放页、音视频播放器时的玻璃控件和高光描边。"
+      ],
+      "tags": [
+        "音乐",
+        "播放器",
+        "玻璃拟态"
+      ],
+      "image": "assets/inspiration/wx-01.jpg",
+      "source": "UI范 / 微信",
+      "sourceUrl": "https://mp.weixin.qq.com/s/CoCUFfR6WNvkIgIgyJepGQ",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "wx-02",
+      "category": "B",
+      "platform": "移动端",
+      "isFullSet": true,
+      "screens": 3,
+      "title": "深橄榄绿网络安全风控 App",
+      "subtitle": "风险事件 · 供应商详情 · 风险时间线",
+      "subcats": [
+        "通用后台",
+        "AI / 数据大屏"
+      ],
+      "styles": [
+        "低饱和深色"
+      ],
+      "colors": [
+        "#3E4C39",
+        "#80987D",
+        "#B0C3A9",
+        "#CFE8A0",
+        "#FCFCFB"
+      ],
+      "notes": [
+        "B 端移动化的好例子：深橄榄绿底配浅绿卡片，严肃但不压抑。",
+        "风险等级用柱状时间线和标签表达，信息密度高但分组清楚。",
+        "可借鉴：后台移动端、告警/风控类的数据卡片和状态标签。"
+      ],
+      "tags": [
+        "风控",
+        "网络安全",
+        "数据卡片",
+        "B 端移动"
+      ],
+      "image": "assets/inspiration/wx-02.jpg",
+      "source": "UI范 / 微信",
+      "sourceUrl": "https://mp.weixin.qq.com/s/CoCUFfR6WNvkIgIgyJepGQ",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "wx-03",
+      "category": "C",
+      "platform": "移动端",
+      "isFullSet": true,
+      "screens": 3,
+      "title": "清新实拍植物养护 App",
+      "subtitle": "我的植物 · 天气养护 · 植物详情",
+      "subcats": [
+        "移动端 App",
+        "工具效率"
+      ],
+      "styles": [
+        "清新实拍"
+      ],
+      "colors": [
+        "#F9FCFB",
+        "#86986C",
+        "#4E6B3A",
+        "#CFCFCF",
+        "#F2C94C"
+      ],
+      "notes": [
+        "白底加大面积植物实拍，绿色只做点缀，整体很干净。",
+        "天气卡片把温度做成大字号，养护建议放在下方，层级明确。",
+        "可借鉴：图片为主的列表页怎么排网格、怎么给实拍图留白。"
+      ],
+      "tags": [
+        "植物",
+        "天气",
+        "实拍"
+      ],
+      "image": "assets/inspiration/wx-03.jpg",
+      "source": "UI范 / 微信",
+      "sourceUrl": "https://mp.weixin.qq.com/s/CoCUFfR6WNvkIgIgyJepGQ",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "wx-04",
+      "category": "C",
+      "platform": "移动端",
+      "isFullSet": true,
+      "screens": 3,
+      "title": "黑白极简观影匹配 App",
+      "subtitle": "引导 · 影片卡片 · 心情选择",
+      "subcats": [
+        "移动端 App",
+        "内容社区"
+      ],
+      "styles": [
+        "极简黑白"
+      ],
+      "colors": [
+        "#FAFAFA",
+        "#DBDBDB",
+        "#141414",
+        "#3D2E24",
+        "#8F9A94"
+      ],
+      "notes": [
+        "界面几乎只有黑白灰，颜色全部交给电影海报。",
+        "大号粗体标题加黑色胶囊按钮，风格统一、辨识度高。",
+        "可借鉴：内容型产品怎么让内容本身当主角。"
+      ],
+      "tags": [
+        "电影",
+        "推荐",
+        "黑白"
+      ],
+      "image": "assets/inspiration/wx-04.jpg",
+      "source": "UI范 / 微信",
+      "sourceUrl": "https://mp.weixin.qq.com/s/CoCUFfR6WNvkIgIgyJepGQ",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "wx-05",
+      "category": "C",
+      "platform": "移动端",
+      "isFullSet": true,
+      "screens": 3,
+      "title": "活力撞色羽毛球约课 App",
+      "subtitle": "引导页 · 课程首页 · 场馆详情与预约",
+      "subcats": [
+        "移动端 App",
+        "健康"
+      ],
+      "styles": [
+        "活力撞色"
+      ],
+      "colors": [
+        "#DAEFFB",
+        "#F7E34B",
+        "#2E7D4F",
+        "#4F625F",
+        "#FFFFFF"
+      ],
+      "notes": [
+        "浅蓝底配柠檬黄按钮和运动实拍，年轻有活力。",
+        "「约课—场馆详情—预约」链路完整，和石刻攀岩小程序的售卡、约课、核销很接近。",
+        "可借鉴：运动类约课、场馆详情页的信息排布和预约按钮。"
+      ],
+      "tags": [
+        "运动",
+        "约课",
+        "场馆",
+        "攀岩小程序可参考"
+      ],
+      "image": "assets/inspiration/wx-05.jpg",
+      "source": "UI范 / 微信",
+      "sourceUrl": "https://mp.weixin.qq.com/s/CoCUFfR6WNvkIgIgyJepGQ",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "wx-06",
+      "category": "C",
+      "platform": "移动端",
+      "isFullSet": true,
+      "screens": 3,
+      "title": "薄荷绿压力与健身 App",
+      "subtitle": "压力评估 · 今日数据 · 训练计划",
+      "subcats": [
+        "移动端 App",
+        "健康"
+      ],
+      "styles": [
+        "毛玻璃"
+      ],
+      "colors": [
+        "#F6F6F6",
+        "#728F90",
+        "#586F73",
+        "#1A3034",
+        "#CFDBD8"
+      ],
+      "notes": [
+        "压力评估用超大数字加半圆刻度，交互简单直观。",
+        "深墨绿和薄荷灰配毛玻璃，健康类产品显得冷静专业。",
+        "可借鉴：量表、测评类页面的大数字和进度表达。"
+      ],
+      "tags": [
+        "健身",
+        "测评",
+        "数据可视化"
+      ],
+      "image": "assets/inspiration/wx-06.jpg",
+      "source": "UI范 / 微信",
+      "sourceUrl": "https://mp.weixin.qq.com/s/CoCUFfR6WNvkIgIgyJepGQ",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "wx-07",
+      "category": "C",
+      "platform": "移动端",
+      "isFullSet": true,
+      "screens": 3,
+      "title": "鼠尾草绿营养补剂 App",
+      "subtitle": "补剂计划 · 身体状态 · 产品推荐",
+      "subcats": [
+        "移动端 App",
+        "健康"
+      ],
+      "styles": [
+        "毛玻璃",
+        "产品展示"
+      ],
+      "colors": [
+        "#9FA796",
+        "#CDD0C7",
+        "#CC9C6E",
+        "#E8713A",
+        "#70503A"
+      ],
+      "notes": [
+        "鼠尾草绿配暖橙色，环形图表配毛玻璃，质感柔和。",
+        "产品瓶罐用写实 3D 渲染，商品展示很有高级感。",
+        "可借鉴：环形进度图表和电商商品卡片的结合。"
+      ],
+      "tags": [
+        "美妆",
+        "营养",
+        "环形图表"
+      ],
+      "image": "assets/inspiration/wx-07.jpg",
+      "source": "UI范 / 微信",
+      "sourceUrl": "https://mp.weixin.qq.com/s/CoCUFfR6WNvkIgIgyJepGQ",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "wx-08",
+      "category": "C",
+      "platform": "移动端",
+      "isFullSet": true,
+      "screens": 3,
+      "title": "奶油米色任务管理 App",
+      "subtitle": "引导页 · 今日任务 · 日程",
+      "subcats": [
+        "移动端 App",
+        "工具效率"
+      ],
+      "styles": [
+        "奶油暖色"
+      ],
+      "colors": [
+        "#F9EBD6",
+        "#FDF9F1",
+        "#F5A04A",
+        "#1C1C1E",
+        "#8C8C90"
+      ],
+      "notes": [
+        "奶油米色底加黑色按钮，橙色只用在重点数据上。",
+        "日程页用时间轴加彩色卡片，信息很好扫。",
+        "可借鉴：日程、待办、课表类页面，和教学平台的课表很像。"
+      ],
+      "tags": [
+        "任务",
+        "日程",
+        "课表可参考"
+      ],
+      "image": "assets/inspiration/wx-08.jpg",
+      "source": "UI范 / 微信",
+      "sourceUrl": "https://mp.weixin.qq.com/s/CoCUFfR6WNvkIgIgyJepGQ",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "wx-09",
+      "category": "C",
+      "platform": "移动端",
+      "isFullSet": true,
+      "screens": 3,
+      "title": "深棕暖光智能家居 App",
+      "subtitle": "引导页 · 设备总览 · 温控",
+      "subcats": [
+        "移动端 App",
+        "工具效率"
+      ],
+      "styles": [
+        "深色暖光 3D",
+        "产品展示"
+      ],
+      "colors": [
+        "#0F0C0B",
+        "#211F20",
+        "#7C5F45",
+        "#E9A15A",
+        "#C9BCA1"
+      ],
+      "notes": [
+        "深棕黑底配暖橙光晕，灯具和设备用 3D 渲染，氛围感强。",
+        "温控用大圆形旋钮，读数大、操作区大。",
+        "可借鉴：深色模式里怎么用暖光做重点，而不是用霓虹发光。"
+      ],
+      "tags": [
+        "智能家居",
+        "温控",
+        "深色模式"
+      ],
+      "image": "assets/inspiration/wx-09.jpg",
+      "source": "UI范 / 微信",
+      "sourceUrl": "https://mp.weixin.qq.com/s/CoCUFfR6WNvkIgIgyJepGQ",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "wx-10",
+      "category": "C",
+      "platform": "移动端",
+      "isFullSet": true,
+      "screens": 3,
+      "title": "浅灰薄荷电单车出行 App",
+      "subtitle": "车辆首页 · 车型详情 · 骑行导航",
+      "subcats": [
+        "移动端 App",
+        "出行"
+      ],
+      "styles": [
+        "清新实拍",
+        "产品展示"
+      ],
+      "colors": [
+        "#DADADA",
+        "#F2F2F2",
+        "#709284",
+        "#8FD3B6",
+        "#F2E38B"
+      ],
+      "notes": [
+        "浅灰底配薄荷绿和奶黄色卡片，车辆抠图做主视觉。",
+        "导航页把实拍公路和大号数据放在一起，骑行中也能看清。",
+        "Penny 照这张做过一版完整复刻（三屏 + 可交互），出行、工具类项目可直接复用这套版式。"
+      ],
+      "tags": [
+        "出行",
+        "电单车",
+        "导航"
+      ],
+      "image": "assets/inspiration/wx-10.jpg",
+      "source": "UI范 / 微信",
+      "sourceUrl": "https://mp.weixin.qq.com/s/CoCUFfR6WNvkIgIgyJepGQ",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "aw-calcom",
+      "title": "Cal.com 日程预约 SaaS 官网",
+      "subtitle": "Awwwards 提名 · 2026-11",
+      "category": "B",
+      "subcats": [
+        "通用后台"
+      ],
+      "platform": "Web",
+      "styles": [
+        "极简黑白"
+      ],
+      "colors": [
+        "#F7F7F7",
+        "#FFFFFF",
+        "#111111",
+        "#B4B4B2",
+        "#6B6B6B"
+      ],
+      "notes": [
+        "SaaS 官网的教科书写法：一句大标题加两个按钮，下面直接放产品界面截图。",
+        "黑白灰为主，产品截图就是最好的视觉。",
+        "可借鉴：B 端产品官网首屏、预约/排期类功能的界面。"
+      ],
+      "source": "Awwwards",
+      "sourceUrl": "https://www.awwwards.com/sites/cal-com-2",
+      "image": "assets/inspiration/aw-calcom.jpg",
+      "tags": [
+        "SaaS",
+        "预约",
+        "官网"
+      ],
+      "isFullSet": false,
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "aw-sums-labs",
+      "title": "Sums Labs 金融数据平台",
+      "subtitle": "Awwwards 提名 · 2026-11",
+      "category": "B",
+      "subcats": [
+        "金融",
+        "AI / 数据大屏"
+      ],
+      "platform": "Web",
+      "styles": [
+        "活力撞色"
+      ],
+      "colors": [
+        "#E5E4DF",
+        "#FF4715",
+        "#3C1B12",
+        "#1A1A1A",
+        "#FFFFFF"
+      ],
+      "notes": [
+        "把复杂财务数据做成可追溯的关系图，主标语「Make complex data human-readable」。",
+        "大面积橙红配米灰，加像素点阵元素，金融产品也能有个性。",
+        "可借鉴：数据关系图、溯源类可视化的表达方式。"
+      ],
+      "source": "Awwwards",
+      "sourceUrl": "https://www.awwwards.com/sites/sums-labs",
+      "image": "assets/inspiration/aw-sums-labs.jpg",
+      "tags": [
+        "金融",
+        "数据可视化",
+        "关系图"
+      ],
+      "isFullSet": false,
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "aw-voyc",
+      "title": "Voyc 金融合规对话分析",
+      "subtitle": "Awwwards 提名 · 2026-12",
+      "category": "B",
+      "subcats": [
+        "金融",
+        "AI / 数据大屏"
+      ],
+      "platform": "Web",
+      "styles": [
+        "弥散渐变"
+      ],
+      "colors": [
+        "#E9E9E9",
+        "#F4C9B8",
+        "#A9C4F0",
+        "#CDB5BA",
+        "#1C1C1C"
+      ],
+      "notes": [
+        "面向受监管金融机构的 AI 对话分析产品，用两个对话的人物剪影表达「沟通」。",
+        "柔和的粉蓝弥散渐变，让严肃的合规产品显得友好。",
+        "可借鉴：AI 类 B 端产品的品牌视觉，不必一律科技蓝。"
+      ],
+      "source": "Awwwards",
+      "sourceUrl": "https://www.awwwards.com/sites/voyc",
+      "image": "assets/inspiration/aw-voyc.jpg",
+      "tags": [
+        "AI",
+        "金融",
+        "合规",
+        "品牌"
+      ],
+      "isFullSet": false,
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "aw-instinctor-chat",
+      "title": "Instinctor 智能客服对话",
+      "subtitle": "Awwwards 提名 · 2026-12",
+      "category": "B",
+      "subcats": [
+        "AI / 数据大屏"
+      ],
+      "platform": "Web",
+      "styles": [
+        "低饱和深色"
+      ],
+      "colors": [
+        "#080B19",
+        "#0D3A3C",
+        "#2A6573",
+        "#4FC3C8",
+        "#D8E1E3"
+      ],
+      "notes": [
+        "网站内嵌 AI 客服：按企业自己的资料回答、对接日历预约、可转人工。",
+        "深蓝绿底配手机里的对话气泡，AI 产品展示很直观。",
+        "可借鉴：AI 问答界面的气泡样式和产品展示方式，可参考做南传 AI 问答区。"
+      ],
+      "source": "Awwwards",
+      "sourceUrl": "https://www.awwwards.com/sites/instinctor-smart-chat",
+      "image": "assets/inspiration/aw-instinctor-chat.jpg",
+      "tags": [
+        "AI 问答",
+        "客服",
+        "对话"
+      ],
+      "isFullSet": false,
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "aw-content-architecture",
+      "title": "The Content Architecture 开发套件",
+      "subtitle": "Awwwards 每日最佳 SOTD · 2026-12-15",
+      "category": "B",
+      "subcats": [
+        "通用后台"
+      ],
+      "platform": "Web",
+      "styles": [
+        "极简黑白"
+      ],
+      "colors": [
+        "#EFEEE9",
+        "#1D1D1D",
+        "#8A8B8B",
+        "#4A4A4B",
+        "#ADADAD"
+      ],
+      "notes": [
+        "给工程师和 AI Agent 用的内容架构套件，用 IDE 风格展示内容。",
+        "米灰底加黑色等宽字体，技术感强但很克制。",
+        "可借鉴：文档、知识库、开发者工具类页面的排版。"
+      ],
+      "source": "Awwwards",
+      "sourceUrl": "https://www.awwwards.com/sites/the-content-architecture",
+      "image": "assets/inspiration/aw-content-architecture.jpg",
+      "tags": [
+        "开发者工具",
+        "文档",
+        "知识库"
+      ],
+      "isFullSet": false,
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "aw-pedagogia-parma",
+      "title": "Pedagogia Parma 教育专家网站",
+      "subtitle": "Awwwards 提名 · 2026-11",
+      "category": "C",
+      "subcats": [
+        "Web 官网 / 作品集"
+      ],
+      "platform": "Web",
+      "styles": [
+        "极简黑白"
+      ],
+      "colors": [
+        "#EAEBEF",
+        "#F2B8A2",
+        "#A7C7E7",
+        "#C9E3B5",
+        "#2B2B2B"
+      ],
+      "notes": [
+        "一位教育学者的个人网站，像翻笔记本一样展开她的教学方法。",
+        "浅灰底加四块柔和的 3D 拼图，教育主题温和不幼稚。",
+        "可借鉴：教育类官网、课程介绍页的插画和留白。"
+      ],
+      "source": "Awwwards",
+      "sourceUrl": "https://www.awwwards.com/sites/pedagogia-parma",
+      "image": "assets/inspiration/aw-pedagogia-parma.jpg",
+      "tags": [
+        "教育",
+        "个人网站",
+        "3D 拼图"
+      ],
+      "isFullSet": false,
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "aw-yogi-suria",
+      "title": "Yogi Suria — One Thread 作品集",
+      "subtitle": "Awwwards 每日最佳 SOTD · 2026-12-14",
+      "category": "C",
+      "subcats": [
+        "Web 官网 / 作品集"
+      ],
+      "platform": "Web",
+      "styles": [
+        "深色暖光 3D"
+      ],
+      "colors": [
+        "#160B11",
+        "#840210",
+        "#FF2A2A",
+        "#46030B",
+        "#7F524F"
+      ],
+      "notes": [
+        "设计工程师的作品集，一段不切镜头的 3D 滚动叙事，一根红线串起 6 个章节。",
+        "只有黑和红两种颜色，叙事感很强。",
+        "可借鉴：作品集怎么用一条主线串起各个章节。"
+      ],
+      "source": "Awwwards",
+      "sourceUrl": "https://www.awwwards.com/sites/yogi-suria-one-thread",
+      "image": "assets/inspiration/aw-yogi-suria.jpg",
+      "tags": [
+        "作品集",
+        "3D",
+        "滚动叙事"
+      ],
+      "isFullSet": false,
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "dc-openai-skydive",
+      "title": "OpenAI Skydive 屏幕指引助手",
+      "subtitle": "Design Compass · 2026-12-16",
+      "category": "C",
+      "subcats": [
+        "AI 交互",
+        "工具效率"
+      ],
+      "platform": "桌面端",
+      "styles": [
+        "弥散渐变"
+      ],
+      "colors": [
+        "#7FD3F4",
+        "#E2EEF7",
+        "#3D7BF0",
+        "#B698BD",
+        "#F5F5F7"
+      ],
+      "notes": [
+        "问它怎么用某个功能，它会直接在你打开的软件上画圈，告诉你点哪里。",
+        "图标用柔和的蓝色云朵加弥散光，延续 macOS 的质感。",
+        "可借鉴：AI 引导、新手教程怎么直接标在界面上，而不是另开说明页。"
+      ],
+      "source": "Design Compass",
+      "sourceUrl": "https://designcompass.org/en/2026/12/16/openai-skydive-mac-interface/",
+      "image": "assets/inspiration/dc-openai-skydive.jpg",
+      "tags": [
+        "AI 交互",
+        "引导",
+        "桌面端"
+      ],
+      "isFullSet": false,
+      "addedAt": "2026-12-17"
+    }
+  ]
+}
