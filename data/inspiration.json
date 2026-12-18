@@ -156,146 +156,38 @@
       "screens": [
         {
           "no": "01",
-          "label": "品牌主视觉与礼盒实拍",
+          "label": "品牌主视觉",
           "pageType": "首页",
-          "image": "assets/inspiration/p-maowoo-packaging-01.jpg"
+          "image": "assets/inspiration/p-maowoo-packaging-01.jpg",
+          "fullLabel": "品牌主视觉与礼盒实拍"
         },
         {
           "no": "02",
-          "label": "猫脸文字标 Logo 规范",
+          "label": "文字标规范",
           "pageType": "详情页",
-          "image": "assets/inspiration/p-maowoo-packaging-02.jpg"
+          "image": "assets/inspiration/p-maowoo-packaging-02.jpg",
+          "fullLabel": "猫脸文字标 Logo 规范"
         },
         {
           "no": "03",
-          "label": "多彩主食罐头系列",
+          "label": "主食罐头系列",
           "pageType": "详情页",
-          "image": "assets/inspiration/p-maowoo-packaging-03.jpg"
+          "image": "assets/inspiration/p-maowoo-packaging-03.jpg",
+          "fullLabel": "多彩主食罐头系列"
         },
         {
           "no": "04",
-          "label": "8合1 手提组合包装",
+          "label": "手提组合装",
           "pageType": "详情页",
-          "image": "assets/inspiration/p-maowoo-packaging-04.jpg"
+          "image": "assets/inspiration/p-maowoo-packaging-04.jpg",
+          "fullLabel": "8合1 手提组合包装"
         },
         {
           "no": "05",
-          "label": "全系产品家族陈列",
+          "label": "家族陈列",
           "pageType": "详情页",
-          "image": "assets/inspiration/p-maowoo-packaging-05.jpg"
-        }
-      ]
-    },
-    {
-      "id": "b-elevenlabs-ai",
-      "title": "ElevenLabs AI 语音与 Agent 平台",
-      "subtitle": "文本转语音工作台 · AI Agent 实时通话 · 声库多维检索",
-      "category": "B",
-      "group": "AI 与数据大屏",
-      "subgroups": [],
-      "platform": "Web",
-      "isFullSet": true,
-      "split": true,
-      "styles": [
-        "低饱和深色",
-        "弥散渐变"
-      ],
-      "colors": [
-        "#232324",
-        "#5C6190",
-        "#612387"
-      ],
-      "notes": [
-        "纯黑与深炭灰三层明度拉开导航、画布与右侧抽屉层级，彩色仅留给语音头像球与核心 CTA，非常克制。",
-        "AI Agent 页面采用「左侧角色卡选择 + 右侧流体声波球实时试拨」的双栏布局，直观传达多模态交互状态。",
-        "文本转语音工作台将配额进度、字数统计与底部音频播放器固定在画布边缘，操作路径极短。"
-      ],
-      "source": "ElevenLabs / SaaS Interface",
-      "sourceUrl": "https://saasinterface.com/pages/item-details/",
-      "image": "assets/inspiration/b-elevenlabs-ai.jpg",
-      "addedAt": "2026-12-18",
-      "tags": [
-        "AI产品",
-        "Agent",
-        "语音工作台",
-        "深色模式",
-        "多维筛选"
-      ],
-      "screens": [
-        {
-          "no": "01",
-          "label": "文本转语音工作台",
-          "pageType": "播放器",
-          "image": "assets/inspiration/b-elevenlabs-ai-01.jpg"
-        },
-        {
-          "no": "02",
-          "label": "AI Agent 角色配置与实时通话",
-          "pageType": "详情页",
-          "image": "assets/inspiration/b-elevenlabs-ai-02.jpg"
-        },
-        {
-          "no": "03",
-          "label": "声库检索与多维筛选列表",
-          "pageType": "列表与筛选",
-          "image": "assets/inspiration/b-elevenlabs-ai-03.jpg"
-        }
-      ]
-    },
-    {
-      "id": "b-attio-crm",
-      "title": "Attio 浅色极简 CRM 工作台",
-      "subtitle": "联系人数据表格 · 组合筛选弹层 · 商机流转看板",
-      "category": "B",
-      "group": "通用 SaaS 后台",
-      "subgroups": [
-        "列表与筛选"
-      ],
-      "platform": "Web",
-      "isFullSet": true,
-      "split": true,
-      "styles": [
-        "极简黑白"
-      ],
-      "colors": [
-        "#FFFFFF",
-        "#CDD2DF"
-      ],
-      "notes": [
-        "极克制的浅灰极细分割线与低饱和状态胶囊，信息密度高但视觉依然通透。",
-        "筛选弹层采用「属性 > 条件 > 值」三段式胶囊语法，并支持二级属性搜索，复杂 B 端筛选可直接复用。",
-        "表格与看板共用同一套顶栏工具条（视图切换、筛选、排序、导出），降低多视图切换学习成本。"
-      ],
-      "source": "Attio / SaaS Interface",
-      "sourceUrl": "https://saasinterface.com/pages/lists-tables/",
-      "image": "assets/inspiration/b-attio-crm.jpg",
-      "addedAt": "2026-12-18",
-      "tags": [
-        "SaaS",
-        "CRM",
-        "浅色后台",
-        "表格",
-        "看板",
-        "筛选"
-      ],
-      "screens": [
-        {
-          "no": "01",
-          "label": "联系人数据表格",
-          "pageType": "列表与筛选",
-          "image": "assets/inspiration/b-attio-crm-01.jpg"
-        },
-        {
-          "no": "02",
-          "label": "看板与组合筛选弹层",
-          "pageType": "弹窗",
-          "image": "assets/inspiration/b-attio-crm-02.jpg"
-        },
-        {
-          "no": "03",
-          "label": "商机流转看板",
-          "pageType": "列表与筛选",
-          "image": "assets/inspiration/b-attio-crm-03.jpg"
+          "image": "assets/inspiration/p-maowoo-packaging-05.jpg",
+          "fullLabel": "全系产品家族陈列"
         }
       ]
     },

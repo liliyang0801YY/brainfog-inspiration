@@ -691,3 +691,9 @@ body{background-color:var(--bg);background-image:
 .swatch { cursor: default; }
 .cdc-tok, .cg-token { cursor: default; }
 .sample { cursor: default; }
+
+/* ---------- 20261218v2：详情弹窗缩略图说明防重叠（容器 + 文字双重锁宽截断） ---------- */
+.gthumbs .gthumb{flex:0 0 112px;width:112px;max-width:112px;min-width:0;overflow:hidden;box-sizing:border-box;align-items:stretch}
+.gthumbs .gthumb .gthumb-img{width:100%;max-width:100%;box-sizing:border-box}
+.gthumbs .gthumb .gthumb-lb{display:block;width:100%;max-width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;box-sizing:border-box}
+@media (max-width:640px){.gthumbs .gthumb{flex-basis:88px;width:88px;max-width:88px}}

@@ -159,7 +159,7 @@
     var crumb = [catLabel(it.category), it.group].concat(it.subgroups || []).filter(Boolean).map(function (t) { return "<span>" + esc(t) + "</span>"; }).join('<i>›</i>');
     var pts = pageTypesOf(it).map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("");
     var thumbs = gal.pages.map(function (s, i) {
-      return '<button class="gthumb ' + (i === gal.idx ? "active" : "") + '" data-gidx="' + i + '"><span class="gthumb-img"><img src="' + esc(s.image) + '" alt="' + esc(s.label) + '"></span><span class="gthumb-lb"><b>' + esc(s.no) + "</b>" + esc(s.label) + "</span></button>";
+      return '<button class="gthumb ' + (i === gal.idx ? "active" : "") + '" data-gidx="' + i + '" title="' + esc(s.no + " " + (s.fullLabel || s.label)) + '"><span class="gthumb-img"><img src="' + esc(s.image) + '" alt="' + esc(s.fullLabel || s.label) + '"></span><span class="gthumb-lb"><b>' + esc(s.no) + "</b>" + esc(s.label) + "</span></button>";
     }).join("");
     var screenList = !it.split ? '<div class="gscreens"><p class="block-title">本套包含</p><ol>' + (it.screens || []).map(function (s) { return "<li><b>" + esc(s.no) + "</b> " + esc(s.label) + ' <span>' + esc(s.pageType) + "</span></li>"; }).join("") + '</ol><p class="ghint">原稿为倾斜构图的样机展示，未拆分单屏，保留完整高清图。</p></div>' : "";
     $("#modal-body").innerHTML = '<div class="gallery">' +
@@ -548,7 +548,7 @@
   });
   window.addEventListener("hashchange", function () { setTab(location.hash.slice(1)); });
 
-  Promise.all(["data/inspiration.json", "data/icons.json", "data/docs.json", "data/components.json"].map(function (u) { return fetch(u, { cache: "no-cache" }).then(function (r) { return r.json(); }); }))
+  Promise.all(["data/inspiration.json", "data/icons.json", "data/docs.json", "data/components.json"].map(function (u) { return fetch(u + "?v=20261218v2", { cache: "no-cache" }).then(function (r) { return r.json(); }); }))
     .then(function (r) {
       DATA.insp = r[0]; DATA.icons = r[1]; DATA.docs = r[2]; DATA.comps = r[3];
       $("#updated").textContent = "最近更新：" + DATA.insp.updatedAt;
