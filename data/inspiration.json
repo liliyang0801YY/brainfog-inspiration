@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-24",
   "taxonomy": {
     "categories": [
       {
@@ -116,6 +116,770 @@
     ]
   },
   "items": [
+    {
+      "id": "wx-11",
+      "title": "灰调实拍物品租赁 App",
+      "subtitle": "推荐列表 · 租赁引导 · 租赁详情",
+      "category": "C",
+      "group": "电商与消费",
+      "platform": "移动端",
+      "isFullSet": true,
+      "split": false,
+      "styles": [
+        "产品展示",
+        "清新实拍"
+      ],
+      "colors": [
+        "#74767B",
+        "#F7F7F7",
+        "#766A6C",
+        "#C9C6C4",
+        "#3D444D"
+      ],
+      "notes": [
+        "三屏倾斜叠放，暖灰底色衬托实拍商品图，整体像一组产品摄影",
+        "推荐列表用圆角横条排布商品缩略图与日租金，评分星级放在右侧",
+        "详情页顶部大图配缩略图切换，底部黑色圆角按钮直接标注每日租金"
+      ],
+      "tags": [
+        "租赁",
+        "户外",
+        "实拍"
+      ],
+      "image": "assets/inspiration/wx-11.jpg",
+      "screens": [
+        {
+          "no": "01",
+          "label": "推荐列表",
+          "pageType": "列表与筛选"
+        },
+        {
+          "no": "02",
+          "label": "租赁引导",
+          "pageType": "引导页"
+        },
+        {
+          "no": "03",
+          "label": "租赁详情",
+          "pageType": "详情页"
+        }
+      ],
+      "source": "UI范 / 微信",
+      "sourceUrl": "https://mp.weixin.qq.com/s/kHGoPH7qGNl69-5VwYmgQw",
+      "addedAt": "2026-12-24"
+    },
+    {
+      "id": "wx-12",
+      "title": "淡紫奶油 AI 对话 App",
+      "subtitle": "首页 · 对话页 · 套餐页",
+      "category": "C",
+      "group": "AI 交互",
+      "platform": "移动端",
+      "isFullSet": true,
+      "split": false,
+      "styles": [
+        "弥散渐变",
+        "活力撞色"
+      ],
+      "colors": [
+        "#E7DDDE",
+        "#FCFCFC",
+        "#FFFFFF",
+        "#B7B1C4",
+        "#F4EFE8"
+      ],
+      "notes": [
+        "淡紫到奶油色的柔和底色，配合 3D 插画与黑色胶囊按钮，语气轻松",
+        "对话页把预算占比、每日支出做成彩色条形图和日历热力图，嵌在聊天卡片里",
+        "套餐页用大号价格与紫色胶囊按钮，Free / Pro 切换做成分段控件"
+      ],
+      "tags": [
+        "AI 对话",
+        "数据图表",
+        "会员套餐"
+      ],
+      "image": "assets/inspiration/wx-12.jpg",
+      "screens": [
+        {
+          "no": "01",
+          "label": "对话首页",
+          "pageType": "首页"
+        },
+        {
+          "no": "02",
+          "label": "数据对话",
+          "pageType": "详情页"
+        },
+        {
+          "no": "03",
+          "label": "会员套餐",
+          "pageType": "详情页"
+        }
+      ],
+      "source": "UI范 / 微信",
+      "sourceUrl": "https://mp.weixin.qq.com/s/kHGoPH7qGNl69-5VwYmgQw",
+      "addedAt": "2026-12-24"
+    },
+    {
+      "id": "wx-13",
+      "title": "浅蓝玻璃 AI 健康助手",
+      "subtitle": "首页 · 记录页 · 对话页",
+      "category": "C",
+      "group": "健康与运动",
+      "platform": "移动端",
+      "isFullSet": true,
+      "split": true,
+      "styles": [
+        "毛玻璃",
+        "弥散渐变"
+      ],
+      "colors": [
+        "#E1E5EB",
+        "#E6EBF0",
+        "#F0F8F9",
+        "#ECF0F2",
+        "#BECDDE"
+      ],
+      "notes": [
+        "浅蓝底配白色玻璃质感卡片，蓝色作为唯一强调色，信息层级清楚",
+        "首页用问候语加对话输入框开场，右侧放健康评分圆环",
+        "记录页是左图标右箭头的清单，问诊页用左右气泡区分提问与回答"
+      ],
+      "tags": [
+        "健康",
+        "AI 助手",
+        "玻璃拟态"
+      ],
+      "image": "assets/inspiration/wx-13.jpg",
+      "screens": [
+        {
+          "no": "01",
+          "label": "首页",
+          "pageType": "首页",
+          "image": "assets/inspiration/wx-13-01.jpg"
+        },
+        {
+          "no": "02",
+          "label": "健康记录",
+          "pageType": "列表与筛选",
+          "image": "assets/inspiration/wx-13-02.jpg"
+        },
+        {
+          "no": "03",
+          "label": "症状问诊",
+          "pageType": "详情页",
+          "image": "assets/inspiration/wx-13-03.jpg"
+        }
+      ],
+      "source": "UI范 / 微信",
+      "sourceUrl": "https://mp.weixin.qq.com/s/kHGoPH7qGNl69-5VwYmgQw",
+      "addedAt": "2026-12-24"
+    },
+    {
+      "id": "wx-14",
+      "title": "薄荷绿能源交易 App",
+      "subtitle": "搜索页 · 套餐页 · 售卖页",
+      "category": "C",
+      "group": "工具与效率",
+      "platform": "移动端",
+      "isFullSet": true,
+      "split": true,
+      "styles": [
+        "清新实拍",
+        "活力撞色"
+      ],
+      "colors": [
+        "#CADFDE",
+        "#E1EBE9",
+        "#EFF1F2",
+        "#A4A9B2",
+        "#F9FBFB"
+      ],
+      "notes": [
+        "薄荷绿底色配大面积留白，黑色胶囊与贴纸质感图标形成对比",
+        "套餐页用超大金额数字做视觉焦点，下方进度条显示剩余电量",
+        "售卖页把当前估值、预计到账做成并排卡片，底部用黑绿双按钮"
+      ],
+      "tags": [
+        "能源",
+        "交易",
+        "数据可视化"
+      ],
+      "image": "assets/inspiration/wx-14.jpg",
+      "screens": [
+        {
+          "no": "01",
+          "label": "语音搜索",
+          "pageType": "列表与筛选",
+          "image": "assets/inspiration/wx-14-01.jpg"
+        },
+        {
+          "no": "02",
+          "label": "能量套餐",
+          "pageType": "详情页",
+          "image": "assets/inspiration/wx-14-02.jpg"
+        },
+        {
+          "no": "03",
+          "label": "售卖行情",
+          "pageType": "详情页",
+          "image": "assets/inspiration/wx-14-03.jpg"
+        }
+      ],
+      "source": "UI范 / 微信",
+      "sourceUrl": "https://mp.weixin.qq.com/s/kHGoPH7qGNl69-5VwYmgQw",
+      "addedAt": "2026-12-24"
+    },
+    {
+      "id": "wx-15",
+      "title": "深蓝霓虹汽车租赁 App",
+      "subtitle": "首页 · 引导页 · 详情页",
+      "category": "C",
+      "group": "出行与地图",
+      "platform": "移动端",
+      "isFullSet": true,
+      "split": true,
+      "styles": [
+        "低饱和深色",
+        "产品展示"
+      ],
+      "colors": [
+        "#020205",
+        "#080F1D",
+        "#20356F",
+        "#15264D",
+        "#4E6C83"
+      ],
+      "notes": [
+        "深蓝黑底配霓虹描边的车辆渲染图，突出高端租赁的科技感",
+        "首页把车型切换做成横向胶囊，车辆大图居中，底部显示评分与租赁入口",
+        "详情页顶部是车辆实拍，下方用图标列出座位、排量与性能参数"
+      ],
+      "tags": [
+        "汽车租赁",
+        "深色",
+        "霓虹"
+      ],
+      "image": "assets/inspiration/wx-15.jpg",
+      "screens": [
+        {
+          "no": "01",
+          "label": "首页",
+          "pageType": "首页",
+          "image": "assets/inspiration/wx-15-01.jpg"
+        },
+        {
+          "no": "02",
+          "label": "引导页",
+          "pageType": "引导页",
+          "image": "assets/inspiration/wx-15-02.jpg"
+        },
+        {
+          "no": "03",
+          "label": "车辆详情",
+          "pageType": "详情页",
+          "image": "assets/inspiration/wx-15-03.jpg"
+        }
+      ],
+      "source": "UI范 / 微信",
+      "sourceUrl": "https://mp.weixin.qq.com/s/kHGoPH7qGNl69-5VwYmgQw",
+      "addedAt": "2026-12-24"
+    },
+    {
+      "id": "wx-16",
+      "title": "暖调海报影视 App",
+      "subtitle": "首页 · 详情页 · 播放页",
+      "category": "C",
+      "group": "内容与影音",
+      "platform": "移动端",
+      "isFullSet": true,
+      "split": true,
+      "styles": [
+        "产品展示",
+        "清新实拍"
+      ],
+      "colors": [
+        "#5A463E",
+        "#1D1F25",
+        "#E9DDDE",
+        "#AA958E",
+        "#EEE6E6"
+      ],
+      "notes": [
+        "整屏电影海报作为背景，界面控件压在暗部，沉浸感强",
+        "详情页用大标题与主创信息叠在海报上，演职人员头像横排展示",
+        "播放页保留海报主体，底部放进度条与播放控制"
+      ],
+      "tags": [
+        "影视",
+        "海报",
+        "播放器"
+      ],
+      "image": "assets/inspiration/wx-16.jpg",
+      "screens": [
+        {
+          "no": "01",
+          "label": "首页",
+          "pageType": "首页",
+          "image": "assets/inspiration/wx-16-01.jpg"
+        },
+        {
+          "no": "02",
+          "label": "影片详情",
+          "pageType": "详情页",
+          "image": "assets/inspiration/wx-16-02.jpg"
+        },
+        {
+          "no": "03",
+          "label": "播放页",
+          "pageType": "详情页",
+          "image": "assets/inspiration/wx-16-03.jpg"
+        }
+      ],
+      "source": "UI范 / 微信",
+      "sourceUrl": "https://mp.weixin.qq.com/s/kHGoPH7qGNl69-5VwYmgQw",
+      "addedAt": "2026-12-24"
+    },
+    {
+      "id": "wx-17",
+      "title": "天蓝医学学习 App",
+      "subtitle": "首页 · 课程列表 · 测验页",
+      "category": "C",
+      "group": "健康与运动",
+      "platform": "移动端",
+      "isFullSet": true,
+      "split": true,
+      "styles": [
+        "毛玻璃",
+        "弥散渐变"
+      ],
+      "colors": [
+        "#D5E9FA",
+        "#C6DEF0",
+        "#E2ECF6",
+        "#7EA3B9",
+        "#ECF3FA"
+      ],
+      "notes": [
+        "天蓝色渐变配半透明卡片，医学影像作为课程封面",
+        "课程列表左侧是器官图标，右侧箭头进入，底部用深色导航栏",
+        "测验页用居中的提问卡片，配灰色与蓝色两个选项按钮"
+      ],
+      "tags": [
+        "医学教育",
+        "课程",
+        "测验"
+      ],
+      "image": "assets/inspiration/wx-17.jpg",
+      "screens": [
+        {
+          "no": "01",
+          "label": "首页",
+          "pageType": "首页",
+          "image": "assets/inspiration/wx-17-01.jpg"
+        },
+        {
+          "no": "02",
+          "label": "课程列表",
+          "pageType": "列表与筛选",
+          "image": "assets/inspiration/wx-17-02.jpg"
+        },
+        {
+          "no": "03",
+          "label": "测验",
+          "pageType": "详情页",
+          "image": "assets/inspiration/wx-17-03.jpg"
+        }
+      ],
+      "source": "UI范 / 微信",
+      "sourceUrl": "https://mp.weixin.qq.com/s/kHGoPH7qGNl69-5VwYmgQw",
+      "addedAt": "2026-12-24"
+    },
+    {
+      "id": "wx-18",
+      "title": "暗色 AI 旅行规划 App",
+      "subtitle": "引导页 · AI 对话 · 目的地详情",
+      "category": "C",
+      "group": "出行与地图",
+      "platform": "移动端",
+      "isFullSet": true,
+      "split": true,
+      "styles": [
+        "低饱和深色",
+        "清新实拍"
+      ],
+      "colors": [
+        "#211F22",
+        "#5C5D5F",
+        "#E9E1EA",
+        "#F1ECF1",
+        "#B2B5BD"
+      ],
+      "notes": [
+        "暗色界面配风景大图，青绿色作为强调色",
+        "AI 行程规划用对话气泡返回方案，附带可直接追问的建议问题",
+        "目的地详情把大图放满上半屏，标题与简介压在底部渐变上"
+      ],
+      "tags": [
+        "旅行",
+        "AI 规划",
+        "深色"
+      ],
+      "image": "assets/inspiration/wx-18.jpg",
+      "screens": [
+        {
+          "no": "01",
+          "label": "引导页",
+          "pageType": "引导页",
+          "image": "assets/inspiration/wx-18-01.jpg"
+        },
+        {
+          "no": "02",
+          "label": "AI 行程规划",
+          "pageType": "详情页",
+          "image": "assets/inspiration/wx-18-02.jpg"
+        },
+        {
+          "no": "03",
+          "label": "目的地详情",
+          "pageType": "详情页",
+          "image": "assets/inspiration/wx-18-03.jpg"
+        }
+      ],
+      "source": "UI范 / 微信",
+      "sourceUrl": "https://mp.weixin.qq.com/s/kHGoPH7qGNl69-5VwYmgQw",
+      "addedAt": "2026-12-24"
+    },
+    {
+      "id": "wx-19",
+      "title": "淡紫婴儿成长记录 App",
+      "subtitle": "首页 · 里程碑 · 回忆页",
+      "category": "C",
+      "group": "健康与运动",
+      "platform": "移动端",
+      "isFullSet": true,
+      "split": true,
+      "styles": [
+        "奶油暖色",
+        "弥散渐变"
+      ],
+      "colors": [
+        "#CBCFD0",
+        "#F8F5F8",
+        "#E2DEE6",
+        "#C5B7BD",
+        "#CACFD0"
+      ],
+      "notes": [
+        "淡紫与米白的柔和配色，宝宝照片做成圆形与圆角卡片",
+        "里程碑页用紫色环形进度显示整体完成度，下方按阶段列出条目",
+        "回忆页把照片与事件卡片错落排布，并附标签分类"
+      ],
+      "tags": [
+        "育儿",
+        "成长记录",
+        "柔和配色"
+      ],
+      "image": "assets/inspiration/wx-19.jpg",
+      "screens": [
+        {
+          "no": "01",
+          "label": "首页",
+          "pageType": "首页",
+          "image": "assets/inspiration/wx-19-01.jpg"
+        },
+        {
+          "no": "02",
+          "label": "发展里程碑",
+          "pageType": "详情页",
+          "image": "assets/inspiration/wx-19-02.jpg"
+        },
+        {
+          "no": "03",
+          "label": "成长回忆",
+          "pageType": "详情页",
+          "image": "assets/inspiration/wx-19-03.jpg"
+        }
+      ],
+      "source": "UI范 / 微信",
+      "sourceUrl": "https://mp.weixin.qq.com/s/kHGoPH7qGNl69-5VwYmgQw",
+      "addedAt": "2026-12-24"
+    },
+    {
+      "id": "wx-20",
+      "title": "暖光实拍房产 App",
+      "subtitle": "引导页 · 首页 · 房源详情",
+      "category": "C",
+      "group": "电商与消费",
+      "platform": "移动端",
+      "isFullSet": true,
+      "split": true,
+      "styles": [
+        "清新实拍",
+        "产品展示"
+      ],
+      "colors": [
+        "#FEF8F3",
+        "#CAC3B7",
+        "#726153",
+        "#EFEDE8",
+        "#FEF2E8"
+      ],
+      "notes": [
+        "黄昏暖光的建筑实拍作为主视觉，白色卡片承载信息",
+        "首页顶部用分类图标，推荐房源做成大图卡片横滑",
+        "详情页展示户型图、面积与价格，底部是经纪人信息与预约按钮"
+      ],
+      "tags": [
+        "房产",
+        "实拍",
+        "房源"
+      ],
+      "image": "assets/inspiration/wx-20.jpg",
+      "screens": [
+        {
+          "no": "01",
+          "label": "引导页",
+          "pageType": "引导页",
+          "image": "assets/inspiration/wx-20-01.jpg"
+        },
+        {
+          "no": "02",
+          "label": "首页",
+          "pageType": "首页",
+          "image": "assets/inspiration/wx-20-02.jpg"
+        },
+        {
+          "no": "03",
+          "label": "房源详情",
+          "pageType": "详情页",
+          "image": "assets/inspiration/wx-20-03.jpg"
+        }
+      ],
+      "source": "UI范 / 微信",
+      "sourceUrl": "https://mp.weixin.qq.com/s/kHGoPH7qGNl69-5VwYmgQw",
+      "addedAt": "2026-12-24"
+    },
+    {
+      "id": "wx-21",
+      "title": "暖橙健康饮食 App",
+      "subtitle": "引导页 · 餐饮记录 · 食物扫描",
+      "category": "C",
+      "group": "健康与运动",
+      "platform": "移动端",
+      "isFullSet": true,
+      "split": true,
+      "styles": [
+        "清新实拍",
+        "活力撞色"
+      ],
+      "colors": [
+        "#FFF5EC",
+        "#5B261E",
+        "#F4ECE5",
+        "#BFA287",
+        "#FDFDFC"
+      ],
+      "notes": [
+        "暖橙渐变底色配食物特写大图，食欲感强",
+        "餐饮记录按时段列出餐食卡片，附热量与营养标签",
+        "扫描页用取景框对准食物，识别结果以彩色卡片展示，底部放常用记录快捷入口"
+      ],
+      "tags": [
+        "饮食",
+        "营养",
+        "食物识别"
+      ],
+      "image": "assets/inspiration/wx-21.jpg",
+      "screens": [
+        {
+          "no": "01",
+          "label": "引导页",
+          "pageType": "引导页",
+          "image": "assets/inspiration/wx-21-01.jpg"
+        },
+        {
+          "no": "02",
+          "label": "餐饮记录",
+          "pageType": "列表与筛选",
+          "image": "assets/inspiration/wx-21-02.jpg"
+        },
+        {
+          "no": "03",
+          "label": "食物扫描",
+          "pageType": "详情页",
+          "image": "assets/inspiration/wx-21-03.jpg"
+        }
+      ],
+      "source": "UI范 / 微信",
+      "sourceUrl": "https://mp.weixin.qq.com/s/kHGoPH7qGNl69-5VwYmgQw",
+      "addedAt": "2026-12-24"
+    },
+    {
+      "id": "wx-22",
+      "title": "青绿直播 App",
+      "subtitle": "首页 · 直播间 · 关注列表",
+      "category": "C",
+      "group": "内容与影音",
+      "platform": "移动端",
+      "isFullSet": true,
+      "split": true,
+      "styles": [
+        "毛玻璃",
+        "活力撞色"
+      ],
+      "colors": [
+        "#5B8281",
+        "#6D6962",
+        "#333736",
+        "#9C8C7B",
+        "#7A4730"
+      ],
+      "notes": [
+        "深青绿背景配亮绿强调色，头像与封面用圆角卡片",
+        "首页顶部横排主播头像，下方是直播封面卡片",
+        "关注列表用绿色状态点区分在线主播"
+      ],
+      "tags": [
+        "直播",
+        "社交",
+        "深色"
+      ],
+      "image": "assets/inspiration/wx-22.jpg",
+      "screens": [
+        {
+          "no": "01",
+          "label": "首页",
+          "pageType": "首页",
+          "image": "assets/inspiration/wx-22-01.jpg"
+        },
+        {
+          "no": "02",
+          "label": "直播间",
+          "pageType": "详情页",
+          "image": "assets/inspiration/wx-22-02.jpg"
+        },
+        {
+          "no": "03",
+          "label": "关注列表",
+          "pageType": "列表与筛选",
+          "image": "assets/inspiration/wx-22-03.jpg"
+        }
+      ],
+      "source": "UI范 / 微信",
+      "sourceUrl": "https://mp.weixin.qq.com/s/kHGoPH7qGNl69-5VwYmgQw",
+      "addedAt": "2026-12-24"
+    },
+    {
+      "id": "wx-23",
+      "title": "森林绿专注减压 App",
+      "subtitle": "专注计时 · 首页 · 订阅页",
+      "category": "C",
+      "group": "健康与运动",
+      "platform": "移动端",
+      "isFullSet": true,
+      "split": true,
+      "styles": [
+        "低饱和深色",
+        "清新实拍"
+      ],
+      "colors": [
+        "#122F2E",
+        "#416C64",
+        "#7CC782",
+        "#D7FDA9",
+        "#B7F39B"
+      ],
+      "notes": [
+        "森林绿暗色调配极光与自然影像，营造安静氛围",
+        "计时页用大号倒计时数字居中，下方是暂停控制",
+        "订阅页用卡片对比月付与年付价格，绿色按钮作为主要行动"
+      ],
+      "tags": [
+        "专注",
+        "冥想",
+        "订阅"
+      ],
+      "image": "assets/inspiration/wx-23.jpg",
+      "screens": [
+        {
+          "no": "01",
+          "label": "专注计时",
+          "pageType": "详情页",
+          "image": "assets/inspiration/wx-23-01.jpg"
+        },
+        {
+          "no": "02",
+          "label": "首页",
+          "pageType": "首页",
+          "image": "assets/inspiration/wx-23-02.jpg"
+        },
+        {
+          "no": "03",
+          "label": "订阅页",
+          "pageType": "详情页",
+          "image": "assets/inspiration/wx-23-03.jpg"
+        }
+      ],
+      "source": "UI范 / 微信",
+      "sourceUrl": "https://mp.weixin.qq.com/s/kHGoPH7qGNl69-5VwYmgQw",
+      "addedAt": "2026-12-24"
+    },
+    {
+      "id": "wx-24",
+      "title": "雾蓝自然旅行 App",
+      "subtitle": "引导页 · 首页 · 营地详情",
+      "category": "C",
+      "group": "出行与地图",
+      "platform": "移动端",
+      "isFullSet": true,
+      "split": true,
+      "styles": [
+        "弥散渐变",
+        "清新实拍"
+      ],
+      "colors": [
+        "#BDC6CD",
+        "#606E8B",
+        "#9BAEC2",
+        "#D1D8DB",
+        "#BBC4CD"
+      ],
+      "notes": [
+        "雾蓝到紫色的渐变底色配扁平插画，清爽轻盈",
+        "首页用大图卡片推荐目的地，配搜索框与分类入口",
+        "详情页顶部风景大图，下方列出营地信息与亮点标签"
+      ],
+      "tags": [
+        "旅行",
+        "插画",
+        "自然"
+      ],
+      "image": "assets/inspiration/wx-24.jpg",
+      "screens": [
+        {
+          "no": "01",
+          "label": "引导页",
+          "pageType": "引导页",
+          "image": "assets/inspiration/wx-24-01.jpg"
+        },
+        {
+          "no": "02",
+          "label": "首页",
+          "pageType": "首页",
+          "image": "assets/inspiration/wx-24-02.jpg"
+        },
+        {
+          "no": "03",
+          "label": "营地详情",
+          "pageType": "详情页",
+          "image": "assets/inspiration/wx-24-03.jpg"
+        }
+      ],
+      "source": "UI范 / 微信",
+      "sourceUrl": "https://mp.weixin.qq.com/s/kHGoPH7qGNl69-5VwYmgQw",
+      "addedAt": "2026-12-24"
+    },
     {
       "id": "p-maowoo-packaging",
       "title": "MAOWOO 毛兀王猫罐品牌与包装",
