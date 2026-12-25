@@ -548,7 +548,7 @@
   });
   window.addEventListener("hashchange", function () { setTab(location.hash.slice(1)); });
 
-  Promise.all(["data/inspiration.json", "data/icons.json", "data/docs.json", "data/components.json"].map(function (u) { return fetch(u + "?v=20261224v1", { cache: "no-cache" }).then(function (r) { return r.json(); }); }))
+  Promise.all(["data/inspiration.json", "data/icons.json", "data/docs.json", "data/components.json"].map(function (u) { return fetch(u + "?v=20261225v1", { cache: "no-cache" }).then(function (r) { return r.json(); }); }))
     .then(function (r) {
       DATA.insp = r[0]; DATA.icons = r[1]; DATA.docs = r[2]; DATA.comps = r[3];
       $("#updated").textContent = "最近更新：" + DATA.insp.updatedAt;

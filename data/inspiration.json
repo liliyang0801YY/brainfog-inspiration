@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-25",
   "taxonomy": {
     "categories": [
       {
@@ -116,6 +116,222 @@
     ]
   },
   "items": [
+    {
+      "id": "b-notion-ai-workspace",
+      "title": "Notion 浅色 AI 工作台与管理后台",
+      "subtitle": "开发者列表 · 模型权限配置 · 数据表列权限 · 版本对比 · 协作分享弹窗",
+      "category": "B",
+      "group": "通用 SaaS 后台",
+      "subgroups": [
+        "列表与筛选",
+        "表单与配置"
+      ],
+      "platform": "Web",
+      "isFullSet": true,
+      "split": true,
+      "styles": [
+        "极简黑白",
+        "奶油暖色"
+      ],
+      "colors": [
+        "#FFFFFF",
+        "#DADAD8"
+      ],
+      "notes": [
+        "极简浅色底（暖白 + 1px 极浅灰描边）配合柔和彩色胶囊标签，在高频数据表与配置页中保持呼吸感与克制层级。",
+        "复杂设置（多模型开关、列权限菜单、智能体分享）统一用轻阴影浮层与级联面板承载，不打断主画布心流。",
+        "版本历史采用「左侧时间线 + 右侧行内蓝绿高亮 Diff」双栏布局，多人与 AI 协作改动一目了然。"
+      ],
+      "source": "Notion Releases",
+      "sourceUrl": "https://www.notion.com/releases",
+      "image": "assets/inspiration/b-notion-ai-workspace.jpg",
+      "addedAt": "2026-12-25",
+      "tags": [
+        "B端后台",
+        "浅色工作台",
+        "AI配置",
+        "数据表格",
+        "权限弹窗"
+      ],
+      "screens": [
+        {
+          "no": "01",
+          "label": "开发者工作台",
+          "pageType": "列表与筛选",
+          "image": "assets/inspiration/b-notion-ai-workspace-01.jpg"
+        },
+        {
+          "no": "02",
+          "label": "模型权限配置",
+          "pageType": "表单",
+          "image": "assets/inspiration/b-notion-ai-workspace-02.jpg"
+        },
+        {
+          "no": "03",
+          "label": "表格列权限菜单",
+          "pageType": "弹窗",
+          "image": "assets/inspiration/b-notion-ai-workspace-03.jpg"
+        },
+        {
+          "no": "04",
+          "label": "版本变更对比",
+          "pageType": "详情页",
+          "image": "assets/inspiration/b-notion-ai-workspace-04.jpg"
+        },
+        {
+          "no": "05",
+          "label": "协作分享弹窗",
+          "pageType": "弹窗",
+          "image": "assets/inspiration/b-notion-ai-workspace-05.jpg"
+        },
+        {
+          "no": "06",
+          "label": "智能体选择",
+          "pageType": "弹窗",
+          "image": "assets/inspiration/b-notion-ai-workspace-06.jpg"
+        }
+      ]
+    },
+    {
+      "id": "p-death-valley-nails",
+      "title": "Death Valley Nails 复古美妆品牌与包装",
+      "subtitle": "全系家族包装 · 浮雕瓶盖实拍 · 烫金香薰盒 · 复古版画画册",
+      "category": "P",
+      "group": "品牌与 VI",
+      "subgroups": [],
+      "platform": "平面",
+      "isFullSet": true,
+      "split": true,
+      "styles": [
+        "奶油暖色",
+        "产品展示"
+      ],
+      "colors": [
+        "#000000",
+        "#BB7D47",
+        "#D2C693",
+        "#8A5431",
+        "#331D11"
+      ],
+      "notes": [
+        "用定制复古衬线字标 + 手绘木刻徽章插画贯穿全系 SKU，在粗面特种纸上形成极具辨识度的西部手工质感。",
+        "色彩以陶土橙、芥末黄、深梅紫与米白为家族色盘，高质感撞色同时保持低饱和复古调性。",
+        "香薰盒采用烫金纹理配黑白网点沙漠背景摄影，静物拍摄与平面物料的视觉统一性极高。"
+      ],
+      "source": "Studio Bookmark / BP&O",
+      "sourceUrl": "https://bpando.org/2026/12/10/studio-bookmark-death-valley-nails-brand-identity-design/",
+      "image": "assets/inspiration/p-death-valley-nails.jpg",
+      "addedAt": "2026-12-25",
+      "tags": [
+        "品牌VI",
+        "美妆包装",
+        "复古衬线",
+        "版画插画",
+        "烫金工艺"
+      ],
+      "screens": [
+        {
+          "no": "01",
+          "label": "全系家族包装",
+          "pageType": "首页",
+          "image": "assets/inspiration/p-death-valley-nails-01.jpg"
+        },
+        {
+          "no": "02",
+          "label": "浮雕瓶盖实拍",
+          "pageType": "详情页",
+          "image": "assets/inspiration/p-death-valley-nails-02.jpg"
+        },
+        {
+          "no": "03",
+          "label": "身体乳盒装",
+          "pageType": "详情页",
+          "image": "assets/inspiration/p-death-valley-nails-03.jpg"
+        },
+        {
+          "no": "04",
+          "label": "烫金香薰礼盒",
+          "pageType": "详情页",
+          "image": "assets/inspiration/p-death-valley-nails-04.jpg"
+        },
+        {
+          "no": "05",
+          "label": "甲油单盒视觉",
+          "pageType": "详情页",
+          "image": "assets/inspiration/p-death-valley-nails-05.jpg"
+        },
+        {
+          "no": "06",
+          "label": "品牌印刷画册",
+          "pageType": "详情页",
+          "image": "assets/inspiration/p-death-valley-nails-06.jpg"
+        }
+      ]
+    },
+    {
+      "id": "p-piropo-hot-sauce",
+      "title": "Piropo 手工辣酱瓶身与瓶盖包装",
+      "subtitle": "獠牙红唇图形 · 黑漆压凸字标 · 复古花体瓶盖 · 双瓶陈列",
+      "category": "P",
+      "group": "包装与物料",
+      "subgroups": [],
+      "platform": "平面",
+      "isFullSet": true,
+      "split": true,
+      "styles": [
+        "活力撞色",
+        "产品展示"
+      ],
+      "colors": [
+        "#000000",
+        "#4C0F0A",
+        "#E54F33",
+        "#82150D",
+        "#C97A5E"
+      ],
+      "notes": [
+        "哑光朱红纸标上叠加亮黑局部 UV 压凸粗体字标，在暗底棚拍光影下材质反差极强。",
+        "以波普风「獠牙红唇 + 辣油滴落」作为超级图形，通过唇色（明黄/粉紫）一眼区分口味。",
+        "瓶盖顶标融入阿根廷传统 Fileteado 装饰卷草纹与环形排字，把容易被忽略的顶视角做成精致记忆点。"
+      ],
+      "source": "Oveja & Remi / BP&O",
+      "sourceUrl": "https://bpando.org/2026/12/23/fire-power-piropo-hot-sauce-packaging/",
+      "image": "assets/inspiration/p-piropo-hot-sauce.jpg",
+      "addedAt": "2026-12-25",
+      "tags": [
+        "包装设计",
+        "食品饮料",
+        "波普插画",
+        "压凸工艺",
+        "瓶贴"
+      ],
+      "screens": [
+        {
+          "no": "01",
+          "label": "经典款瓶身",
+          "pageType": "首页",
+          "image": "assets/inspiration/p-piropo-hot-sauce-01.jpg"
+        },
+        {
+          "no": "02",
+          "label": "复古瓶盖贴标",
+          "pageType": "详情页",
+          "image": "assets/inspiration/p-piropo-hot-sauce-02.jpg"
+        },
+        {
+          "no": "03",
+          "label": "原味粉唇款",
+          "pageType": "详情页",
+          "image": "assets/inspiration/p-piropo-hot-sauce-03.jpg"
+        },
+        {
+          "no": "04",
+          "label": "双瓶叠放陈列",
+          "pageType": "详情页",
+          "image": "assets/inspiration/p-piropo-hot-sauce-04.jpg"
+        }
+      ]
+    },
     {
       "id": "wx-11",
       "title": "灰调实拍物品租赁 App",
