@@ -11,32 +11,19 @@
             "name": "高校与教育"
           },
           {
-            "name": "通用 SaaS 后台",
-            "children": [
-              "仪表盘",
-              "列表与筛选",
-              "表单与配置"
-            ]
+            "name": "现代 SaaS 后台"
           },
           {
-            "name": "AI 与数据大屏",
-            "children": [
-              "AI 工作流",
-              "数据 BI 看板",
-              "暗色大屏"
-            ]
+            "name": "数据总览与 BI"
           },
           {
-            "name": "开发与运维控制台"
+            "name": "AI 产品与工作台"
           },
           {
-            "name": "设计系统与规范"
+            "name": "金融与企业服务"
           },
           {
-            "name": "金融与风控"
-          },
-          {
-            "name": "医疗与工业 B 端"
+            "name": "医疗与工业大屏"
           }
         ]
       },
@@ -90,16 +77,22 @@
       }
     ],
     "pageTypes": [
-      "引导页",
-      "登录注册",
       "首页",
-      "列表与筛选",
+      "数据总览",
+      "横长列表",
+      "卡片列表",
+      "日程看板",
+      "导航面板",
+      "表单与配置",
       "详情页",
+      "组件",
       "弹窗",
-      "表单",
-      "仪表盘",
+      "登录注册",
+      "引导页",
       "播放器",
-      "工作流"
+      "列表与筛选",
+      "仪表盘",
+      "表单"
     ],
     "styles": [
       "毛玻璃",
@@ -123,17 +116,55 @@
   },
   "items": [
     {
-      "id": "b-plane-workspace",
-      "title": "Plane 现代项目管理与迭代工作台",
-      "subtitle": "工作项列表 · Cycle 迭代看板 · 模块进度 · 自定义视图 · 团队分析",
+      "id": "b-leonand-revenue-bi",
+      "title": "LeonAnd 极简数据叙事总览",
+      "subtitle": "克制留白与编辑感标题层级 · 柔和灰蓝卡片与线性增长图",
       "category": "B",
-      "group": "通用 SaaS 后台",
-      "subgroups": [
-        "列表与筛选",
-        "仪表盘"
-      ],
+      "group": "数据总览与 BI",
       "platform": "Web",
-      "isFullSet": true,
+      "isFullSet": false,
+      "split": true,
+      "styles": [
+        "极简黑白",
+        "奶油暖色"
+      ],
+      "colors": [
+        "#F8F9FA",
+        "#1C2430",
+        "#648C8E",
+        "#E6EAEE"
+      ],
+      "notes": [
+        "用大字号自然语言结论作为页面主标题，替代传统堆砌指标的冰冷看板，阅读效率极高。",
+        "核心 KPI 仅用细分割线与底部迷你面积图承载，零多余边框与重阴影，适合做高审美 SaaS 首页。"
+      ],
+      "tags": [
+        "数据总览",
+        "极简浅色",
+        "营收看板",
+        "线性图表"
+      ],
+      "image": "assets/inspiration/b-leonand-revenue-bi/01.jpg",
+      "screens": [
+        {
+          "no": "01",
+          "label": "营收数据叙事总览",
+          "pageType": "数据总览",
+          "image": "assets/inspiration/b-leonand-revenue-bi/01.jpg"
+        }
+      ],
+      "source": "Dribbble / Paperpillar",
+      "sourceUrl": "https://dribbble.com/shots/27322689-LeonAnd-Minimal-SaaS-Analytics-Dashboard",
+      "addedAt": "2026-12-28"
+    },
+    {
+      "id": "b-snowui-light-dashboard",
+      "title": "SnowUI 极简浅色 SaaS 首页看板",
+      "subtitle": "三栏呼吸感布局 · 淡彩 KPI 卡片与右侧实时动态流",
+      "category": "B",
+      "group": "数据总览与 BI",
+      "platform": "Web",
+      "isFullSet": false,
       "split": true,
       "styles": [
         "极简黑白",
@@ -141,70 +172,82 @@
       ],
       "colors": [
         "#FFFFFF",
-        "#F7F7F8",
-        "#3F76FF"
+        "#E6F1FD",
+        "#E9EEF5",
+        "#1C1C1C"
       ],
       "notes": [
-        "高密度任务列表用极轻的 1px 灰线和微缩彩色状态图标区分优先级与负责人，横向字段对齐工整，信息扫视效率极高。",
-        "同一份业务数据支持看板、甘特时间轴、列表、表格多视图无感切换，顶部筛选栏与分组按钮保持固定锚点。",
-        "迭代周期（Cycles）与模块统计页将燃尽趋势图与任务进度条紧凑排布，避免大块留白稀释 B 端数据密度。"
+        "顶部 4 张 KPI 卡片用极低饱和冰蓝与浅灰底色区分，无需描边即形成清晰视觉模块。",
+        "主画布折线/柱状/环形图配右侧轻量化通知与动态流，是现代 B 端首页的标杆范式。"
       ],
-      "source": "Plane (GitHub)",
-      "sourceUrl": "https://github.com/makeplane/plane",
-      "image": "assets/inspiration/b-plane-workspace.jpg",
-      "addedAt": "2026-12-28",
       "tags": [
-        "项目管理",
-        "高密度列表",
-        "多视图切换",
-        "SaaS工作台",
-        "Linear风格"
+        "SaaS首页",
+        "数据总览",
+        "淡彩卡片",
+        "三栏布局"
       ],
+      "image": "assets/inspiration/b-snowui-light-dashboard/01.jpg",
       "screens": [
         {
           "no": "01",
-          "label": "工作项甘特与看板",
-          "pageType": "列表与筛选",
-          "image": "assets/inspiration/b-plane-workspace-01.jpg"
-        },
-        {
-          "no": "02",
-          "label": "Cycle 迭代周期",
-          "pageType": "仪表盘",
-          "image": "assets/inspiration/b-plane-workspace-02.jpg"
-        },
-        {
-          "no": "03",
-          "label": "模块管理视图",
-          "pageType": "列表与筛选",
-          "image": "assets/inspiration/b-plane-workspace-03.jpg"
-        },
-        {
-          "no": "04",
-          "label": "自定义筛选视图",
-          "pageType": "列表与筛选",
-          "image": "assets/inspiration/b-plane-workspace-04.jpg"
-        },
-        {
-          "no": "05",
-          "label": "项目效能分析",
-          "pageType": "仪表盘",
-          "image": "assets/inspiration/b-plane-workspace-05.jpg"
+          "label": "浅色极简数据总览首页",
+          "pageType": "首页",
+          "image": "assets/inspiration/b-snowui-light-dashboard/01.jpg"
         }
-      ]
+      ],
+      "source": "Dribbble / Sohail Ahmed",
+      "sourceUrl": "https://dribbble.com/shots/25666156-Minimal-Clean-Light-Mode-Dashboard-UI",
+      "addedAt": "2026-12-28"
     },
     {
-      "id": "b-chatwoot-support",
-      "title": "Chatwoot 全渠道客服与工单协作台",
-      "subtitle": "三栏会话收件箱 · 内部私聊备注 · 客户画像侧栏 · 暗亮双模式",
+      "id": "b-dark-sales-bi",
+      "title": "暗色低饱和销售与访客 BI 看板",
+      "subtitle": "深炭黑多层级卡片 · 薄荷青与柔紫暗色数据可视化",
       "category": "B",
-      "group": "通用 SaaS 后台",
-      "subgroups": [
-        "列表与筛选",
-        "表单与配置"
-      ],
+      "group": "数据总览与 BI",
       "platform": "Web",
-      "isFullSet": true,
+      "isFullSet": false,
+      "split": true,
+      "styles": [
+        "低饱和深色"
+      ],
+      "colors": [
+        "#171821",
+        "#21222D",
+        "#A9DFD8",
+        "#F2C8ED"
+      ],
+      "notes": [
+        "背景与卡片仅拉开极克制的明度差（#171821 → #21222D），配合柔和薄荷青与柔紫图表，暗色长时间阅读不刺眼。",
+        "左侧同步展示展开态与图标折叠态双侧栏，适合参考暗色后台的导航收纳规范。"
+      ],
+      "tags": [
+        "暗色看板",
+        "BI分析",
+        "低饱和配色",
+        "双态侧栏"
+      ],
+      "image": "assets/inspiration/b-dark-sales-bi/01.jpg",
+      "screens": [
+        {
+          "no": "01",
+          "label": "暗色销售与访客 BI 总览",
+          "pageType": "数据总览",
+          "image": "assets/inspiration/b-dark-sales-bi/01.jpg"
+        }
+      ],
+      "source": "Dribbble / Fatima Masood",
+      "sourceUrl": "https://dribbble.com/shots/27197375-Dark-Analytics-Dashboard-UI-Sales-CRM-Admin-Panel",
+      "addedAt": "2026-12-28"
+    },
+    {
+      "id": "b-light-dark-charts",
+      "title": "浅/暗双色数据图表卡片规范",
+      "subtitle": "单色渐变柱状图与多序列折线 · 一套 Token 无缝切换双模式",
+      "category": "B",
+      "group": "数据总览与 BI",
+      "platform": "Web",
+      "isFullSet": false,
       "split": true,
       "styles": [
         "极简黑白",
@@ -212,50 +255,86 @@
       ],
       "colors": [
         "#FFFFFF",
-        "#1F2937",
-        "#1F93FF"
+        "#121212",
+        "#3B82F6",
+        "#9CA3AF"
       ],
       "notes": [
-        "经典 B 端三栏架构（极窄图标导航 + 会话列表 + 主对话区 + 可折叠客户属性抽屉），兼顾高吞吐工单处理与上下文查询。",
-        "公开回复与内部团队私聊备注用暖黄色背景气泡强区分，大幅降低客服误发内部信息的风险。",
-        "同时提供浅色与深色模式，深色版采用低饱和石板灰层级而非纯黑，长时间值班视觉更舒适。"
+        "用单色黑白渐变柱状图取代花哨多色柱，信息层级立刻变得高级克制。",
+        "图表标题、时间筛选胶囊与图例采用统一顶部两列排布，可直接沉淀为团队图表组件规范。"
       ],
-      "source": "Chatwoot (GitHub)",
-      "sourceUrl": "https://github.com/chatwoot/chatwoot",
-      "image": "assets/inspiration/b-chatwoot-support.jpg",
-      "addedAt": "2026-12-28",
       "tags": [
-        "工单系统",
-        "三栏布局",
-        "客服工作台",
-        "暗亮双色",
-        "B端协作"
+        "图表规范",
+        "浅暗双色",
+        "数据组件",
+        "卡片规范"
       ],
+      "image": "assets/inspiration/b-light-dark-charts/01.jpg",
       "screens": [
         {
           "no": "01",
-          "label": "浅色三栏客服工作台",
-          "pageType": "列表与筛选",
-          "image": "assets/inspiration/b-chatwoot-support-01.jpg"
+          "label": "浅暗双色图表组件对比",
+          "pageType": "组件",
+          "image": "assets/inspiration/b-light-dark-charts/01.jpg"
+        }
+      ],
+      "source": "Dribbble / Farhad Ahmad",
+      "sourceUrl": "https://dribbble.com/shots/27636057-Analytics-Dashboard-UI-Light-Dark-Mode-Data-Visualization",
+      "addedAt": "2026-12-28"
+    },
+    {
+      "id": "b-crm-opportunities-drawer",
+      "title": "极简白底 CRM 商机列表与抽屉详情",
+      "subtitle": "高呼吸感横长表格 · 胶囊阶段筛选与右侧滑出客户详情抽屉",
+      "category": "B",
+      "group": "现代 SaaS 后台",
+      "platform": "Web",
+      "isFullSet": true,
+      "split": true,
+      "styles": [
+        "极简黑白"
+      ],
+      "colors": [
+        "#FFFFFF",
+        "#F8F8FA",
+        "#53255B",
+        "#1F2937"
+      ],
+      "notes": [
+        "表格去掉竖向分割线，靠加大行高、微弱底色行与头像列建立节奏感，数据多却完全不显拥挤。",
+        "点击列表行直接从右侧滑出客户详情抽屉，保留上下文不跳页，是高频 B 端审核与查阅的最佳交互。"
+      ],
+      "tags": [
+        "横长列表",
+        "CRM表格",
+        "详情抽屉",
+        "极简白底"
+      ],
+      "image": "assets/inspiration/b-crm-opportunities-drawer/01.jpg",
+      "screens": [
+        {
+          "no": "01",
+          "label": "CRM 商机横长列表",
+          "pageType": "横长列表",
+          "image": "assets/inspiration/b-crm-opportunities-drawer/01.jpg"
         },
         {
           "no": "02",
-          "label": "暗色三栏客服工作台",
+          "label": "右侧滑出客户详情抽屉",
           "pageType": "详情页",
-          "image": "assets/inspiration/b-chatwoot-support-02.jpg"
+          "image": "assets/inspiration/b-crm-opportunities-drawer/02.jpg"
         }
-      ]
+      ],
+      "source": "Dribbble / Diana Larussa",
+      "sourceUrl": "https://dribbble.com/shots/27450711-CRM-Opportunities-SaaS-List-View-UI-Design-Sales-Pipeline-UI",
+      "addedAt": "2026-12-28"
     },
     {
-      "id": "b-nocodb-tables",
-      "title": "NocoDB 企业级多维数据表与低代码后台",
-      "subtitle": "电子表格视图 · 多条件高级筛选 · 字段类型胶囊 · 多视图切换",
+      "id": "b-closr-crm-suite",
+      "title": "Closr B2B 客户档案与自定义列配置",
+      "subtitle": "三栏客户情报详情页 · AI 摘要入口与双栏拖拽列配置弹窗",
       "category": "B",
-      "group": "通用 SaaS 后台",
-      "subgroups": [
-        "列表与筛选",
-        "表单与配置"
-      ],
+      "group": "现代 SaaS 后台",
       "platform": "Web",
       "isFullSet": true,
       "split": true,
@@ -264,107 +343,45 @@
       ],
       "colors": [
         "#FFFFFF",
-        "#F4F6F9",
-        "#3366FF"
+        "#F7F8FA",
+        "#111827",
+        "#7C3AED"
       ],
       "notes": [
-        "复杂多维表格通过柔和的语义色胶囊（单选/状态/关联字段）与固定左侧表目录树，把千行级数据库操作做得像表格一样直觉。",
-        "表头工具条把筛选、排序、分组、字段显隐、行高密度收纳为统一轻量化按钮组，并高亮已激活的条件计数。",
-        "支持从同一数据表一键派生网格、看板、画廊与表单视图，适合 B 端复杂业务台账设计参考。"
+        "三栏式客户详情页将左侧基础档案、中间活动时间线与顶部 AI 摘要按钮清晰分区，信息密度高但层次分明。",
+        "表格自定义列弹窗采用「左勾选 + 右拖拽排序」双栏结构，细节精致，可直接参考复杂后台表头配置。"
       ],
-      "source": "NocoDB (GitHub)",
-      "sourceUrl": "https://github.com/nocodb/nocodb",
-      "image": "assets/inspiration/b-nocodb-tables.jpg",
-      "addedAt": "2026-12-28",
       "tags": [
-        "多维表格",
-        "高级筛选",
-        "低代码后台",
-        "数据台账",
-        "企业SaaS"
+        "客户详情页",
+        "自定义列弹窗",
+        "B2B CRM",
+        "三栏布局"
       ],
+      "image": "assets/inspiration/b-closr-crm-suite/01.jpg",
       "screens": [
         {
           "no": "01",
-          "label": "多维数据表格视图",
-          "pageType": "列表与筛选",
-          "image": "assets/inspiration/b-nocodb-tables-01.jpg"
+          "label": "三栏式 B2B 客户档案详情页",
+          "pageType": "详情页",
+          "image": "assets/inspiration/b-closr-crm-suite/01.jpg"
         },
         {
           "no": "02",
-          "label": "高级筛选与字段视图",
-          "pageType": "列表与筛选",
-          "image": "assets/inspiration/b-nocodb-tables-02.jpg"
-        },
-        {
-          "no": "03",
-          "label": "多视图业务数据管理",
-          "pageType": "表单",
-          "image": "assets/inspiration/b-nocodb-tables-03.jpg"
+          "label": "表格自定义列配置弹窗",
+          "pageType": "弹窗",
+          "image": "assets/inspiration/b-closr-crm-suite/02.jpg"
         }
-      ]
+      ],
+      "source": "Dribbble / Filllo",
+      "sourceUrl": "https://dribbble.com/shots/27527067-Sales-CRM-Profile-Page-Contact-Intelligence-UI-Closr",
+      "addedAt": "2026-12-28"
     },
     {
-      "id": "b-nocobase-admin",
-      "title": "NocoBase 企业 RBAC 权限矩阵与 AI 员工台",
-      "subtitle": "角色数据范围控制 · 字段级读写权限表 · 业务表单与 AI 助手联动",
+      "id": "b-syncra-customers",
+      "title": "Syncra 分组式客户列表与迷你趋势卡",
+      "subtitle": "顶部迷你折线指标卡 · 可折叠状态分组横长表格",
       "category": "B",
-      "group": "通用 SaaS 后台",
-      "subgroups": [
-        "表单与配置",
-        "列表与筛选"
-      ],
-      "platform": "Web",
-      "isFullSet": true,
-      "split": true,
-      "styles": [
-        "极简黑白"
-      ],
-      "colors": [
-        "#FFFFFF",
-        "#2B303A",
-        "#1677FF"
-      ],
-      "notes": [
-        "权限配置页用「左侧角色/数据表导航 + 右侧动作级与字段级复选矩阵」清晰拆解 RBAC 复杂权限，避免深层弹窗迷路。",
-        "操作范围（全部记录/仅本人记录）直接嵌入行内下拉选择器，让管理员在一屏内完成精细化数据隔离配置。",
-        "AI 员工以侧边抽屉嵌入业务表单旁，可直接解析非结构化文本并自动回填客户表单，是 B 端 AI 提效的典范交互。"
-      ],
-      "source": "NocoBase (GitHub)",
-      "sourceUrl": "https://github.com/nocobase/nocobase",
-      "image": "assets/inspiration/b-nocobase-admin.jpg",
-      "addedAt": "2026-12-28",
-      "tags": [
-        "权限管理",
-        "RBAC矩阵",
-        "企业中后台",
-        "AI表单填充",
-        "低代码"
-      ],
-      "screens": [
-        {
-          "no": "01",
-          "label": "RBAC 字段级权限矩阵",
-          "pageType": "表单",
-          "image": "assets/inspiration/b-nocobase-admin-01.jpg"
-        },
-        {
-          "no": "02",
-          "label": "业务表单与 AI 员工联动",
-          "pageType": "表单",
-          "image": "assets/inspiration/b-nocobase-admin-02.jpg"
-        }
-      ]
-    },
-    {
-      "id": "b-outline-wiki",
-      "title": "Outline 企业知识库与文档协作工作台",
-      "subtitle": "多级集合目录树 · 右侧大纲锚点 · 极简阅读排版 · 快捷操作栏",
-      "category": "B",
-      "group": "通用 SaaS 后台",
-      "subgroups": [
-        "列表与筛选"
-      ],
+      "group": "现代 SaaS 后台",
       "platform": "Web",
       "isFullSet": false,
       "split": true,
@@ -373,113 +390,164 @@
       ],
       "colors": [
         "#FFFFFF",
-        "#F7F8FA",
-        "#0366D6"
+        "#F9FAFB",
+        "#18181B",
+        "#22C55E"
       ],
       "notes": [
-        "左侧浅灰目录树与右侧纯白正文区形成克制明度差，配合适中正文栏宽，让长篇 PRD/技术文档在 B 端后台依然易读。",
-        "顶部面包屑、协作者头像、分享与更多菜单保持单行极简，把 85% 以上视口面积留给核心内容编辑区。",
-        "行内代码块、提示框与目录层级间距节奏统一，可直接作为企业内部文档中心或帮助中心的设计基准。"
+        "顶部 4 张客户概览卡在右侧嵌入极简迷你折线，一行即可看完体量与趋势。",
+        "表格按 Total / Active / Inactive 分组折叠，配合浅灰表头和低饱和绿/红状态胶囊，扫视效率极高。"
       ],
-      "source": "Outline (GitHub)",
-      "sourceUrl": "https://github.com/outline/outline",
-      "image": "assets/inspiration/b-outline-wiki.jpg",
-      "addedAt": "2026-12-28",
       "tags": [
-        "知识库",
-        "文档系统",
-        "目录树",
-        "极简排版",
-        "协作SaaS"
+        "横长列表",
+        "分组表格",
+        "迷你趋势图",
+        "客户管理"
       ],
+      "image": "assets/inspiration/b-syncra-customers/01.jpg",
       "screens": [
         {
           "no": "01",
-          "label": "企业知识库文档详情页",
-          "pageType": "详情页"
+          "label": "分组客户管理横长列表",
+          "pageType": "横长列表",
+          "image": "assets/inspiration/b-syncra-customers/01.jpg"
         }
-      ]
+      ],
+      "source": "Dribbble / Imran Hossen",
+      "sourceUrl": "https://dribbble.com/shots/27343785-Syncra-CRM-Customer-Page-Design",
+      "addedAt": "2026-12-28"
     },
     {
-      "id": "b-dify-ai-workflow",
-      "title": "Dify 企业级 AI Agent 与工作流编排画布",
-      "subtitle": "节点式 Workflow 画布 · Agent 推理调试 · Chatflow 对话流 · 知识管道",
+      "id": "b-crm-contact-actions",
+      "title": "高精致度联系人表格与行内操作菜单",
+      "subtitle": "顶部复合筛选条 · 浅色状态标签与悬浮行操作下拉菜单",
       "category": "B",
-      "group": "AI 与数据大屏",
-      "subgroups": [
-        "AI 工作流"
-      ],
+      "group": "现代 SaaS 后台",
       "platform": "Web",
-      "isFullSet": true,
+      "isFullSet": false,
       "split": true,
       "styles": [
-        "极简黑白",
-        "奶油暖色"
+        "极简黑白"
       ],
       "colors": [
-        "#F4F6FA",
         "#FFFFFF",
-        "#155EEF"
+        "#EFF6FF",
+        "#2563EB",
+        "#DC2626"
       ],
       "notes": [
-        "点阵浅灰画布 + 白底圆角节点卡片 + 图标色块区分节点类型（LLM/知识检索/条件分支/代码），大幅降低复杂逻辑链的认知负荷。",
-        "点击任意节点在右侧呼出非模态属性配置抽屉（输入变量、Prompt 模板、输出 Schema），支持边看拓扑边调参。",
-        "同一设计体系无缝覆盖 Workflow、Agent、Chatflow、RAG Pipeline 四种 AI 应用形态，是目前中文 B 端 AI 工具的视觉标杆。"
+        "表头上方整合搜索框、状态/公司下拉与高级筛选，避免传统后台冗长的两行筛选表单。",
+        "行尾悬浮操作菜单对危险操作（Delete）单独用红字区分，微交互克制干净。"
       ],
-      "source": "Dify (GitHub)",
-      "sourceUrl": "https://github.com/langgenius/dify",
-      "image": "assets/inspiration/b-dify-ai-workflow.jpg",
-      "addedAt": "2026-12-28",
       "tags": [
-        "AI工作流",
-        "Agent编排",
-        "节点画布",
-        "Prompt配置",
-        "B端AI"
+        "横长列表",
+        "行操作菜单",
+        "状态标签",
+        "表单筛选"
       ],
+      "image": "assets/inspiration/b-crm-contact-actions/01.jpg",
       "screens": [
         {
           "no": "01",
-          "label": "Workflow 节点编排与抽屉",
-          "pageType": "工作流",
-          "image": "assets/inspiration/b-dify-ai-workflow-01.jpg"
-        },
-        {
-          "no": "02",
-          "label": "AI Agent 配置与调试",
-          "pageType": "工作流",
-          "image": "assets/inspiration/b-dify-ai-workflow-02.jpg"
-        },
-        {
-          "no": "03",
-          "label": "Chatflow 多轮对话编排",
-          "pageType": "工作流",
-          "image": "assets/inspiration/b-dify-ai-workflow-03.jpg"
-        },
-        {
-          "no": "04",
-          "label": "RAG 知识处理管道",
-          "pageType": "工作流",
-          "image": "assets/inspiration/b-dify-ai-workflow-04.jpg"
-        },
-        {
-          "no": "05",
-          "label": "文本生成应用配置",
-          "pageType": "表单",
-          "image": "assets/inspiration/b-dify-ai-workflow-05.jpg"
+          "label": "联系人表格与行内操作菜单",
+          "pageType": "横长列表",
+          "image": "assets/inspiration/b-crm-contact-actions/01.jpg"
         }
-      ]
+      ],
+      "source": "Dribbble / Tareq Rahman",
+      "sourceUrl": "https://dribbble.com/shots/27066077-CRM-Contact-List-Quick-Actions-UI",
+      "addedAt": "2026-12-28"
     },
     {
-      "id": "b-langfuse-llm-ops",
-      "title": "Langfuse 大模型链路追踪与评测控制台",
-      "subtitle": "Trace 调用树时间轴 · Token 与耗时统计 · Input/Output 结构化检视",
+      "id": "b-taskflow-kanban",
+      "title": "Taskflow 暖白极简项目看板",
+      "subtitle": "柔和暖灰侧栏 · 大圆角轻量任务卡与呼吸感留白",
       "category": "B",
-      "group": "AI 与数据大屏",
-      "subgroups": [
-        "AI 工作流",
-        "数据 BI 看板"
+      "group": "现代 SaaS 后台",
+      "platform": "Web",
+      "isFullSet": false,
+      "split": true,
+      "styles": [
+        "奶油暖色",
+        "极简黑白"
       ],
+      "colors": [
+        "#FAF9F7",
+        "#FFFFFF",
+        "#F97316",
+        "#292524"
+      ],
+      "notes": [
+        "看板泳道采用极浅暖灰底色托起纯白任务卡，靠 1px 细描边与柔和留白建立空间感。",
+        "优先级与标签用低饱和暖橙/柔粉点缀，整体观感轻松愉悦，打破工具软件的压迫感。"
+      ],
+      "tags": [
+        "日程看板",
+        "Kanban",
+        "暖白极简",
+        "项目管理"
+      ],
+      "image": "assets/inspiration/b-taskflow-kanban/01.jpg",
+      "screens": [
+        {
+          "no": "01",
+          "label": "暖白极简任务看板",
+          "pageType": "日程看板",
+          "image": "assets/inspiration/b-taskflow-kanban/01.jpg"
+        }
+      ],
+      "source": "Dribbble / Creliq",
+      "sourceUrl": "https://dribbble.com/shots/27333371-Kanban-Project-Management-Dashboard-UI-for-SaaS-Platform",
+      "addedAt": "2026-12-28"
+    },
+    {
+      "id": "b-obsidian-kanban",
+      "title": "Obsidian 协作看板与右侧任务详情",
+      "subtitle": "拖拽浮起微交互 · 右侧常驻进度计数与活动时间线",
+      "category": "B",
+      "group": "现代 SaaS 后台",
+      "platform": "Web",
+      "isFullSet": false,
+      "split": true,
+      "styles": [
+        "奶油暖色",
+        "极简黑白"
+      ],
+      "colors": [
+        "#F5F5F4",
+        "#FFFFFF",
+        "#F97316",
+        "#1C1917"
+      ],
+      "notes": [
+        "拖拽中的卡片通过轻微旋转与弥散阴影表达状态反馈，细节非常考究。",
+        "右侧常驻详情栏把剩余天数、完成率大数字与最近动态合二为一，兼顾全局与单任务细节。"
+      ],
+      "tags": [
+        "日程看板",
+        "任务详情",
+        "拖拽微交互",
+        "协作工具"
+      ],
+      "image": "assets/inspiration/b-obsidian-kanban/01.jpg",
+      "screens": [
+        {
+          "no": "01",
+          "label": "项目看板与右侧详情栏",
+          "pageType": "日程看板",
+          "image": "assets/inspiration/b-obsidian-kanban/01.jpg"
+        }
+      ],
+      "source": "Dribbble / Dima Golovenko",
+      "sourceUrl": "https://dribbble.com/shots/27631011-Obsidian-Project-Management-Dashboard-Kanban-UI",
+      "addedAt": "2026-12-28"
+    },
+    {
+      "id": "b-saas-calendar-schedule",
+      "title": "多日历资源排班与周视图日程后台",
+      "subtitle": "左导中表右迷你月历 · 柔色块日程卡片与红色当前时间轴",
+      "category": "B",
+      "group": "现代 SaaS 后台",
       "platform": "Web",
       "isFullSet": false,
       "split": true,
@@ -489,41 +557,127 @@
       "colors": [
         "#FFFFFF",
         "#F8FAFC",
-        "#0F172A"
+        "#0EA5E9",
+        "#1E293B"
       ],
       "notes": [
-        "左侧嵌套调用树直观呈现 Agent 每一步检索、工具调用与 LLM 生成的耗时占比与状态徽标，排查链路瓶颈一目了然。",
-        "右侧采用分区折叠卡片展示 System/User Prompt、模型输出与 JSON 元数据，兼顾开发调试与产品评测阅读体验。",
-        "顶部聚合指标胶囊（Latency、Cost、Token 用量、评分）紧凑排布，高密度呈现 LLM 运维核心数据。"
+        "日程色块采用「极浅底色 + 左侧 3px 主题色竖条」，多会议并排时既易区分又保持画面通透。",
+        "右侧迷你月历叠加多日历勾选与团队成员筛选，是排班、预约、教务类后台的绝佳参考。"
       ],
-      "source": "Langfuse (GitHub)",
-      "sourceUrl": "https://github.com/langfuse/langfuse",
-      "image": "assets/inspiration/b-langfuse-llm-ops.jpg",
-      "addedAt": "2026-12-28",
       "tags": [
-        "LLMOps",
-        "链路追踪",
-        "AI评测",
-        "调用时间轴",
-        "开发后台"
+        "日程看板",
+        "周视图日历",
+        "排班预约",
+        "三栏布局"
       ],
+      "image": "assets/inspiration/b-saas-calendar-schedule/01.jpg",
       "screens": [
         {
           "no": "01",
-          "label": "LLM Trace 调用链详情",
-          "pageType": "详情页"
+          "label": "多日历周视图排班后台",
+          "pageType": "日程看板",
+          "image": "assets/inspiration/b-saas-calendar-schedule/01.jpg"
         }
-      ]
+      ],
+      "source": "Dribbble / Ui Mahadi",
+      "sourceUrl": "https://dribbble.com/shots/27337956-SaaS-Calendar-Resource-Management",
+      "addedAt": "2026-12-28"
     },
     {
-      "id": "b-n8n-automation",
-      "title": "n8n 节点式 AI 与自动化工作流画布",
-      "subtitle": "触发器与 AI Agent 挂载槽 · 多分支路由 · 状态徽章 · 底部调试栏",
+      "id": "b-resolvedx-dark-calendar",
+      "title": "ResolvedX 暗色工单巡检日历工作台",
+      "subtitle": "深黑高对比月历网格 · 渐变紫选中态与右侧工单详情卡",
       "category": "B",
-      "group": "AI 与数据大屏",
-      "subgroups": [
-        "AI 工作流"
+      "group": "现代 SaaS 后台",
+      "platform": "Web",
+      "isFullSet": false,
+      "split": true,
+      "styles": [
+        "低饱和深色"
       ],
+      "colors": [
+        "#0D0D12",
+        "#16161E",
+        "#9333EA",
+        "#EF4444"
+      ],
+      "notes": [
+        "暗色月历网格仅保留极细低透明边框，靠亮红当日圆点与高对比标签突出巡检节点。",
+        "右侧工单检查器把状态胶囊、优先级、负责人与快捷沟通按钮收束在一张暗色卡片内。"
+      ],
+      "tags": [
+        "日程看板",
+        "暗色日历",
+        "工单巡检",
+        "详情面板"
+      ],
+      "image": "assets/inspiration/b-resolvedx-dark-calendar/01.jpg",
+      "screens": [
+        {
+          "no": "01",
+          "label": "暗色工单巡检日历",
+          "pageType": "日程看板",
+          "image": "assets/inspiration/b-resolvedx-dark-calendar/01.jpg"
+        }
+      ],
+      "source": "Dribbble / Qala Studio",
+      "sourceUrl": "https://dribbble.com/shots/27168590-Ticket-Management-Inspection-Calendar-Dark-SaaS-Dashboard",
+      "addedAt": "2026-12-28"
+    },
+    {
+      "id": "b-saas-sidebar-nav",
+      "title": "现代 SaaS 浅/暗双色侧边栏导航规范",
+      "subtitle": "折叠悬浮提示态与层级展开态 · 暗色微光选中态细节",
+      "category": "B",
+      "group": "现代 SaaS 后台",
+      "platform": "Web",
+      "isFullSet": true,
+      "split": true,
+      "styles": [
+        "极简黑白",
+        "低饱和深色"
+      ],
+      "colors": [
+        "#FFFFFF",
+        "#111113",
+        "#EC4899",
+        "#F4F4F5"
+      ],
+      "notes": [
+        "浅色版示范了双栏式「图标主轨 + 二级树形菜单」与折叠态黑色 Tooltip 的精准间距规范。",
+        "暗色版用右侧微弱霓虹光晕与内描边表达当前激活项，极具 Linear / Raycast 级桌面质感。"
+      ],
+      "tags": [
+        "导航面板",
+        "侧边栏规范",
+        "浅暗双色",
+        "组件细节"
+      ],
+      "image": "assets/inspiration/b-saas-sidebar-nav/01.jpg",
+      "screens": [
+        {
+          "no": "01",
+          "label": "浅色极简双态侧边栏导航",
+          "pageType": "导航面板",
+          "image": "assets/inspiration/b-saas-sidebar-nav/01.jpg"
+        },
+        {
+          "no": "02",
+          "label": "暗色微光选中态侧边栏",
+          "pageType": "导航面板",
+          "image": "assets/inspiration/b-saas-sidebar-nav/02.jpg"
+        }
+      ],
+      "source": "Dribbble / Flint & Bricx",
+      "sourceUrl": "https://dribbble.com/shots/27740172-SaaS-Dashboard-Sidebar-Navigation",
+      "addedAt": "2026-12-28"
+    },
+    {
+      "id": "b-bento-saas-widgets",
+      "title": "现代 B 端 Bento 网格卡片与微组件",
+      "subtitle": "淡青薄荷色系 · 订单追踪、实时通知与任务卡片组合规范",
+      "category": "B",
+      "group": "现代 SaaS 后台",
       "platform": "Web",
       "isFullSet": false,
       "split": true,
@@ -532,258 +686,82 @@
         "奶油暖色"
       ],
       "colors": [
-        "#FBFBFC",
+        "#F7F8F9",
         "#FFFFFF",
-        "#FF6D5A"
+        "#2DD4BF",
+        "#1E293B"
       ],
       "notes": [
-        "AI Agent 主节点下方设计专属子槽位（Model / Memory / Tool）并用虚线连接，把复杂的工具调用关系表达得极其清晰。",
-        "成功执行的节点自动叠加绿色勾选徽标与数据条目数，配合带方向的贝塞尔连线，让业务流向具备极强自解释性。",
-        "画布顶部简洁的 Editor / Executions / Evaluations 切换与底部缩放工具栏，是流程编排类 B 端产品的经典骨架。"
+        "采用 Bento 盒式网格呈现不同业务模块，圆角统一、卡片内外留白一致，适合做系统首页与产品展示。",
+        "订单进度条、协作光标与通知未读态等微组件可直接拆解复用到 B 端设计系统中。"
       ],
-      "source": "n8n (GitHub)",
-      "sourceUrl": "https://github.com/n8n-io/n8n",
-      "image": "assets/inspiration/b-n8n-automation.jpg",
-      "addedAt": "2026-12-28",
       "tags": [
-        "工作流画布",
-        "自动化编排",
-        "AI Agent",
-        "节点交互",
-        "低代码"
+        "组件",
+        "Bento网格",
+        "卡片规范",
+        "微交互"
       ],
+      "image": "assets/inspiration/b-bento-saas-widgets/01.jpg",
       "screens": [
         {
           "no": "01",
-          "label": "AI 自动化节点编排画布",
-          "pageType": "工作流"
+          "label": "Bento 网格功能卡片组",
+          "pageType": "组件",
+          "image": "assets/inspiration/b-bento-saas-widgets/01.jpg"
         }
-      ]
+      ],
+      "source": "Dribbble / UX Craft",
+      "sourceUrl": "https://dribbble.com/shots/27244569-Sales-Management-SaaS-Website-Bento-Grid-Design",
+      "addedAt": "2026-12-28"
     },
     {
-      "id": "b-fastgpt-rag",
-      "title": "FastGPT 中文 AI 知识库与对话流平台",
-      "subtitle": "应用简易配置与实时预览 · 知识库分段检索 · 编排画布 · 评测日志",
+      "id": "b-modular-dashboard-cards",
+      "title": "模块化浅色工作台卡片与微件系统",
+      "subtitle": "日历、进度环、深色上传卡与标签胶囊 · 高精致度组件情绪板",
       "category": "B",
-      "group": "AI 与数据大屏",
-      "subgroups": [
-        "AI 工作流"
-      ],
-      "platform": "Web",
-      "isFullSet": true,
-      "split": true,
-      "styles": [
-        "极简黑白"
-      ],
-      "colors": [
-        "#FFFFFF",
-        "#F4F6F9",
-        "#3370FF"
-      ],
-      "notes": [
-        "左右分屏「左侧参数与知识库配置 + 右侧实时对话调试窗口」，修改 Prompt 或模型温度后可当场验证效果，闭环极短。",
-        "中文界面排版克制清爽，蓝白主调配合轻灰卡片分组，非常适合国内政企与行业 AI 中台产品直接借鉴。",
-        "支持从简易表单配置平滑切换到高级节点编排模式，兼顾非技术运营人员与专业工程师两类 B 端角色。"
-      ],
-      "source": "FastGPT (GitHub)",
-      "sourceUrl": "https://github.com/labring/FastGPT",
-      "image": "assets/inspiration/b-fastgpt-rag.jpg",
-      "addedAt": "2026-12-28",
-      "tags": [
-        "中文AI后台",
-        "知识库RAG",
-        "分屏调试",
-        "对话流",
-        "企业中台"
-      ],
-      "screens": [
-        {
-          "no": "01",
-          "label": "应用配置与实时对话调试",
-          "pageType": "表单",
-          "image": "assets/inspiration/b-fastgpt-rag-01.jpg"
-        },
-        {
-          "no": "02",
-          "label": "高级 AI 工作流编排",
-          "pageType": "工作流",
-          "image": "assets/inspiration/b-fastgpt-rag-02.jpg"
-        },
-        {
-          "no": "03",
-          "label": "知识库向量分段管理",
-          "pageType": "列表与筛选",
-          "image": "assets/inspiration/b-fastgpt-rag-03.jpg"
-        },
-        {
-          "no": "04",
-          "label": "多模型与知识检索配置",
-          "pageType": "详情页",
-          "image": "assets/inspiration/b-fastgpt-rag-04.jpg"
-        }
-      ]
-    },
-    {
-      "id": "b-budibase-lowcode",
-      "title": "Budibase 暗色 AI Agent 配置与工具台",
-      "subtitle": "模型与系统提示词 · 工具集挂载 · 暗黑极简表单 · 低代码集成",
-      "category": "B",
-      "group": "AI 与数据大屏",
-      "subgroups": [
-        "AI 工作流"
-      ],
-      "platform": "Web",
-      "isFullSet": false,
-      "split": true,
-      "styles": [
-        "低饱和深色"
-      ],
-      "colors": [
-        "#141518",
-        "#1E2025",
-        "#6E56CF"
-      ],
-      "notes": [
-        "纯正低饱和炭黑层级（主背景/表单容器/输入框三级微差），避免暗色模式中刺眼的纯白边框与高饱和色块。",
-        "将 Agent 的模型选择、已挂载工具芯片（带状态标签）和等宽字体 Prompt 编辑器按自上而下阅读流排布，零冗余装饰。",
-        "顶部 Configuration / Knowledge / Logs 轻量化 Tab 切分清晰，适合暗色系 AI 研发或运维后台参考。"
-      ],
-      "source": "Budibase (GitHub)",
-      "sourceUrl": "https://github.com/Budibase/budibase",
-      "image": "assets/inspiration/b-budibase-lowcode.jpg",
-      "addedAt": "2026-12-28",
-      "tags": [
-        "暗色后台",
-        "AI Agent",
-        "Prompt编辑器",
-        "低代码",
-        "开发工具"
-      ],
-      "screens": [
-        {
-          "no": "01",
-          "label": "暗色 AI Agent 工具配置台",
-          "pageType": "表单"
-        }
-      ]
-    },
-    {
-      "id": "b-superset-bi",
-      "title": "Apache Superset 企业级 BI 看板与 SQL Lab",
-      "subtitle": "多维经营驾驶舱 · 可视化图表构建器 · SQL 查询工作台 · 模板画廊",
-      "category": "B",
-      "group": "AI 与数据大屏",
-      "subgroups": [
-        "数据 BI 看板"
-      ],
-      "platform": "Web",
-      "isFullSet": true,
-      "split": true,
-      "styles": [
-        "极简黑白"
-      ],
-      "colors": [
-        "#FFFFFF",
-        "#F5F7FA",
-        "#20A7C9"
-      ],
-      "notes": [
-        "经典企业 BI 布局：左侧可折叠全局筛选栏 + 右侧栅格化 KPI 指标卡与多图表组合（柱状/堆叠/折线/环形），支持任意下钻。",
-        "Chart Explore 页采用「字段目录 + 配置表单 + 实时图表预览」三栏联动，是复杂数据配置界面的行业标准范式。",
-        "SQL Lab 在单屏内整合数据库表树、代码编辑器与底部结果表格，信息密度极高但视觉边界清晰。"
-      ],
-      "source": "Apache Superset",
-      "sourceUrl": "https://github.com/apache/superset",
-      "image": "assets/inspiration/b-superset-bi.jpg",
-      "addedAt": "2026-12-28",
-      "tags": [
-        "BI看板",
-        "数据可视化",
-        "SQL工作台",
-        "经营驾驶舱",
-        "企业数据"
-      ],
-      "screens": [
-        {
-          "no": "01",
-          "label": "多维经营 BI 仪表盘",
-          "pageType": "仪表盘",
-          "image": "assets/inspiration/b-superset-bi-01.jpg"
-        },
-        {
-          "no": "02",
-          "label": "可视化图表配置器",
-          "pageType": "表单",
-          "image": "assets/inspiration/b-superset-bi-02.jpg"
-        },
-        {
-          "no": "03",
-          "label": "SQL Lab 数据查询工作台",
-          "pageType": "详情页",
-          "image": "assets/inspiration/b-superset-bi-03.jpg"
-        },
-        {
-          "no": "04",
-          "label": "BI 看板模板与图表库",
-          "pageType": "仪表盘",
-          "image": "assets/inspiration/b-superset-bi-04.jpg"
-        }
-      ]
-    },
-    {
-      "id": "b-metabase-bi",
-      "title": "Metabase 浅色极简自助式 BI 分析看板",
-      "subtitle": "核心营收 KPI · 环形构成图 · 地理分布热力 · 多指标趋势面积图",
-      "category": "B",
-      "group": "AI 与数据大屏",
-      "subgroups": [
-        "数据 BI 看板"
-      ],
+      "group": "现代 SaaS 后台",
       "platform": "Web",
       "isFullSet": false,
       "split": true,
       "styles": [
         "极简黑白",
-        "活力撞色"
+        "奶油暖色"
       ],
       "colors": [
+        "#EEF2FF",
         "#FFFFFF",
-        "#509EE3",
-        "#88BF4D"
+        "#18181B",
+        "#22C55E"
       ],
       "notes": [
-        "图表配色采用高辨识度但不过曝的柔和色系（天蓝/草绿/暖黄/淡紫），在同一看板同时放 6 种图表也不显杂乱。",
-        "去除多余的网格线、阴影与装饰边框，仅靠统一卡片留白与加粗大字号核心数值建立视觉锚点。",
-        "地图、环形图、堆叠柱图与折线面积图错落排布，为中小型 SaaS 的数据分析首页提供极佳的栅格节奏参考。"
+        "在统一的纯白大圆角卡片中混排单张深炭黑进度卡与亮绿仪表环，形成极佳的视觉锚点。",
+        "字体层级清晰、字距与圆角比例克制，非常适合用来校准工作台卡片规范。"
       ],
-      "source": "Metabase (GitHub)",
-      "sourceUrl": "https://github.com/metabase/metabase",
-      "image": "assets/inspiration/b-metabase-bi.jpg",
-      "addedAt": "2026-12-28",
       "tags": [
-        "BI仪表盘",
-        "浅色数据看板",
-        "图表配色",
-        "栅格布局",
-        "自助分析"
+        "组件",
+        "卡片列表",
+        "微件系统",
+        "极简浅色"
       ],
+      "image": "assets/inspiration/b-modular-dashboard-cards/01.jpg",
       "screens": [
         {
           "no": "01",
-          "label": "自助式业务 BI 仪表盘",
-          "pageType": "仪表盘"
+          "label": "模块化工作台微件卡片",
+          "pageType": "组件",
+          "image": "assets/inspiration/b-modular-dashboard-cards/01.jpg"
         }
-      ]
+      ],
+      "source": "Dribbble / Bhautik Domadiya",
+      "sourceUrl": "https://dribbble.com/shots/26744019-AI-Dashboard-UI-Minimal-Modern-Cards-for-Product-Design",
+      "addedAt": "2026-12-28"
     },
     {
-      "id": "b-plausible-analytics",
-      "title": "Plausible 极简轻量化流量分析仪表盘",
-      "subtitle": "顶部核心指标条 · 流畅折线趋势图 · 来源与页面双栏排行",
+      "id": "b-saas-input-fields",
+      "title": "现代 SaaS 复合表单输入框组件规范",
+      "subtitle": "域名缀、银行卡掩码、时间选择与字符计数 · 细腻轻阴影质感",
       "category": "B",
-      "group": "AI 与数据大屏",
-      "subgroups": [
-        "数据 BI 看板"
-      ],
+      "group": "现代 SaaS 后台",
       "platform": "Web",
       "isFullSet": false,
       "split": true,
@@ -791,98 +769,40 @@
         "极简黑白"
       ],
       "colors": [
-        "#F9FAFB",
+        "#F1F5F9",
         "#FFFFFF",
-        "#4F46E5"
+        "#3B82F6",
+        "#334155"
       ],
       "notes": [
-        "一屏看清全部核心流量指标：顶部 6 个 KPI 指标兼作主折线图的切换 Tab，点击即可原地刷新下方曲线，零跳转成本。",
-        "底部双栏排行榜用极浅色水平进度条直接铺在每行数据背后，既替代了独立柱状图，又保持了紧凑的文本可读性。",
-        "克制的靛蓝主色 + 浅灰底色 + 细腻数值同比涨跌标，是极简数据仪表盘设计的教科书级范例。"
+        "覆盖 B 端高频复合输入形态（前缀下拉、日期/时间选择、卡片图标掩码、字数限制），统一高度与内边距。",
+        "外层轻阴影卡片包裹极细 1px 输入框，比生硬的深灰边框更显轻盈现代。"
       ],
-      "source": "Plausible Analytics (GitHub)",
-      "sourceUrl": "https://github.com/plausible/analytics",
-      "image": "assets/inspiration/b-plausible-analytics.jpg",
-      "addedAt": "2026-12-28",
       "tags": [
-        "流量分析",
-        "极简仪表盘",
-        "指标联动",
-        "进度条排行",
-        "SaaS统计"
+        "表单与配置",
+        "输入框组件",
+        "设计规范",
+        "极简浅色"
       ],
+      "image": "assets/inspiration/b-saas-input-fields/01.jpg",
       "screens": [
         {
           "no": "01",
-          "label": "极简流量分析仪表盘",
-          "pageType": "仪表盘"
+          "label": "复合表单输入框组件规范",
+          "pageType": "表单与配置",
+          "image": "assets/inspiration/b-saas-input-fields/01.jpg"
         }
-      ]
+      ],
+      "source": "Dribbble / Surbhi Sharma",
+      "sourceUrl": "https://dribbble.com/shots/26975788-SaaS-Input-Fields-UI",
+      "addedAt": "2026-12-28"
     },
     {
-      "id": "b-goview-bigscreen",
-      "title": "GoView 暗色低代码数据可视化大屏编排",
-      "subtitle": "暗色大屏画布 · 动态数据源绑定 · 过滤器代码面板 · 事件交互配置",
+      "id": "b-dark-settings-modal",
+      "title": "暗色极简个人资料与偏好设置弹窗",
+      "subtitle": "左右分栏模态框 · 开关控件与实时链接预览细节",
       "category": "B",
-      "group": "AI 与数据大屏",
-      "subgroups": [
-        "暗色大屏"
-      ],
-      "platform": "大屏",
-      "isFullSet": true,
-      "split": true,
-      "styles": [
-        "低饱和深色"
-      ],
-      "colors": [
-        "#18181C",
-        "#232324",
-        "#51D6A9"
-      ],
-      "notes": [
-        "专业暗黑编辑器架构（左侧组件库/图层树 + 中央带标尺大屏画布 + 右侧属性/数据/动画多 Tab 面板），层次分明不压抑。",
-        "针对大屏复杂数据清洗需求，将 API 请求配置、JS 过滤器与事件触发器用浮层代码编辑器承载，保持主画布专注。",
-        "青绿点缀色在深炭灰底上对比度极佳，非常适合政企指挥中心、智慧园区与数字孪生大屏配置端参考。"
-      ],
-      "source": "GoView (GitHub)",
-      "sourceUrl": "https://github.com/dromara/go-view",
-      "image": "assets/inspiration/b-goview-bigscreen.jpg",
-      "addedAt": "2026-12-28",
-      "tags": [
-        "数据大屏",
-        "暗色编排器",
-        "数字孪生",
-        "可视化搭建",
-        "政企大屏"
-      ],
-      "screens": [
-        {
-          "no": "01",
-          "label": "暗色大屏数据源配置",
-          "pageType": "仪表盘",
-          "image": "assets/inspiration/b-goview-bigscreen-01.jpg"
-        },
-        {
-          "no": "02",
-          "label": "大屏过滤器与脚本面板",
-          "pageType": "弹窗",
-          "image": "assets/inspiration/b-goview-bigscreen-02.jpg"
-        },
-        {
-          "no": "03",
-          "label": "组件交互事件编辑器",
-          "pageType": "弹窗",
-          "image": "assets/inspiration/b-goview-bigscreen-03.jpg"
-        }
-      ]
-    },
-    {
-      "id": "b-supabase-studio",
-      "title": "Supabase Studio 暗色云数据库与开发控制台",
-      "subtitle": "Edge Functions 监控 · 多维指标曲线 · 极窄侧边栏 · 暗黑开发者美学",
-      "category": "B",
-      "group": "开发与运维控制台",
-      "subgroups": [],
+      "group": "现代 SaaS 后台",
       "platform": "Web",
       "isFullSet": false,
       "split": true,
@@ -890,782 +810,584 @@
         "低饱和深色"
       ],
       "colors": [
-        "#1C1C1C",
-        "#232323",
-        "#3ECF8E"
+        "#1C1C1E",
+        "#242426",
+        "#2563EB",
+        "#F5F5F7"
       ],
       "notes": [
-        "极窄纯图标左侧导航栏最大化释放控制台主视口，悬浮/切换模块时再展开二级上下文菜单，空间利用率极高。",
-        "炭黑背景配 1px 极细微灰描边与标志性翡翠绿面积曲线，在暗色模式下呈现出极具专业感的工程师控制台气质。",
-        "同屏将实时请求数、延迟分布柱图与执行耗时曲线按清晰栅格对齐，是开发者平台与云控制台的顶级参考。"
+        "左侧导航与右侧表单通过极微妙的灰阶底色区分，无需厚重分割线，质感接近 macOS / Linear 原生设置。",
+        "底部仅保留 Cancel / Save Changes 双按钮右对齐，聚焦单一保存动作。"
       ],
-      "source": "Supabase (GitHub)",
-      "sourceUrl": "https://github.com/supabase/supabase",
-      "image": "assets/inspiration/b-supabase-studio.jpg",
-      "addedAt": "2026-12-28",
       "tags": [
-        "开发者控制台",
-        "暗色仪表盘",
-        "云平台",
-        "指标监控",
-        "Supabase"
+        "表单与配置",
+        "弹窗",
+        "暗色设置",
+        "极简深色"
       ],
+      "image": "assets/inspiration/b-dark-settings-modal/01.jpg",
       "screens": [
         {
           "no": "01",
-          "label": "云函数与数据库监控控制台",
-          "pageType": "仪表盘"
+          "label": "暗色分栏设置弹窗",
+          "pageType": "弹窗",
+          "image": "assets/inspiration/b-dark-settings-modal/01.jpg"
         }
-      ]
+      ],
+      "source": "Dribbble / Kira Koval",
+      "sourceUrl": "https://dribbble.com/shots/27453052-SaaS-Settings-Modal-Dark-UI-Concept",
+      "addedAt": "2026-12-28"
     },
     {
-      "id": "b-sentry-observability",
-      "title": "Sentry 错误追踪、链路监控与 AI 诊断台",
-      "subtitle": "异常堆栈详情 · 前端性能 Insights · 分布式 Trace 瀑布流 · Seer AI 定位",
+      "id": "b-linear-dark-login",
+      "title": "Linear 暗色极简账号登录与 SSO 页",
+      "subtitle": "深邃夜蓝背景 · 居中极简品牌标识与主次分明的认证按钮",
       "category": "B",
-      "group": "开发与运维控制台",
-      "subgroups": [],
+      "group": "现代 SaaS 后台",
       "platform": "Web",
-      "isFullSet": true,
-      "split": true,
-      "styles": [
-        "极简黑白"
-      ],
-      "colors": [
-        "#FFFFFF",
-        "#FAF9FB",
-        "#6C5FC7"
-      ],
-      "notes": [
-        "异常详情页将高频告警趋势条、堆栈代码定位、面包屑日志与右侧元数据摘要（影响用户/版本/标签）有机整合，定位故障极快。",
-        "分布式链路追踪用多色甘特瀑布条直观呈现前后端、数据库与第三方接口耗时，支持单点展开查看参数。",
-        "Seer AI 根因诊断卡片自然嵌入原有工单流上方，给出代码级修复建议与置信依据，展示了专业工具融入 AI 的克制手法。"
-      ],
-      "source": "Sentry (GitHub)",
-      "sourceUrl": "https://github.com/getsentry/sentry",
-      "image": "assets/inspiration/b-sentry-observability.jpg",
-      "addedAt": "2026-12-28",
-      "tags": [
-        "错误监控",
-        "链路追踪",
-        "瀑布流图表",
-        "AI诊断",
-        "DevOps"
-      ],
-      "screens": [
-        {
-          "no": "01",
-          "label": "异常堆栈与影响详情页",
-          "pageType": "详情页",
-          "image": "assets/inspiration/b-sentry-observability-01.jpg"
-        },
-        {
-          "no": "02",
-          "label": "应用性能 Insights 看板",
-          "pageType": "仪表盘",
-          "image": "assets/inspiration/b-sentry-observability-02.jpg"
-        },
-        {
-          "no": "03",
-          "label": "分布式 Trace 瀑布流",
-          "pageType": "详情页",
-          "image": "assets/inspiration/b-sentry-observability-03.jpg"
-        },
-        {
-          "no": "04",
-          "label": "Trace 检索与过滤台",
-          "pageType": "列表与筛选",
-          "image": "assets/inspiration/b-sentry-observability-04.jpg"
-        },
-        {
-          "no": "05",
-          "label": "Seer AI 故障根因诊断",
-          "pageType": "详情页",
-          "image": "assets/inspiration/b-sentry-observability-05.jpg"
-        }
-      ]
-    },
-    {
-      "id": "b-signoz-apm",
-      "title": "SigNoz 全栈 APM 性能监控与基础设施大屏",
-      "subtitle": "P99 延迟多线图 · 服务吞吐与错误率 · K8s 节点监控 · LLM 可观测性",
-      "category": "B",
-      "group": "开发与运维控制台",
-      "subgroups": [],
-      "platform": "Web",
-      "isFullSet": true,
-      "split": true,
-      "styles": [
-        "低饱和深色"
-      ],
-      "colors": [
-        "#0B0C0E",
-        "#121317",
-        "#4E74F8"
-      ],
-      "notes": [
-        "暗黑监控大屏采用高对比度细线条多序列折线图（青/紫/黄/粉），在极高数据密度下依然能清晰分辨 P50/P95/P99 分位趋势。",
-        "顶部时间范围选择、自动刷新开关与环境筛选条保持固定位置，支持从集群指标一键下钻至具体 Pod 与 Trace。",
-        "同套暗色组件语言覆盖 APM、基础设施与大模型 Token/延迟监控，适合云原生运维与实时监控大屏设计参考。"
-      ],
-      "source": "SigNoz (GitHub)",
-      "sourceUrl": "https://github.com/SigNoz/signoz",
-      "image": "assets/inspiration/b-signoz-apm.jpg",
-      "addedAt": "2026-12-28",
-      "tags": [
-        "APM监控",
-        "暗色大屏",
-        "时序折线图",
-        "云原生运维",
-        "可观测性"
-      ],
-      "screens": [
-        {
-          "no": "01",
-          "label": "APM 核心指标暗色大屏",
-          "pageType": "仪表盘",
-          "image": "assets/inspiration/b-signoz-apm-01.jpg"
-        },
-        {
-          "no": "02",
-          "label": "系统负载与内存趋势",
-          "pageType": "仪表盘",
-          "image": "assets/inspiration/b-signoz-apm-02.jpg"
-        },
-        {
-          "no": "03",
-          "label": "Kubernetes 节点与容器监控",
-          "pageType": "仪表盘",
-          "image": "assets/inspiration/b-signoz-apm-03.jpg"
-        },
-        {
-          "no": "04",
-          "label": "LLM 调用与成本监控台",
-          "pageType": "仪表盘",
-          "image": "assets/inspiration/b-signoz-apm-04.jpg"
-        }
-      ]
-    },
-    {
-      "id": "b-openobserve-logs",
-      "title": "OpenObserve 高密度日志检索与可观测性台",
-      "subtitle": "多维日志直方图 · 字段快速过滤栏 · 毫秒级海量日志流 · 指标总览",
-      "category": "B",
-      "group": "开发与运维控制台",
-      "subgroups": [],
-      "platform": "Web",
-      "isFullSet": true,
-      "split": true,
-      "styles": [
-        "极简黑白"
-      ],
-      "colors": [
-        "#FFFFFF",
-        "#F8F9FB",
-        "#3B82F6"
-      ],
-      "notes": [
-        "海量日志检索页采用「左侧索引字段树 + 顶部时间分布柱图 + 主体等宽字体日志流」经典架构，字段值高亮清晰可读。",
-        "首页总览通过紧凑型数值卡片与压缩率统计，把存储规模、摄取速率与活跃流数浓缩在首屏上部。",
-        "极简浅色底搭配细腻灰线分隔，证明了高密度日志与运维表格在浅色模式下同样可以做到锐利不累眼。"
-      ],
-      "source": "OpenObserve (GitHub)",
-      "sourceUrl": "https://github.com/openobserve/openobserve",
-      "image": "assets/inspiration/b-openobserve-logs.jpg",
-      "addedAt": "2026-12-28",
-      "tags": [
-        "日志检索",
-        "高密度表格",
-        "可观测性",
-        "等宽排版",
-        "运维后台"
-      ],
-      "screens": [
-        {
-          "no": "01",
-          "label": "可观测性指标总览页",
-          "pageType": "仪表盘",
-          "image": "assets/inspiration/b-openobserve-logs-01.jpg"
-        },
-        {
-          "no": "02",
-          "label": "高密度日志流与字段检索",
-          "pageType": "列表与筛选",
-          "image": "assets/inspiration/b-openobserve-logs-02.jpg"
-        }
-      ]
-    },
-    {
-      "id": "b-uptime-kuma",
-      "title": "Uptime Kuma 服务可用性心跳监控台",
-      "subtitle": "心跳状态胶囊条 · 实时延迟折线 · 暗黑/浅色双主题 · 极速状态巡检",
-      "category": "B",
-      "group": "开发与运维控制台",
-      "subgroups": [],
-      "platform": "Web",
-      "isFullSet": true,
+      "isFullSet": false,
       "split": true,
       "styles": [
         "低饱和深色",
         "极简黑白"
       ],
       "colors": [
-        "#0D1117",
-        "#161B22",
-        "#5CDD8B"
+        "#1E1E2E",
+        "#5E6AD2",
+        "#2C2C3E",
+        "#FFFFFF"
       ],
       "notes": [
-        "最具辨识度的「微型竖条心跳矩阵」用绿/黄/红一目了然表达近数十次探活历史，比纯数字百分比直观十倍。",
-        "主从双栏设计：左侧列表仅展示服务名与可用率徽章，右侧聚焦当前选中服务的响应曲线、证书有效期与历史告警。",
-        "同时提供高完成度的暗色与浅色主题，状态色语义统一且在两种明度背景下均有良好对比度。"
+        "去除多余营销插画，全屏仅保留 Logo、标题与 3 个等宽登录按钮，主按钮用品牌紫蓝明确引导。",
+        "极低对比度的协议脚注弱化到底部，是高端 B 端 SaaS 登录页的教科书范本。"
       ],
-      "source": "Uptime Kuma (GitHub)",
-      "sourceUrl": "https://github.com/louislam/uptime-kuma",
-      "image": "assets/inspiration/b-uptime-kuma.jpg",
-      "addedAt": "2026-12-28",
       "tags": [
-        "状态监控",
-        "心跳条设计",
-        "主从布局",
-        "暗亮双色",
-        "运维工具"
+        "登录注册",
+        "Linear风",
+        "暗色极简",
+        "SSO认证"
       ],
+      "image": "assets/inspiration/b-linear-dark-login/01.jpg",
       "screens": [
         {
           "no": "01",
-          "label": "暗色服务可用性监控台",
-          "pageType": "仪表盘",
-          "image": "assets/inspiration/b-uptime-kuma-01.jpg"
-        },
-        {
-          "no": "02",
-          "label": "浅色服务可用性监控台",
-          "pageType": "仪表盘",
-          "image": "assets/inspiration/b-uptime-kuma-02.jpg"
+          "label": "Linear 暗色极简登录页",
+          "pageType": "登录注册",
+          "image": "assets/inspiration/b-linear-dark-login/01.jpg"
         }
-      ]
+      ],
+      "source": "Linear / SaaSUI",
+      "sourceUrl": "https://www.saasui.design/application/linear",
+      "addedAt": "2026-12-28"
     },
     {
-      "id": "b-hoppscotch-api",
-      "title": "Hoppscotch 暗色高密度 API 调试开发台",
-      "subtitle": "多标签请求区 · 语法高亮 JSON 响应 · 环境变量切换 · 极简 IDE 布局",
+      "id": "b-ai-model-analytics",
+      "title": "AI 模型训练与多维指标分析看板",
+      "subtitle": "柔和糖果色柱状图 · 悬浮指标切换胶囊与右侧运行日志",
       "category": "B",
-      "group": "开发与运维控制台",
-      "subgroups": [],
+      "group": "AI 产品与工作台",
       "platform": "Web",
       "isFullSet": false,
-      "split": true,
-      "styles": [
-        "低饱和深色"
-      ],
-      "colors": [
-        "#171717",
-        "#1F1F1F",
-        "#6366F1"
-      ],
-      "notes": [
-        "HTTP 方法（GET/POST/PUT/DELETE）用清晰色标在左侧集合树与请求栏同步标识，多接口并行调试不易混淆。",
-        "上下分屏「请求参数表格 + JSON 响应预览」配合状态码、耗时与体积微标，把高频开发操作压缩至最少点击。",
-        "极细 1px 暗灰分割线替代厚重卡片边框，是专业工具软件（IDE/调试器/工业软件）追求极致屏效的范本。"
-      ],
-      "source": "Hoppscotch (GitHub)",
-      "sourceUrl": "https://github.com/hoppscotch/hoppscotch",
-      "image": "assets/inspiration/b-hoppscotch-api.jpg",
-      "addedAt": "2026-12-28",
-      "tags": [
-        "API调试",
-        "开发者工具",
-        "IDE布局",
-        "暗黑高密度",
-        "工具软件"
-      ],
-      "screens": [
-        {
-          "no": "01",
-          "label": "暗色 API 调试工作台",
-          "pageType": "详情页"
-        }
-      ]
-    },
-    {
-      "id": "b-infisical-secrets",
-      "title": "Infisical 企业密钥与多环境安全管理台",
-      "subtitle": "Dev/Staging/Prod 环境矩阵 · 密钥脱敏状态 · 审计与权限导航",
-      "category": "B",
-      "group": "开发与运维控制台",
-      "subgroups": [],
-      "platform": "Web",
-      "isFullSet": false,
-      "split": true,
-      "styles": [
-        "低饱和深色"
-      ],
-      "colors": [
-        "#0E1012",
-        "#171A1D",
-        "#C8E64A"
-      ],
-      "notes": [
-        "用「左侧密钥 Key + 右侧多环境勾选/缺失矩阵」一眼识别生产与测试环境的配置漂移，比逐个环境切换高效得多。",
-        "高危操作与安全状态采用极克制的深炭底 + 荧光黄绿主行动按钮，关键入口醒目且整体沉稳专业。",
-        "左侧导航按 Secrets / Access Control / Audit Logs / Settings 清晰分层，适合企业级安全、权限与配置中心参考。"
-      ],
-      "source": "Infisical (GitHub)",
-      "sourceUrl": "https://github.com/infisical/infisical",
-      "image": "assets/inspiration/b-infisical-secrets.jpg",
-      "addedAt": "2026-12-28",
-      "tags": [
-        "安全控制台",
-        "多环境矩阵",
-        "配置中心",
-        "暗色表格",
-        "企业安全"
-      ],
-      "screens": [
-        {
-          "no": "01",
-          "label": "多环境密钥配置矩阵",
-          "pageType": "列表与筛选"
-        }
-      ]
-    },
-    {
-      "id": "b-gitea-devops",
-      "title": "Gitea 暗色研发工单与代码协作控制台",
-      "subtitle": "高密度 Issue 列表 · 多维标签筛选 · 研发动态流 · 仓库快捷导航",
-      "category": "B",
-      "group": "开发与运维控制台",
-      "subgroups": [],
-      "platform": "Web",
-      "isFullSet": true,
-      "split": true,
-      "styles": [
-        "低饱和深色"
-      ],
-      "colors": [
-        "#1E2228",
-        "#262B33",
-        "#609926"
-      ],
-      "notes": [
-        "工单列表行内紧凑排布状态图标、标题、彩色分类标签、编号、创建人与评论数，单屏轻松容纳十余条复杂记录。",
-        "顶部筛选条把搜索框、标签、里程碑、负责人、排序统一为等高下拉控件，交互直觉零学习成本。",
-        "首页工作台采用「左侧贡献热力与动态流 + 右侧个人仓库快捷检索」双栏配比，非常适合研发效能平台参考。"
-      ],
-      "source": "Gitea (GitHub)",
-      "sourceUrl": "https://github.com/go-gitea/gitea",
-      "image": "assets/inspiration/b-gitea-devops.jpg",
-      "addedAt": "2026-12-28",
-      "tags": [
-        "研发协作",
-        "工单列表",
-        "暗色后台",
-        "标签筛选",
-        "DevOps"
-      ],
-      "screens": [
-        {
-          "no": "01",
-          "label": "暗色 Issue 工单列表",
-          "pageType": "列表与筛选",
-          "image": "assets/inspiration/b-gitea-devops-01.jpg"
-        },
-        {
-          "no": "02",
-          "label": "研发动态与仓库工作台",
-          "pageType": "首页",
-          "image": "assets/inspiration/b-gitea-devops-02.jpg"
-        }
-      ]
-    },
-    {
-      "id": "b-antd-pro",
-      "title": "Ant Design Pro 企业级中后台设计体系",
-      "subtitle": "经营分析仪表盘 · 指标迷你图 · 销售排行与转化 · 标准中后台栅格",
-      "category": "B",
-      "group": "设计系统与规范",
-      "subgroups": [],
-      "platform": "Web",
-      "isFullSet": true,
-      "split": true,
-      "styles": [
-        "极简黑白"
-      ],
-      "colors": [
-        "#F0F2F5",
-        "#FFFFFF",
-        "#1677FF"
-      ],
-      "notes": [
-        "国内 B 端中后台的「事实标准」信息架构：顶部 4 列等宽 KPI 卡片内嵌迷你趋势图（折线/柱状/进度条），信息密度恰到好处。",
-        "主图表卡片通过 Tab 切换销售额与访问量，并配合右侧 Top 排行列表形成黄金 7:3 视觉配比。",
-        "8px 栅格间距、中性灰底衬托纯白卡片、克制的品牌蓝点缀，是检验任何 B 端后台基础规范的标尺。"
-      ],
-      "source": "Ant Design Pro (GitHub)",
-      "sourceUrl": "https://github.com/ant-design/ant-design-pro",
-      "image": "assets/inspiration/b-antd-pro.jpg",
-      "addedAt": "2026-12-28",
-      "tags": [
-        "设计系统",
-        "AntDesign",
-        "企业中后台",
-        "KPI卡片",
-        "栅格规范"
-      ],
-      "screens": [
-        {
-          "no": "01",
-          "label": "标准经营分析仪表盘",
-          "pageType": "仪表盘",
-          "image": "assets/inspiration/b-antd-pro-01.jpg"
-        },
-        {
-          "no": "02",
-          "label": "多主题中后台工作台",
-          "pageType": "仪表盘",
-          "image": "assets/inspiration/b-antd-pro-02.jpg"
-        }
-      ]
-    },
-    {
-      "id": "b-semi-design-dsm",
-      "title": "Semi Design 企业设计系统与 Figma DSM 规范",
-      "subtitle": "Design Token 变量体系 · 语义色阶映射 · Figma 与代码双向同步",
-      "category": "B",
-      "group": "设计系统与规范",
-      "subgroups": [],
-      "platform": "Web",
-      "isFullSet": false,
-      "split": true,
-      "styles": [
-        "极简黑白"
-      ],
-      "colors": [
-        "#FFFFFF",
-        "#F4F5F7",
-        "#0064FA"
-      ],
-      "notes": [
-        "将颜色、圆角、字号等基础变量抽象为语义化 Design Token（primary-hover / active / disabled），一套组件库秒切品牌主题与暗黑模式。",
-        "右侧直接展示 Figma 插件同步面板，体现设计系统如何打通「设计师 Token 定义 → 前端 CSS Variables 落地」的全链路。",
-        "非常值得正在整理 Figma 组件库与 B 端设计规范作品集时参考其 Token 命名分层与文档呈现方式。"
-      ],
-      "source": "Semi Design (GitHub)",
-      "sourceUrl": "https://github.com/DouyinFE/semi-design",
-      "image": "assets/inspiration/b-semi-design-dsm.jpg",
-      "addedAt": "2026-12-28",
-      "tags": [
-        "DesignTokens",
-        "组件库规范",
-        "Figma协同",
-        "字节跳动",
-        "设计系统"
-      ],
-      "screens": [
-        {
-          "no": "01",
-          "label": "DSM 主题 Token 与 Figma 同步",
-          "pageType": "表单"
-        }
-      ]
-    },
-    {
-      "id": "b-tdesign-starter",
-      "title": "TDesign Starter 腾讯企业级中后台模板",
-      "subtitle": "主色强调首卡 · 统计面积图 · 排名表格与进度条 · 深色侧栏导航",
-      "category": "B",
-      "group": "设计系统与规范",
-      "subgroups": [],
-      "platform": "Web",
-      "isFullSet": false,
-      "split": true,
-      "styles": [
-        "极简黑白"
-      ],
-      "colors": [
-        "#F3F3F3",
-        "#0052D9",
-        "#242424"
-      ],
-      "notes": [
-        "首张核心 KPI 卡片采用品牌蓝反白填充，与其余三张白底指标卡形成一眼抓取的主次层级，打破四卡平均化的单调感。",
-        "深炭灰左侧导航与浅灰画布、纯白卡片构成稳重严谨的政企/大厂中后台基调，文字对比度与行高控制极佳。",
-        "底部销售排名表格内置红绿涨跌趋势标识与紧凑操作列，完整示范了 TDesign 的表格与数据展示规范。"
-      ],
-      "source": "TDesign (GitHub)",
-      "sourceUrl": "https://github.com/Tencent/tdesign-vue-next-starter",
-      "image": "assets/inspiration/b-tdesign-starter.jpg",
-      "addedAt": "2026-12-28",
-      "tags": [
-        "TDesign",
-        "设计规范",
-        "大厂中后台",
-        "深色侧栏",
-        "数据表格"
-      ],
-      "screens": [
-        {
-          "no": "01",
-          "label": "腾讯企业级中后台仪表盘",
-          "pageType": "仪表盘"
-        }
-      ]
-    },
-    {
-      "id": "b-soybean-admin",
-      "title": "Soybean Admin 现代高颜值 B 端多主题模板",
-      "subtitle": "渐变指标卡 · 暗亮双模式无缝切换 · 圆角柔光卡片 · 现代中后台布局",
-      "category": "B",
-      "group": "设计系统与规范",
-      "subgroups": [],
-      "platform": "Web",
-      "isFullSet": true,
-      "split": true,
-      "styles": [
-        "活力撞色",
-        "低饱和深色"
-      ],
-      "colors": [
-        "#FFFFFF",
-        "#18181C",
-        "#646CFF"
-      ],
-      "notes": [
-        "相比传统政企后台更轻盈现代：柔和渐变 KPI 卡片配合细腻大圆角与通透面积曲线，适合新消费、SaaS 运营与年轻化 B 端产品。",
-        "完整示范浅色模式与深色模式下的图表配色、卡片明度与导航栏高亮态适配，切换后视觉品质依然在线。",
-        "多页签（Tab Bar）+ 面包屑 + 主题配置抽屉的中后台交互骨架成熟，可直接参考其布局与组件细节。"
-      ],
-      "source": "Soybean Admin (GitHub)",
-      "sourceUrl": "https://github.com/soybeanjs/soybean-admin",
-      "image": "assets/inspiration/b-soybean-admin.jpg",
-      "addedAt": "2026-12-28",
-      "tags": [
-        "现代中后台",
-        "暗亮双主题",
-        "渐变指标卡",
-        "运营看板",
-        "组件模板"
-      ],
-      "screens": [
-        {
-          "no": "01",
-          "label": "浅色现代运营仪表盘",
-          "pageType": "仪表盘",
-          "image": "assets/inspiration/b-soybean-admin-01.jpg"
-        },
-        {
-          "no": "02",
-          "label": "暗色模式仪表盘适配",
-          "pageType": "仪表盘",
-          "image": "assets/inspiration/b-soybean-admin-02.jpg"
-        },
-        {
-          "no": "03",
-          "label": "工作台与多模块卡片",
-          "pageType": "首页",
-          "image": "assets/inspiration/b-soybean-admin-03.jpg"
-        }
-      ]
-    },
-    {
-      "id": "b-maybe-wealth",
-      "title": "Maybe 现代多账户资产与财务分析看板",
-      "subtitle": "左侧资产负债树 · 净值走势曲线 · 账户分类明细 · 极简金融排版",
-      "category": "B",
-      "group": "金融与风控",
-      "subgroups": [],
-      "platform": "Web",
-      "isFullSet": false,
-      "split": true,
-      "styles": [
-        "极简黑白"
-      ],
-      "colors": [
-        "#FFFFFF",
-        "#F9FAFB",
-        "#10B981"
-      ],
-      "notes": [
-        "金融 B 端最讲究数字可信度与扫描精度：金额统一采用等宽对齐数字（Tabular Nums），小数位弱化灰显，主金额加粗突出。",
-        "左侧直接呈现多币种/多类型账户汇总树，右侧聚焦净资产时间序列曲线与分项资产占比，结构干净到零多余像素。",
-        "用克制的翠绿/微红仅表达涨跌语义，其余界面保持纯白与中性灰，营造高端 FinTech 的冷静专业感。"
-      ],
-      "source": "Maybe Finance (GitHub)",
-      "sourceUrl": "https://github.com/maybe-finance/maybe",
-      "image": "assets/inspiration/b-maybe-wealth.jpg",
-      "addedAt": "2026-12-28",
-      "tags": [
-        "金融看板",
-        "FinTech",
-        "等宽数字",
-        "资产分析",
-        "极简浅色"
-      ],
-      "screens": [
-        {
-          "no": "01",
-          "label": "多账户资产与净值分析看板",
-          "pageType": "仪表盘"
-        }
-      ]
-    },
-    {
-      "id": "b-actual-budget",
-      "title": "Actual 高密度财务预算与多月对账表格",
-      "subtitle": "深蓝固定侧栏 · 多月并列预算矩阵 · 分类折叠明细 · 财务对账规范",
-      "category": "B",
-      "group": "金融与风控",
-      "subgroups": [],
-      "platform": "Web",
-      "isFullSet": false,
-      "split": true,
-      "styles": [
-        "极简黑白"
-      ],
-      "colors": [
-        "#1B2A4A",
-        "#FFFFFF",
-        "#6366F1"
-      ],
-      "notes": [
-        "典型的专业财务软件高密度矩阵：单屏并列展示相邻月份的「预算 / 已支出 / 结余」三列对账数据，右对齐数字一目了然。",
-        "大类分组行采用极浅蓝灰底色 + 可折叠三角，子科目行距紧凑，极大减少财务人员上下滚动核账的成本。",
-        "深海军蓝左侧账户栏与纯白财务主表形成强烈锚定，非常适合 ERP 财务模块、报销审批与企业费用管理后台参考。"
-      ],
-      "source": "Actual Budget (GitHub)",
-      "sourceUrl": "https://github.com/actualbudget/actual",
-      "image": "assets/inspiration/b-actual-budget.jpg",
-      "addedAt": "2026-12-28",
-      "tags": [
-        "财务系统",
-        "高密度表格",
-        "对账矩阵",
-        "ERP后台",
-        "数字对齐"
-      ],
-      "screens": [
-        {
-          "no": "01",
-          "label": "多月财务预算对账矩阵",
-          "pageType": "列表与筛选"
-        }
-      ]
-    },
-    {
-      "id": "b-ohif-medical-viewer",
-      "title": "OHIF 临床医疗影像 DICOM 暗色诊断工作台",
-      "subtitle": "四宫格影像视口 · 病灶测量标注 · 3D 组织分割 · 临床暗黑专业界面",
-      "category": "B",
-      "group": "医疗与工业 B 端",
-      "subgroups": [],
-      "platform": "桌面端",
-      "isFullSet": true,
-      "split": true,
-      "styles": [
-        "低饱和深色"
-      ],
-      "colors": [
-        "#000000",
-        "#090C29",
-        "#5ACCE6"
-      ],
-      "notes": [
-        "严格遵循医疗暗室读片规范：纯黑影像视口最大化突出灰度 CT/MRI 病灶细节，外围工具栏采用低亮度深靛蓝，避免干扰医生视觉适应。",
-        "顶部高频测量/窗宽窗位工具图标紧凑单排，右侧折叠面板集中承载病灶标注列表、尺寸数据与一键导出报告。",
-        "对于医疗检测、皮肤 AI 影像分析、实验仪器上位机等专业垂直 B 端产品，具有极高的界面规范与交互参考价值。"
-      ],
-      "source": "OHIF Viewers (GitHub)",
-      "sourceUrl": "https://github.com/OHIF/Viewers",
-      "image": "assets/inspiration/b-ohif-medical-viewer.jpg",
-      "addedAt": "2026-12-28",
-      "tags": [
-        "医疗B端",
-        "影像工作台",
-        "暗室规范",
-        "标注交互",
-        "临床软件"
-      ],
-      "screens": [
-        {
-          "no": "01",
-          "label": "四宫格 CT 临床测量工作台",
-          "pageType": "详情页",
-          "image": "assets/inspiration/b-ohif-medical-viewer-01.jpg"
-        },
-        {
-          "no": "02",
-          "label": "病灶分割与多平面标注",
-          "pageType": "详情页",
-          "image": "assets/inspiration/b-ohif-medical-viewer-02.jpg"
-        }
-      ]
-    },
-    {
-      "id": "b-thingsboard-iot",
-      "title": "ThingsBoard 工业物联网遥测与 SCADA 监控台",
-      "subtitle": "智慧能源仪表盘 · 工业水处理工艺组态图 · 设备规则引擎画布",
-      "category": "B",
-      "group": "医疗与工业 B 端",
-      "subgroups": [],
-      "platform": "大屏",
-      "isFullSet": true,
       "split": true,
       "styles": [
         "极简黑白",
         "活力撞色"
       ],
       "colors": [
+        "#F8FAFC",
         "#FFFFFF",
-        "#F4F6F9",
-        "#305680"
+        "#8B5CF6",
+        "#34D399"
       ],
       "notes": [
-        "完整覆盖工业 IoT 三大核心界面：实时能源遥测多图看板（电压/能耗/告警表）、SCADA 工艺流程组态监控图、以及可视化设备规则链。",
-        "工业工艺组态页将水箱液位、管道流向、泵阀状态与实时传感器曲线直接叠加在矢量示意图上，现场运维人员零门槛理解。",
-        "告警列表用明确色标区分 Critical / Major 级别与确认状态，非常适合智慧能源、工业仿真、无人机地面站与物联网 B 端参考。"
+        "用柔和低饱和粉彩柱状图展现多轮模型训练对比，底部悬浮胶囊切换 Sensitivity / Precision 等维度，交互轻盈。",
+        "右侧独立栏展示实时 Logs 与 Training Queue，把监控与分析自然整合在一屏内。"
       ],
-      "source": "ThingsBoard (GitHub)",
-      "sourceUrl": "https://github.com/thingsboard/thingsboard",
-      "image": "assets/inspiration/b-thingsboard-iot.jpg",
-      "addedAt": "2026-12-28",
       "tags": [
-        "工业物联网",
-        "SCADA组态",
-        "能源监控",
-        "数字孪生",
-        "规则引擎"
+        "AI看板",
+        "数据总览",
+        "柔和彩柱",
+        "运行日志"
       ],
+      "image": "assets/inspiration/b-ai-model-analytics/01.jpg",
       "screens": [
         {
           "no": "01",
-          "label": "智慧能源实时遥测仪表盘",
-          "pageType": "仪表盘",
-          "image": "assets/inspiration/b-thingsboard-iot-01.jpg"
+          "label": "AI 模型训练指标看板",
+          "pageType": "数据总览",
+          "image": "assets/inspiration/b-ai-model-analytics/01.jpg"
+        }
+      ],
+      "source": "Dribbble / Asad",
+      "sourceUrl": "https://dribbble.com/shots/27091252-Modern-AI-Analytics-Dashboard-UI-Clean-SaaS-Web-App-Design",
+      "addedAt": "2026-12-28"
+    },
+    {
+      "id": "b-enrolliq-ai-copilot",
+      "title": "Enrolliq 业务洞察与 AI 副驾驶工作台",
+      "subtitle": "左侧业务详情与预测仪表 · 右侧弥散紫光 AI Copilot 面板",
+      "category": "B",
+      "group": "AI 产品与工作台",
+      "platform": "Web",
+      "isFullSet": false,
+      "split": true,
+      "styles": [
+        "弥散渐变",
+        "极简黑白"
+      ],
+      "colors": [
+        "#FFFFFF",
+        "#F5F3FF",
+        "#A855F7",
+        "#0EA5E9"
+      ],
+      "notes": [
+        "典型「主业务视图 + 右侧常驻 AI 副驾驶」双区架构，用顶部柔和紫粉弥散光区分 AI 区域与理性数据区。",
+        "AI 面板内置一键快捷指令与业务总结条，把大模型自然融入真实 B 端工作流。"
+      ],
+      "tags": [
+        "AI副驾驶",
+        "详情页",
+        "弥散紫光",
+        "业务洞察"
+      ],
+      "image": "assets/inspiration/b-enrolliq-ai-copilot/01.jpg",
+      "screens": [
+        {
+          "no": "01",
+          "label": "业务洞察与 AI 副驾驶工作台",
+          "pageType": "详情页",
+          "image": "assets/inspiration/b-enrolliq-ai-copilot/01.jpg"
+        }
+      ],
+      "source": "Dribbble / Filllo",
+      "sourceUrl": "https://dribbble.com/shots/27633790-AI-Copilot-UI-SaaS-Admin-Panel-Design-Enrolliq",
+      "addedAt": "2026-12-28"
+    },
+    {
+      "id": "b-qorix-ai-workspace",
+      "title": "Qorix AI 项目知识库与对话工作台",
+      "subtitle": "纯白极简紫调 · 项目卡片网格与文件/指令/记忆三栏视图",
+      "category": "B",
+      "group": "AI 产品与工作台",
+      "platform": "Web",
+      "isFullSet": false,
+      "split": true,
+      "styles": [
+        "极简黑白"
+      ],
+      "colors": [
+        "#FFFFFF",
+        "#FAF5FF",
+        "#7C3AED",
+        "#1F2937"
+      ],
+      "notes": [
+        "将 AI 项目拆解为 Files、Project Instruction、Project Memory 三张等高卡片，结构清晰直观。",
+        "主色仅在核心按钮与当前 Tab 用纯正品牌紫点缀，其余大面积留白，极显轻盈高级。"
+      ],
+      "tags": [
+        "AI工作台",
+        "首页",
+        "卡片列表",
+        "知识库"
+      ],
+      "image": "assets/inspiration/b-qorix-ai-workspace/01.jpg",
+      "screens": [
+        {
+          "no": "01",
+          "label": "AI 项目知识库工作台首页",
+          "pageType": "首页",
+          "image": "assets/inspiration/b-qorix-ai-workspace/01.jpg"
+        }
+      ],
+      "source": "Dribbble / Md Sojib Miha",
+      "sourceUrl": "https://dribbble.com/shots/27659997-Qorix-AI-Chatbot-Productivity-Web-UI-UX-Case-Study",
+      "addedAt": "2026-12-28"
+    },
+    {
+      "id": "b-ai-agent-ide",
+      "title": "暗色 AI Agent 与代码协同工作台",
+      "subtitle": "左对话任务流 + 右代码编辑器 · 极简深炭黑开发者美学",
+      "category": "B",
+      "group": "AI 产品与工作台",
+      "platform": "桌面端",
+      "isFullSet": false,
+      "split": true,
+      "styles": [
+        "低饱和深色"
+      ],
+      "colors": [
+        "#0E0E10",
+        "#18181B",
+        "#A1A1AA",
+        "#38BDF8"
+      ],
+      "notes": [
+        "将 Agent 思考步骤、To-Dos 勾选列表与代码编辑区无缝拼接，信息密度高却毫无杂乱感。",
+        "极暗灰底色搭配 1px 低透明分割线和等宽语法高亮，适合参考 AI 编程/研发类桌面端界面。"
+      ],
+      "tags": [
+        "AI Agent",
+        "桌面端",
+        "暗色极简",
+        "导航面板"
+      ],
+      "image": "assets/inspiration/b-ai-agent-ide/01.jpg",
+      "screens": [
+        {
+          "no": "01",
+          "label": "AI Agent 与代码协同工作台",
+          "pageType": "首页",
+          "image": "assets/inspiration/b-ai-agent-ide/01.jpg"
+        }
+      ],
+      "source": "Dribbble / Mahmudul Hasan",
+      "sourceUrl": "https://dribbble.com/shots/27602401-AI-App-Builder-Workspace-UI-Design-Agent-Code-Editor",
+      "addedAt": "2026-12-28"
+    },
+    {
+      "id": "b-stripe-style-payments",
+      "title": "Stripe 风格极简支付与交易总览后台",
+      "subtitle": "极致克制的纯白信息层级 · 交易状态占比条与极细折线图",
+      "category": "B",
+      "group": "金融与企业服务",
+      "platform": "Web",
+      "isFullSet": false,
+      "split": true,
+      "styles": [
+        "极简黑白"
+      ],
+      "colors": [
+        "#FFFFFF",
+        "#F8FAFC",
+        "#635BFF",
+        "#1F2937"
+      ],
+      "notes": [
+        "纯白画布不靠卡片边框堆砌，而是靠精准的对齐网格、字重对比与微弱分割线撑起金融级专业感。",
+        "Payments 堆叠比例条配合失败交易明细与大客户榜单，是支付/账单类后台的最高参考标准。"
+      ],
+      "tags": [
+        "Stripe风",
+        "金融支付",
+        "数据总览",
+        "极简白底"
+      ],
+      "image": "assets/inspiration/b-stripe-style-payments/01.jpg",
+      "screens": [
+        {
+          "no": "01",
+          "label": "Stripe 风格支付总览后台",
+          "pageType": "数据总览",
+          "image": "assets/inspiration/b-stripe-style-payments/01.jpg"
+        }
+      ],
+      "source": "Dribbble / Awais Ahmad",
+      "sourceUrl": "https://dribbble.com/shots/25997072-Stripe-Inspired-Dashboard-UI-Fintech-Analytics",
+      "addedAt": "2026-12-28"
+    },
+    {
+      "id": "b-orbix-fintech-banking",
+      "title": "柔和浅灰金融银行与资金流转工作台",
+      "subtitle": "多层柔和卡片质感 · 叠层银行卡、额度进度条与快捷转账",
+      "category": "B",
+      "group": "金融与企业服务",
+      "platform": "Web",
+      "isFullSet": false,
+      "split": true,
+      "styles": [
+        "奶油暖色",
+        "极简黑白"
+      ],
+      "colors": [
+        "#F4F5F9",
+        "#FFFFFF",
+        "#5B6CFF",
+        "#1E293B"
+      ],
+      "notes": [
+        "浅雾灰底板上放置大圆角纯白卡片，左侧图标导航悬浮胶囊化，整体手感细腻温润。",
+        "消费限额采用细竖条刻度进度条表达，视觉辨识度高且比常规粗条更显精致。"
+      ],
+      "tags": [
+        "金融科技",
+        "银行后台",
+        "首页",
+        "柔和质感"
+      ],
+      "image": "assets/inspiration/b-orbix-fintech-banking/01.jpg",
+      "screens": [
+        {
+          "no": "01",
+          "label": "柔和浅灰金融银行工作台",
+          "pageType": "首页",
+          "image": "assets/inspiration/b-orbix-fintech-banking/01.jpg"
+        }
+      ],
+      "source": "Dribbble / Orbix Studio",
+      "sourceUrl": "https://dribbble.com/shots/27440251-Fintech-Banking-Dashboard-UI-Design",
+      "addedAt": "2026-12-28"
+    },
+    {
+      "id": "b-bankly-finance-overview",
+      "title": "BankLY 轻盈浅色财务收支与账户总览",
+      "subtitle": "清爽蓝白金融配色 · 账户摘要半环图与收支双曲线看板",
+      "category": "B",
+      "group": "金融与企业服务",
+      "platform": "Web",
+      "isFullSet": false,
+      "split": true,
+      "styles": [
+        "极简黑白"
+      ],
+      "colors": [
+        "#FFFFFF",
+        "#F8FAFC",
+        "#2563EB",
+        "#0F172A"
+      ],
+      "notes": [
+        "大字号余额区紧邻 Pay / Transfer 等 4 个高频动作按钮，兼顾数据总览与操作效率。",
+        "右侧近期交易记录搭配清晰的商户图标与半环账户占比，信息密度平衡得恰到好处。"
+      ],
+      "tags": [
+        "财务看板",
+        "金融服务",
+        "数据总览",
+        "蓝白极简"
+      ],
+      "image": "assets/inspiration/b-bankly-finance-overview/01.jpg",
+      "screens": [
+        {
+          "no": "01",
+          "label": "轻盈浅色财务收支总览",
+          "pageType": "数据总览",
+          "image": "assets/inspiration/b-bankly-finance-overview/01.jpg"
+        }
+      ],
+      "source": "Dribbble / Ankur Ahmed",
+      "sourceUrl": "https://dribbble.com/shots/27655200-BankLY-Fintech-Banking-Dashboard-UI-UX-Design",
+      "addedAt": "2026-12-28"
+    },
+    {
+      "id": "b-tiimi-hr-cards",
+      "title": "Tiimi 企业人事员工四列卡片网格",
+      "subtitle": "深炭黑顶栏配纯白画布 · 4 列高信息密度员工卡片与多维筛选",
+      "category": "B",
+      "group": "金融与企业服务",
+      "platform": "Web",
+      "isFullSet": false,
+      "split": true,
+      "styles": [
+        "极简黑白"
+      ],
+      "colors": [
+        "#1E293B",
+        "#F8FAFC",
+        "#FFFFFF",
+        "#10B981"
+      ],
+      "notes": [
+        "顶部深色一级导航 + 左侧极窄图标轨，把最大视觉面积留给 4 列员工卡片网格。",
+        "单张卡片内整合在线状态胶囊、居中头像、工号、部门与联系方式，是 B 端卡片列表的经典结构。"
+      ],
+      "tags": [
+        "卡片列表",
+        "企业人事",
+        "HR系统",
+        "网格布局"
+      ],
+      "image": "assets/inspiration/b-tiimi-hr-cards/01.jpg",
+      "screens": [
+        {
+          "no": "01",
+          "label": "员工管理四列卡片列表",
+          "pageType": "卡片列表",
+          "image": "assets/inspiration/b-tiimi-hr-cards/01.jpg"
+        }
+      ],
+      "source": "Dribbble / Bagus Fikri",
+      "sourceUrl": "https://dribbble.com/shots/24786203-Tiimi-Employee-List-Grid-View-in-the-SaaS-HR-Management-System",
+      "addedAt": "2026-12-28"
+    },
+    {
+      "id": "b-curedesk-medical-bi",
+      "title": "CureDesk 医疗门诊数据与预约排班后台",
+      "subtitle": "清透医疗青蓝调 · 顶部迷你柱状 KPI 与清爽预约横长表格",
+      "category": "B",
+      "group": "医疗与工业大屏",
+      "platform": "Web",
+      "isFullSet": false,
+      "split": true,
+      "styles": [
+        "极简黑白"
+      ],
+      "colors": [
+        "#FFFFFF",
+        "#F0F9FF",
+        "#0EA5E9",
+        "#0F172A"
+      ],
+      "notes": [
+        "医疗 B 端用清透冰蓝渐变的患者面积图替代沉重色调，既专业又减轻医护人员视觉疲劳。",
+        "顶部集成 Ask AI 快捷入口，底部衔接带状态标签的门诊预约横长表，逻辑闭环清晰。"
+      ],
+      "tags": [
+        "医疗B端",
+        "数据总览",
+        "横长列表",
+        "清透青蓝"
+      ],
+      "image": "assets/inspiration/b-curedesk-medical-bi/01.jpg",
+      "screens": [
+        {
+          "no": "01",
+          "label": "医疗门诊数据与预约后台",
+          "pageType": "数据总览",
+          "image": "assets/inspiration/b-curedesk-medical-bi/01.jpg"
+        }
+      ],
+      "source": "Dribbble / Nuvela",
+      "sourceUrl": "https://dribbble.com/shots/27288212-CureDesk-AI-Powered-Medical-Dashboard-UI-Design",
+      "addedAt": "2026-12-28"
+    },
+    {
+      "id": "b-mediflow-clinic-ui",
+      "title": "MediFlow 清新薄荷绿诊所排班工作台",
+      "subtitle": "顶部轻量化横向导航 · 医生值班表、患者状态曲线与今日预约",
+      "category": "B",
+      "group": "医疗与工业大屏",
+      "platform": "Web",
+      "isFullSet": false,
+      "split": true,
+      "styles": [
+        "极简黑白",
+        "奶油暖色"
+      ],
+      "colors": [
+        "#F8FAFC",
+        "#FFFFFF",
+        "#10B981",
+        "#1E293B"
+      ],
+      "notes": [
+        "去掉厚重左侧栏改为顶部单行导航，画布更宽敞，非常适合中小型诊所或轻量化医疗 SaaS。",
+        "薄荷绿品牌色克制用于主按钮与激活标签，配合柔和浅色状态徽章，整洁度极高。"
+      ],
+      "tags": [
+        "医疗工作台",
+        "首页",
+        "薄荷绿",
+        "顶部导航"
+      ],
+      "image": "assets/inspiration/b-mediflow-clinic-ui/01.jpg",
+      "screens": [
+        {
+          "no": "01",
+          "label": "薄荷绿诊所排班首页",
+          "pageType": "首页",
+          "image": "assets/inspiration/b-mediflow-clinic-ui/01.jpg"
+        }
+      ],
+      "source": "Dribbble / Md Abdus Salam",
+      "sourceUrl": "https://dribbble.com/shots/26543704-MediFlow-Modern-Clinic-Dashboard-UI-Design",
+      "addedAt": "2026-12-28"
+    },
+    {
+      "id": "b-industryos-iot-dark",
+      "title": "IndustryOS 工业物联网暗色监控大屏",
+      "subtitle": "深海夜蓝科技质感 · 设备在线率、效能雷达图与实时告警流",
+      "category": "B",
+      "group": "医疗与工业大屏",
+      "platform": "大屏",
+      "isFullSet": true,
+      "split": true,
+      "styles": [
+        "低饱和深色"
+      ],
+      "colors": [
+        "#0B101D",
+        "#121929",
+        "#3B82F6",
+        "#22D3EE"
+      ],
+      "notes": [
+        "摒弃廉价发光边框与杂乱科技线条，用深海蓝微差卡片 + 干净的电光蓝渐变图表打造真正高级的工业大屏。",
+        "总览屏聚焦设备在线率、系统性能和红黄分级告警；分析屏深入呈现成本拆分、雷达图与停机归因。"
+      ],
+      "tags": [
+        "工业物联网",
+        "暗色大屏",
+        "数据总览",
+        "设备监控"
+      ],
+      "image": "assets/inspiration/b-industryos-iot-dark/01.jpg",
+      "screens": [
+        {
+          "no": "01",
+          "label": "工业物联网效能分析暗色大屏",
+          "pageType": "数据总览",
+          "image": "assets/inspiration/b-industryos-iot-dark/01.jpg"
         },
         {
           "no": "02",
-          "label": "SCADA 工业工艺组态监控",
-          "pageType": "仪表盘",
-          "image": "assets/inspiration/b-thingsboard-iot-02.jpg"
-        },
-        {
-          "no": "03",
-          "label": "物联网设备规则引擎画布",
-          "pageType": "工作流",
-          "image": "assets/inspiration/b-thingsboard-iot-03.jpg"
+          "label": "设备状态与实时告警监控总览",
+          "pageType": "首页",
+          "image": "assets/inspiration/b-industryos-iot-dark/02.jpg"
         }
-      ]
+      ],
+      "source": "Dribbble / Appwave & Ilias Miah",
+      "sourceUrl": "https://dribbble.com/shots/27508778-IndustryOS-AI-Powered-Industrial-IoT-Analytics-Dashboard-UIUX",
+      "addedAt": "2026-12-28"
+    },
+    {
+      "id": "b-ecogrid-energy-bi",
+      "title": "Ecogrid 智慧能源与自动化运维看板",
+      "subtitle": "清爽浅色工业风 · 蓝紫渐变能耗柱图、健康度仪表与 AI 节能建议",
+      "category": "B",
+      "group": "医疗与工业大屏",
+      "platform": "Web",
+      "isFullSet": false,
+      "split": true,
+      "styles": [
+        "极简黑白"
+      ],
+      "colors": [
+        "#F8FAFC",
+        "#FFFFFF",
+        "#4F46E5",
+        "#0EA5E9"
+      ],
+      "notes": [
+        "打破工业能源后台只能做黑底的刻板印象，用纯白卡片 + 靛蓝微渐变柱图展现用电趋势，清晰现代。",
+        "右侧健康度半环仪表、自动化告警与 AI 节能建议卡构成完整的监控—预警—决策闭环。"
+      ],
+      "tags": [
+        "智慧能源",
+        "浅色工业",
+        "数据总览",
+        "AI节能"
+      ],
+      "image": "assets/inspiration/b-ecogrid-energy-bi/01.jpg",
+      "screens": [
+        {
+          "no": "01",
+          "label": "智慧能源与自动化运维看板",
+          "pageType": "数据总览",
+          "image": "assets/inspiration/b-ecogrid-energy-bi/01.jpg"
+        }
+      ],
+      "source": "Dribbble / Fajar Firmansyah",
+      "sourceUrl": "https://dribbble.com/shots/26342405--Ecogrid-Energy-Automation-Management-Dashboard",
+      "addedAt": "2026-12-28"
     },
     {
       "id": "b-notion-ai-workspace",
       "title": "Notion 浅色 AI 工作台与管理后台",
       "subtitle": "开发者列表 · 模型权限配置 · 数据表列权限 · 版本对比 · 协作分享弹窗",
       "category": "B",
-      "group": "通用 SaaS 后台",
-      "subgroups": [
-        "列表与筛选",
-        "表单与配置"
-      ],
+      "group": "现代 SaaS 后台",
       "platform": "Web",
       "isFullSet": true,
       "split": true,
@@ -1697,13 +1419,13 @@
         {
           "no": "01",
           "label": "开发者工作台",
-          "pageType": "列表与筛选",
+          "pageType": "横长列表",
           "image": "assets/inspiration/b-notion-ai-workspace-01.jpg"
         },
         {
           "no": "02",
           "label": "模型权限配置",
-          "pageType": "表单",
+          "pageType": "表单与配置",
           "image": "assets/inspiration/b-notion-ai-workspace-02.jpg"
         },
         {
