@@ -8,6 +8,9 @@
         "label": "B 端",
         "groups": [
           {
+            "name": "高校与教育"
+          },
+          {
             "name": "通用 SaaS 后台",
             "children": [
               "仪表盘",
