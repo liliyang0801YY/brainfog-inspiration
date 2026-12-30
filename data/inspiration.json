@@ -2975,6 +2975,324 @@
       "source": "UI范 / 微信",
       "sourceUrl": "https://mp.weixin.qq.com/s/CoCUFfR6WNvkIgIgyJepGQ",
       "addedAt": "2026-12-17"
+    },
+    {
+      "id": "p-pb-little-bear-cover",
+      "title": "《小熊今天是什么颜色？》双语封面",
+      "subtitle": "淡彩水彩 + 彩铅颗粒 · 五团情绪色云朵 · 顶部双语手写标题",
+      "category": "P",
+      "group": "儿童绘本与插画",
+      "platform": "平面",
+      "isFullSet": false,
+      "split": true,
+      "styles": [
+        "奶油暖色"
+      ],
+      "colors": [
+        "#FDF6E3",
+        "#F7CFA3",
+        "#B7C3D0",
+        "#FBE392",
+        "#B8D0EA"
+      ],
+      "notes": [
+        "顶部留出大面积纸底放中英双语标题，主体居中，视线从标题自然落到主角。",
+        "五团低饱和水彩云朵围绕主角排成弧形，用颜色本身预告全书的情绪主题。",
+        "底部用一小片草地和零星小花收边，画面不留生硬的空白断层。"
+      ],
+      "source": "原创绘本样稿 · 小羊",
+      "sourceUrl": "",
+      "image": "assets/inspiration/p-pb-little-bear-cover.jpg",
+      "addedAt": "2026-12-30",
+      "tags": [
+        "儿童绘本",
+        "双语启蒙",
+        "淡彩水彩",
+        "彩铅",
+        "情绪启蒙"
+      ],
+      "screens": [
+        {
+          "no": "01",
+          "label": "封面",
+          "pageType": "首页",
+          "image": "assets/inspiration/p-pb-little-bear-cover/01.jpg"
+        }
+      ],
+      "pictureBookRef": {
+        "styleMaterial": [
+          "米白色水彩纸底，全页可见细密纸纹与彩铅颗粒",
+          "淡彩水彩晕染，颜色边缘柔和、有轻微水痕，不使用硬描边",
+          "轮廓是松弛的手绘铅笔线，造型圆润稚拙，毛发用短促彩铅笔触表现",
+          "整体低饱和、暖调，像手工绘制的纸质童书"
+        ],
+        "palette": [
+          {
+            "role": "纸底色",
+            "hex": "#FDF6E3",
+            "name": "米白纸"
+          },
+          {
+            "role": "主色",
+            "hex": "#F7CFA3",
+            "name": "暖浅棕"
+          },
+          {
+            "role": "辅助色",
+            "hex": "#B7C3D0",
+            "name": "浅牛仔蓝"
+          },
+          {
+            "role": "点缀色",
+            "hex": "#FBE392",
+            "name": "奶油黄"
+          },
+          {
+            "role": "点缀色",
+            "hex": "#B8D0EA",
+            "name": "淡天蓝"
+          },
+          {
+            "role": "点缀色",
+            "hex": "#FCD1D1",
+            "name": "蜜桃粉"
+          }
+        ],
+        "composition": [
+          "竖版 3:4，上方约三分之一留给标题，英文在上、中文在下，字号层级清楚",
+          "主角居中站立，四周元素对称环绕，封面一眼能看懂主题",
+          "底部草地压住画面下缘，左右留白均衡，适合手机竖屏阅读"
+        ],
+        "topicIdeas": [
+          "颜色 + 情绪启蒙：每天一种颜色对应一种心情，适合 2–5 岁亲子共读",
+          "《今天我是什么颜色？》：让孩子指认颜色并说出自己的感受",
+          "睡前情绪小书：用重复句式带孩子认识开心、难过、生气、平静"
+        ],
+        "stylePrompt": "children's picture book cover illustration, soft pale watercolor wash on warm off-white watercolor paper, visible fine paper grain and colored-pencil texture, loose naive hand-drawn pencil outlines, rounded gentle shapes, low-saturation warm pastel palette of cream, soft tan, powder blue, butter yellow and peach pink, centered composition with generous empty space in the upper third for a title, small meadow strip with tiny flowers along the bottom edge, airy and calm, no text"
+      }
+    },
+    {
+      "id": "p-pb-little-bear-emotions",
+      "title": "《小熊今天是什么颜色？》情绪内页与词卡",
+      "subtitle": "一页一种情绪色 · 顶部双语短句 · 同一主角贯穿全套 · 封底互动词卡",
+      "category": "P",
+      "group": "儿童绘本与插画",
+      "platform": "平面",
+      "isFullSet": true,
+      "split": true,
+      "styles": [
+        "奶油暖色"
+      ],
+      "colors": [
+        "#FDF6E5",
+        "#B8D0EA",
+        "#F99B7D",
+        "#DAE0AC",
+        "#FCD1D1"
+      ],
+      "notes": [
+        "每页只换一种情绪主色，主角造型和服装保持不变，翻页时孩子能立刻认出是同一个故事。",
+        "英文关键词底下垫一小块同色系水彩涂抹，像手绘荧光笔，帮助孩子记住重点词。",
+        "封底把五种颜色做成词汇小卡，并抛出一个提问，方便家长睡前和孩子互动。"
+      ],
+      "source": "原创绘本样稿 · 小羊",
+      "sourceUrl": "",
+      "image": "assets/inspiration/p-pb-little-bear-emotions.jpg",
+      "addedAt": "2026-12-30",
+      "tags": [
+        "儿童绘本",
+        "情绪管理",
+        "双语启蒙",
+        "系列一致性",
+        "互动词卡"
+      ],
+      "screens": [
+        {
+          "no": "01",
+          "label": "阳光黄 · 开心",
+          "pageType": "详情页",
+          "image": "assets/inspiration/p-pb-little-bear-emotions/01.jpg"
+        },
+        {
+          "no": "02",
+          "label": "淡淡蓝 · 难过",
+          "pageType": "详情页",
+          "image": "assets/inspiration/p-pb-little-bear-emotions/02.jpg"
+        },
+        {
+          "no": "03",
+          "label": "火苗红 · 生气",
+          "pageType": "详情页",
+          "image": "assets/inspiration/p-pb-little-bear-emotions/03.jpg"
+        },
+        {
+          "no": "04",
+          "label": "薄荷绿 · 平静",
+          "pageType": "详情页",
+          "image": "assets/inspiration/p-pb-little-bear-emotions/04.jpg"
+        },
+        {
+          "no": "05",
+          "label": "蜜桃粉 · 温暖",
+          "pageType": "详情页",
+          "image": "assets/inspiration/p-pb-little-bear-emotions/05.jpg"
+        },
+        {
+          "no": "06",
+          "label": "彩虹色 · 接纳",
+          "pageType": "详情页",
+          "image": "assets/inspiration/p-pb-little-bear-emotions/06.jpg"
+        },
+        {
+          "no": "07",
+          "label": "封底 · 双语小词卡",
+          "pageType": "详情页",
+          "image": "assets/inspiration/p-pb-little-bear-emotions/07.jpg"
+        }
+      ],
+      "pictureBookRef": {
+        "styleMaterial": [
+          "与封面一致的米白水彩纸和彩铅颗粒，保证整本书像同一位画师画的",
+          "情绪色以半透明水彩云朵、雨丝、波浪或彩虹的形式铺在背景里，不抢主角",
+          "文字是暖棕色手写体，和插画笔触融在一起，没有电脑排版的生硬感",
+          "表情靠简单的眉眼和嘴形变化表达，生气也画得呆萌、不吓人"
+        ],
+        "palette": [
+          {
+            "role": "纸底色",
+            "hex": "#FDF6E5",
+            "name": "米白纸"
+          },
+          {
+            "role": "情绪色 · 难过",
+            "hex": "#B8D0EA",
+            "name": "淡淡蓝"
+          },
+          {
+            "role": "情绪色 · 生气",
+            "hex": "#F99B7D",
+            "name": "珊瑚红"
+          },
+          {
+            "role": "情绪色 · 平静",
+            "hex": "#DAE0AC",
+            "name": "薄荷绿"
+          },
+          {
+            "role": "情绪色 · 温暖",
+            "hex": "#FCD1D1",
+            "name": "蜜桃粉"
+          },
+          {
+            "role": "情绪色 · 开心",
+            "hex": "#FBE392",
+            "name": "阳光黄"
+          }
+        ],
+        "composition": [
+          "每页顶部固定放两行英文 + 一行中文，位置统一，翻页节奏稳定",
+          "主角位于画面中下部，背景情绪元素围绕主角，视线从文字落到表情再到环境",
+          "底部草地和同款小花在每页重复出现，形成统一收边",
+          "封底用规整的两排色块做词卡，信息清楚，适合家长指读"
+        ],
+        "topicIdeas": [
+          "情绪管理系列：生气时深呼吸、难过时抱抱自己、被爱时感到温暖",
+          "习惯养成：把「情绪色」换成「刷牙、收拾玩具、按时睡觉」等小习惯",
+          "封底词卡可延伸成亲子互动页或打印贴纸，提高收藏和复看"
+        ],
+        "stylePrompt": "children's picture book interior page, consistent character design across pages, soft pale watercolor and colored-pencil illustration on warm off-white textured paper, visible paper grain, gentle naive pencil outlines, one low-saturation mood color per page expressed as translucent watercolor clouds or soft shapes in the background, warm brown handwritten-style lettering area reserved at the top, character placed in the lower middle, small grassy strip with tiny flowers at the bottom edge, calm cozy bedtime mood, no text"
+      }
+    },
+    {
+      "id": "p-pb-tree-dancing",
+      "title": "《妈妈你看，树在风中跳舞。》童言单页",
+      "subtitle": "彩铅平涂 + 淡彩 · 拟人微笑大树 · 吹风小云朵 · 底部童言短句",
+      "category": "P",
+      "group": "儿童绘本与插画",
+      "platform": "平面",
+      "isFullSet": false,
+      "split": true,
+      "styles": [
+        "奶油暖色"
+      ],
+      "colors": [
+        "#F1E8D5",
+        "#A3C19A",
+        "#DAB89D",
+        "#C9D6E3",
+        "#7E9A78"
+      ],
+      "notes": [
+        "把一句孩子的话画成一个完整画面，上方是场景，下方留白放手写短句。",
+        "树干弯成跳舞的弧度，飘落的叶子和风线表现动势，画面安静但有生命力。",
+        "孩子以背影出现并抬手指向大树，带读者一起「看」向画面主体。"
+      ],
+      "source": "原创绘本样稿 · 小羊",
+      "sourceUrl": "",
+      "image": "assets/inspiration/p-pb-tree-dancing.jpg",
+      "addedAt": "2026-12-30",
+      "tags": [
+        "儿童绘本",
+        "童言童语",
+        "彩铅",
+        "自然观察",
+        "诗意"
+      ],
+      "screens": [
+        {
+          "no": "01",
+          "label": "童言单页",
+          "pageType": "详情页",
+          "image": "assets/inspiration/p-pb-tree-dancing/01.jpg"
+        }
+      ],
+      "pictureBookRef": {
+        "styleMaterial": [
+          "暖米色纸底，彩铅平涂为主，叠淡彩水彩，颗粒感明显",
+          "线条稚拙、略带抖动，像孩子视角里的手绘",
+          "树冠用短线排出叶脉纹理，树干用竖向彩铅笔触表现树皮",
+          "整体偏灰绿、米棕的低饱和自然色，温柔不刺眼"
+        ],
+        "palette": [
+          {
+            "role": "纸底色",
+            "hex": "#F1E8D5",
+            "name": "暖米纸"
+          },
+          {
+            "role": "主色",
+            "hex": "#A3C19A",
+            "name": "灰豆绿"
+          },
+          {
+            "role": "辅助色",
+            "hex": "#DAB89D",
+            "name": "浅木棕"
+          },
+          {
+            "role": "点缀色",
+            "hex": "#C9D6E3",
+            "name": "淡蓝灰"
+          },
+          {
+            "role": "文字色",
+            "hex": "#7E9A78",
+            "name": "草木绿"
+          }
+        ],
+        "composition": [
+          "竖版单页，画面主体在上半部，下方约四分之一留白放两行短句",
+          "大树居中偏右，孩子在左下角抬头指向，形成从左到右、从下到上的视线引导",
+          "飘落的叶子和风线把视线引向右上的小云朵，暗示风的方向",
+          "底部一小片草地轻轻收边，留白干净"
+        ],
+        "topicIdeas": [
+          "童言童语纪念页：把孩子说过的一句可爱的话画成绘本页，适合做定制礼物",
+          "自然观察小书：风、雨、云、落叶等自然现象，配合孩子的提问句式",
+          "亲子户外 / 徒步主题：和爸爸妈妈一起发现身边的小美好"
+        ],
+        "stylePrompt": "single-page children's picture book illustration, colored-pencil fill with light watercolor tint on warm beige textured paper, visible colored-pencil grain, naive slightly wobbly hand-drawn lines, muted grey-green and soft wood-brown natural palette, gentle poetic mood, main scene in the upper two thirds with a small figure seen from behind pointing upward, floating leaves and curved wind lines suggesting motion, generous clean empty space in the lower quarter for a short caption, small grass patch at the base, no text"
+      }
     }
   ],
   "screenSchema": "screens 为逐屏数组：no 编号、label 页面名称、pageType 页面类型（取 taxonomy.pageTypes）、image 单屏图路径（可选）。split=false 表示原稿为倾斜/重叠样机，未拆单屏，画廊只展示整套高清图，screens 仍记录每屏的名称与页面类型。"

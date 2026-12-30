@@ -146,6 +146,38 @@
     renderDeletedBtn();
   }
 
+  /* 儿童绘本与插画：审美与选题参考表（仅当条目带 pictureBookRef 时展示） */
+  function pbList(arr) { return '<ul class="notes">' + (arr || []).map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul>"; }
+  function pictureBookBlocks(it) {
+    var ref = it.pictureBookRef; if (!ref) return "";
+    var pal = (ref.palette || []).map(function (c) {
+      return '<span class="swatch pb-swatch" title="' + esc(c.role + " · " + c.name + " " + c.hex) + '"><i style="background:' + esc(c.hex) + '"></i><span class="pb-role">' + esc(c.role) + '</span><span>' + esc(c.name) + '</span><span class="pb-hex">' + esc(c.hex) + "</span></span>";
+    }).join("");
+    return '<div class="pb-ref">' +
+      '<p class="pb-head">审美与选题参考表</p>' +
+      '<div class="gblock"><p class="block-title">① 画风与材质</p>' + pbList(ref.styleMaterial) + "</div>" +
+      '<div class="gblock"><p class="block-title">② 配色拆解</p><div class="swatches pb-palette">' + pal + "</div></div>" +
+      '<div class="gblock"><p class="block-title">③ 构图与留白亮点</p>' + pbList(ref.composition) + "</div>" +
+      '<div class="gblock"><p class="block-title">④ 可转化选题灵感</p>' + pbList(ref.topicIdeas) + "</div>" +
+      '<div class="gblock pb-prompt"><div class="pb-prompt-top"><p class="block-title">⑤ 可复用风格词 · Style Prompt</p><button type="button" class="pb-copy" data-copy-style="' + esc(it.id) + '">' + ICON.copy + "<span>复制风格词</span></button></div>" +
+        '<p class="pb-prompt-text">' + esc(ref.stylePrompt) + "</p>" +
+        '<p class="pb-note">只提炼画风、材质、色调与构图规律，不包含原画中的角色、文字或版权元素；请替换成自己的原创主角和故事。</p></div>' +
+      "</div>";
+  }
+  function copyStylePrompt(id) {
+    var it = DATA.insp.items.filter(function (x) { return x.id === id; })[0];
+    var text = it && it.pictureBookRef && it.pictureBookRef.stylePrompt;
+    if (!text) return;
+    function fallback() {
+      var ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta); toast(ok ? "已复制风格词" : "复制失败，请长按选中风格词复制");
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { toast("已复制风格词"); }, fallback);
+    else fallback();
+  }
+
   /* ---------- gallery modal ---------- */
   function openInsp(id) {
     var it = DATA.insp.items.filter(function (x) { return x.id === id; })[0]; if (!it) return;
@@ -177,8 +209,9 @@
         screenList +
         '<div class="gblock"><p class="block-title">配色</p><div class="swatches">' + sw + "</div></div>" +
         '<div class="gblock"><p class="block-title">设计拆解</p><ul class="notes">' + it.notes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul></div>" +
+        pictureBookBlocks(it) +
         (it.styles.length ? '<div class="gblock"><p class="block-title">风格</p><div class="tags">' + it.styles.map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div></div>" : "") +
-        '<div class="gfoot"><a class="src-link" href="' + esc(it.sourceUrl) + '" target="_blank" rel="noopener">' + ICON.ext + "来源 · " + esc(it.source) + "</a></div>" +
+        '<div class="gfoot">' + (it.sourceUrl ? '<a class="src-link" href="' + esc(it.sourceUrl) + '" target="_blank" rel="noopener">' + ICON.ext + "来源 · " + esc(it.source) + "</a>" : '<span class="src-link">' + "来源 · " + esc(it.source) + "</span>") + "</div>" +
       "</aside></div>";
   }
   function gstep(d) { if (!gal) return; gal.idx = (gal.idx + d + gal.pages.length) % gal.pages.length; gal.zoom = false; renderGallery(); }
@@ -478,7 +511,7 @@
   /* ---------- events ---------- */
   document.addEventListener("click", function (e) {
     if (e.target.closest && e.target.closest(".comp-dir-card a")) return;
-    var t = e.target.closest("[data-cg-style],[data-cg-spec],[data-cg-page],[data-cg-seg],[data-cg-tab],[data-cg-chip],[data-cg-toast],[data-cg-modal],[data-cg-close],[data-cg-confirm],[data-cg-reset],[data-cg-copy],[data-cscene],[data-comp-open],[data-cm-close],[data-tab],[data-res],[data-del],[data-restore],[data-restore-all],[data-copy-del],[data-svg],#deleted-btn,[data-cat],[data-fold],[data-node],[data-group],[data-child],[data-istyle],[data-iscene],[data-id],[data-doc],[data-hex],[data-copy-icon],[data-copy-md],[data-copy-ref],[data-close],[data-gidx],[data-gstep],#gcanvas,#drawer-btn,#side-close,#side-backdrop,#insp-reset");
+    var t = e.target.closest("[data-cg-style],[data-cg-spec],[data-cg-page],[data-cg-seg],[data-cg-tab],[data-cg-chip],[data-cg-toast],[data-cg-modal],[data-cg-close],[data-cg-confirm],[data-cg-reset],[data-cg-copy],[data-cscene],[data-comp-open],[data-cm-close],[data-tab],[data-res],[data-del],[data-restore],[data-restore-all],[data-copy-del],[data-svg],#deleted-btn,[data-cat],[data-fold],[data-node],[data-group],[data-child],[data-istyle],[data-iscene],[data-id],[data-doc],[data-hex],[data-copy-icon],[data-copy-md],[data-copy-ref],[data-copy-style],[data-close],[data-gidx],[data-gstep],#gcanvas,#drawer-btn,#side-close,#side-backdrop,#insp-reset");
     if (!t) return;
     var ds = t.dataset;
     if (ds.del) { e.stopPropagation(); return deleteItem(ds.del); }
@@ -523,6 +556,7 @@
     if (t.hasAttribute("data-copy-code")) { var pre = t.parentNode.querySelector("pre"); return copy(pre.textContent, "\u5df2\u590d\u5236\u8fd9\u6bb5\u8bdd\u672f"); }
     if (ds.copyMd) { var d = DATA.docs.docs.filter(function (x) { return x.id === ds.copyMd; })[0]; return copy(d.content, "已复制 Markdown"); }
     if (ds.copyRef) { var it = DATA.insp.items.filter(function (x) { return x.id === ds.copyRef; })[0]; return copy("参考图：" + it.title + "（" + it.subtitle + "）\n来源：" + it.sourceUrl + "\n配色：" + it.colors.join(" / ") + "\n借鉴点：\n- " + it.notes.join("\n- "), "已复制参考说明"); }
+    if (ds.copyStyle) return copyStylePrompt(ds.copyStyle);
     if (t.hasAttribute("data-close")) return closeModal();
     if (t.id === "insp-reset") { state.cat = "all"; state.group = null; state.child = null; state.page = null; state.style = null; state.q = ""; $("#search").value = ""; return renderInsp(); }
   });
@@ -548,7 +582,7 @@
   });
   window.addEventListener("hashchange", function () { setTab(location.hash.slice(1)); });
 
-  Promise.all(["data/inspiration.json", "data/icons.json", "data/docs.json", "data/components.json"].map(function (u) { return fetch(u + "?v=20261228v3", { cache: "no-cache" }).then(function (r) { return r.json(); }); }))
+  Promise.all(["data/inspiration.json", "data/icons.json", "data/docs.json", "data/components.json"].map(function (u) { return fetch(u + "?v=20261230v1", { cache: "no-cache" }).then(function (r) { return r.json(); }); }))
     .then(function (r) {
       DATA.insp = r[0]; DATA.icons = r[1]; DATA.docs = r[2]; DATA.comps = r[3];
       $("#updated").textContent = "最近更新：" + DATA.insp.updatedAt;

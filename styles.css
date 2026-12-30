@@ -700,3 +700,18 @@ body{background-color:var(--bg);background-image:
 .gthumbs .gthumb .gthumb-img{width:100%;max-width:100%;box-sizing:border-box}
 .gthumbs .gthumb .gthumb-lb{display:block;width:100%;max-width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;box-sizing:border-box}
 @media (max-width:640px){.gthumbs .gthumb{flex-basis:88px;width:88px;max-width:88px}}
+
+/* 儿童绘本与插画：审美与选题参考表 */
+.pb-ref{display:flex;flex-direction:column;gap:16px;padding:16px 14px;border:1px solid #EADFC9;border-radius:14px;background:linear-gradient(180deg,#FFFBF2,#FDF8EE)}
+.pb-head{margin:0;font-size:14px;font-weight:700;color:#6B5436;letter-spacing:.02em}
+.pb-palette .pb-swatch{width:78px;cursor:default}
+.pb-swatch .pb-role{font-family:inherit;font-size:10.5px;color:#8A7456;padding:5px 2px 0;line-height:1.3}
+.pb-swatch span:not(.pb-role){padding:1px 2px 0}
+.pb-swatch .pb-hex{font-size:10px;color:#8B8F96;padding-bottom:5px}
+.pb-prompt-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.pb-prompt-top .block-title{margin:0}
+.pb-copy{flex:none;display:inline-flex;align-items:center;gap:5px;border:1px solid #D9C7A6;background:#fff;color:#6B5436;border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer}
+.pb-copy:hover{background:#FBF1DE;border-color:#C9B083}
+.pb-copy svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pb-prompt-text{margin:0;padding:10px 12px;border-radius:10px;background:#fff;border:1px dashed #E2D3B6;font-family:var(--mono);font-size:12px;line-height:1.6;color:#3E3A33;user-select:text;-webkit-user-select:text;word-break:break-word}
+.pb-note{margin:8px 0 0;font-size:11.5px;line-height:1.55;color:#8A7456}
