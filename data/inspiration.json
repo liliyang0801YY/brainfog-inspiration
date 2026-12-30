@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-28",
+  "updatedAt": "2026-12-30",
   "taxonomy": {
     "categories": [
       {
@@ -72,6 +72,9 @@
           },
           {
             "name": "社媒配图"
+          },
+          {
+            "name": "儿童绘本与插画"
           }
         ]
       }
