@@ -119,6 +119,176 @@
   },
   "items": [
     {
+      "id": "b-lumis-ai-workspace",
+      "title": "Lumis 浅色 AI 指令工作台",
+      "subtitle": "暖白编辑感衬线问候 · 像素进度条 KPI 与 AI 活动洞察面板",
+      "category": "B",
+      "group": "AI 产品与工作台",
+      "platform": "Web",
+      "isFullSet": false,
+      "split": true,
+      "styles": [
+        "奶油暖色",
+        "极简黑白"
+      ],
+      "colors": [
+        "#F7F6F3",
+        "#FFFFFF",
+        "#1F242B",
+        "#4B86E8"
+      ],
+      "notes": [
+        "主画布采用温润米白底色配纯白卡片，顶栏问候用衬线体拉开呼吸感，完全摆脱传统 B 端冷灰工具感。",
+        "四张 KPI 卡片以细密彩色像素刻度条替代笨重进度条，轻量呈现增长趋势与准确度指标。",
+        "下方左右分栏将 AI 活动流（带 AI Drafted / Summary 状态标签）与 Lumis Insight 行动建议卡片清晰区隔，信息密度高却极易扫读。"
+      ],
+      "tags": [
+        "AI工作台",
+        "浅色SaaS",
+        "指令中心",
+        "编辑感排版"
+      ],
+      "image": "assets/inspiration/b-lumis-ai-workspace/01.jpg",
+      "screens": [
+        {
+          "no": "01",
+          "label": "AI 指令工作台",
+          "pageType": "数据总览",
+          "image": "assets/inspiration/b-lumis-ai-workspace/01.jpg"
+        }
+      ],
+      "source": "Dribbble / Gr8r Studio",
+      "sourceUrl": "https://dribbble.com/shots/27518106-Lumis-AI-command-center-workspace-dashboard-UI",
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "c-nixtio-ai-meeting",
+      "title": "Nixtio AI 会议助手移动端",
+      "subtitle": "实时转写音频轴 · 视频录制字幕 · AI 拆解会议任务三屏",
+      "category": "C",
+      "group": "AI 交互",
+      "platform": "移动端",
+      "isFullSet": true,
+      "split": false,
+      "styles": [
+        "极简黑白",
+        "弥散渐变"
+      ],
+      "colors": [
+        "#F5F7FA",
+        "#2563EB",
+        "#1E2229",
+        "#E5C69F"
+      ],
+      "notes": [
+        "转写屏用黑灰字重区分当前焦点句与历史发言，句末直接嵌入蓝色 Analyze with AI 胶囊触发追问，底部深色波形轴可精准拖拽定位。",
+        "录制屏将状态胶囊置顶、实时字幕叠放于视频下半区，底部深色毛玻璃操作栏克制不抢画面主体。",
+        "AI 任务拆解屏以剔透流体光环作为思考态主视觉，正文中直接内嵌参会人头像与任务标签，底部深色输入框形成视觉锚点。"
+      ],
+      "tags": [
+        "AI会议",
+        "语音转写",
+        "任务拆解",
+        "三屏拆解"
+      ],
+      "image": "assets/inspiration/c-nixtio-ai-meeting.jpg",
+      "screens": [
+        {
+          "no": "01",
+          "label": "会议转写轴",
+          "pageType": "详情页"
+        },
+        {
+          "no": "02",
+          "label": "录制实时字幕",
+          "pageType": "播放器"
+        },
+        {
+          "no": "03",
+          "label": "AI 任务拆解",
+          "pageType": "首页"
+        }
+      ],
+      "source": "Dribbble / Nixtio",
+      "sourceUrl": "https://dribbble.com/shots/27389276-AI-Meeting-Assistant-Mobile-App-UI",
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "p-luso-water-packaging",
+      "title": "Luso 葡萄牙矿泉水品牌与礼盒包装",
+      "subtitle": "钴蓝玻璃瓶身 · 浮雕水神徽标 · 175 周年烫红礼盒 · 葡式瓷砖杯垫",
+      "category": "P",
+      "group": "包装与物料",
+      "subgroups": [],
+      "platform": "平面",
+      "isFullSet": true,
+      "split": true,
+      "styles": [
+        "活力撞色",
+        "产品展示"
+      ],
+      "colors": [
+        "#0D2499",
+        "#E11D2E",
+        "#F5F4EE",
+        "#1A32B8"
+      ],
+      "notes": [
+        "以葡萄牙 1852 年历史水神徽标为核心资产，通过高饱和钴蓝、朱红与米白三色撞出极具辨识度的地中海典雅气质。",
+        "透明玻璃瓶身下段压印立体水神浮雕，搭配盾形白底红字酒标，在光影折射下呈现出高级的器物工艺感。",
+        "175 周年限定礼盒综合运用白色立体激凸、金属红烫金大字号 1852 与暗纹建筑线条，并延展至马赛克地砖与蓝白瓷砖杯垫，整套物料完成度极高。"
+      ],
+      "tags": [
+        "饮品包装",
+        "玻璃瓶浮雕",
+        "周年礼盒",
+        "品牌VI",
+        "烫金激凸"
+      ],
+      "image": "assets/inspiration/p-luso-water-packaging/01.jpg",
+      "screens": [
+        {
+          "no": "01",
+          "label": "玻璃瓶主视觉",
+          "pageType": "首页",
+          "image": "assets/inspiration/p-luso-water-packaging/01.jpg"
+        },
+        {
+          "no": "02",
+          "label": "瓶身玻璃浮雕",
+          "pageType": "详情页",
+          "image": "assets/inspiration/p-luso-water-packaging/02.jpg"
+        },
+        {
+          "no": "03",
+          "label": "周年浮雕礼盒",
+          "pageType": "详情页",
+          "image": "assets/inspiration/p-luso-water-packaging/03.jpg"
+        },
+        {
+          "no": "04",
+          "label": "礼盒叠放实拍",
+          "pageType": "详情页",
+          "image": "assets/inspiration/p-luso-water-packaging/04.jpg"
+        },
+        {
+          "no": "05",
+          "label": "马赛克砖标识",
+          "pageType": "详情页",
+          "image": "assets/inspiration/p-luso-water-packaging/05.jpg"
+        },
+        {
+          "no": "06",
+          "label": "玻璃杯与杯垫",
+          "pageType": "详情页",
+          "image": "assets/inspiration/p-luso-water-packaging/06.jpg"
+        }
+      ],
+      "source": "Bulletproof / BP&O",
+      "sourceUrl": "https://bpando.org/2026/12/31/bulletproof-luso-portuguese-water-brand-heritage-topless-classy/",
+      "addedAt": "2027-01-01"
+    },
+    {
       "id": "b-leonand-revenue-bi",
       "title": "LeonAnd 极简数据叙事总览",
       "subtitle": "克制留白与编辑感标题层级 · 柔和灰蓝卡片与线性增长图",
