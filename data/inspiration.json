@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-30",
+  "updatedAt": "2027-01-01",
   "taxonomy": {
     "categories": [
       {
@@ -3292,6 +3292,282 @@
           "亲子户外 / 徒步主题：和爸爸妈妈一起发现身边的小美好"
         ],
         "stylePrompt": "single-page children's picture book illustration, colored-pencil fill with light watercolor tint on warm beige textured paper, visible colored-pencil grain, naive slightly wobbly hand-drawn lines, muted grey-green and soft wood-brown natural palette, gentle poetic mood, main scene in the upper two thirds with a small figure seen from behind pointing upward, floating leaves and curved wind lines suggesting motion, generous clean empty space in the lower quarter for a short caption, small grass patch at the base, no text"
+      }
+    },
+    {
+      "id": "p-pb-pool-jihyeon-lee",
+      "title": "《泳池》（Pool）水下奇遇插画",
+      "subtitle": "彩铅颗粒 + 细腻铅笔素描 · 泳镜里的鱼群倒影 · 诗意无字绘本",
+      "category": "P",
+      "group": "儿童绘本与插画",
+      "platform": "平面",
+      "isFullSet": false,
+      "split": true,
+      "styles": [
+        "奶油暖色"
+      ],
+      "colors": [
+        "#FAF9EE",
+        "#D2E7E8",
+        "#62A6C2",
+        "#D4746A",
+        "#998D8C"
+      ],
+      "notes": [
+        "用大特写泳镜做「画中画」取景框，把安静的水下幻想世界直接装进孩子的视野里。",
+        "通篇克制在铅笔灰、浅水蓝和一抹珊瑚红，低饱和底色里用小面积红蓝点亮视觉焦点。",
+        "粗纹纸上的彩铅排线自带空气感与浮力，无需重色就能画出水波荡漾的呼吸感。"
+      ],
+      "source": "Picturebook Makers · JiHyeon Lee",
+      "sourceUrl": "https://blog.picturebookmakers.com/post/jihyeon-lee",
+      "image": "assets/inspiration/p-pb-pool-jihyeon-lee.jpg",
+      "addedAt": "2027-01-01",
+      "tags": [
+        "儿童绘本",
+        "彩铅",
+        "铅笔素描",
+        "无字绘本",
+        "诗意",
+        "想象力"
+      ],
+      "screens": [
+        {
+          "no": "01",
+          "label": "泳镜倒影跨页",
+          "pageType": "详情页",
+          "image": "assets/inspiration/p-pb-pool-jihyeon-lee/01.jpg"
+        }
+      ],
+      "pictureBookRef": {
+        "styleMaterial": [
+          "冷压粗纹暖白纸底，以细腻石墨铅笔塑造人物轮廓与柔和明暗，颗粒感清晰自然",
+          "背景与小鱼采用彩铅轻扫排线，保留纸纹透气孔隙，营造轻盈的水下悬浮质感",
+          "线条纤细克制、无生硬黑边，局部加深泳镜框作为全画最稳的视觉锚点",
+          "全画以极简灰蓝配少量珊瑚红点缀，安静、治愈且富有诗意"
+        ],
+        "palette": [
+          {
+            "role": "纸底色",
+            "hex": "#FAF9EE",
+            "name": "暖米白纸"
+          },
+          {
+            "role": "主色",
+            "hex": "#D2E7E8",
+            "name": "水雾浅蓝"
+          },
+          {
+            "role": "辅助色",
+            "hex": "#62A6C2",
+            "name": "彩铅海蓝"
+          },
+          {
+            "role": "点缀色",
+            "hex": "#D4746A",
+            "name": "珊瑚红"
+          },
+          {
+            "role": "线条色",
+            "hex": "#998D8C",
+            "name": "暖铅笔灰"
+          }
+        ],
+        "composition": [
+          "极近景正面大特写，以人物额头与圆框泳镜占据画面中心，形成强烈沉浸感",
+          "两片镜片作为天然「画中画」视窗，镜内倒影与镜外游动的小生物内外呼应",
+          "右侧预留透气水波空间，让鱼群沿斜向动势游出画框，制造翻页悬念",
+          "顶部与左右边缘留出松弛浅蓝底色，视觉焦点稳稳锁在双眼位置"
+        ],
+        "topicIdeas": [
+          "克服新事物恐惧：第一次下水、第一次上幼儿园或第一次尝试新运动时的内心转变",
+          "孩子的专注力与想象力：安静观察水花、影子或窗外世界时看到的奇妙小宇宙",
+          "害羞宝宝交朋友：在嘈杂人群之外，找到和自己同频的安静小伙伴"
+        ],
+        "stylePrompt": "poetic children's picture book illustration on warm off-white textured paper, delicate graphite pencil shading paired with airy colored-pencil hatching, visible paper grain, ultra-minimalist palette of soft pale aqua, muted sky blue, warm pencil grey, and tiny coral-red accents, close-up symmetrical framing with circular lens-like focal windows creating a picture-in-picture visual story, gentle whimsical floating motifs moving diagonally toward the right edge, soft breathing margins, quiet dreamy mood, no text"
+      }
+    },
+    {
+      "id": "p-pb-the-guest-carol-law",
+      "title": "《The Guest》冬日雪林绘本插画",
+      "subtitle": "透明水彩 + 彩铅叠画 · 树枝前景框景 · 温暖童趣冬日叙事",
+      "category": "P",
+      "group": "儿童绘本与插画",
+      "platform": "平面",
+      "isFullSet": false,
+      "split": true,
+      "styles": [
+        "奶油暖色"
+      ],
+      "colors": [
+        "#EEF9F9",
+        "#C2DCCA",
+        "#CEA147",
+        "#BD793A",
+        "#5D4D33"
+      ],
+      "notes": [
+        "前景粗壮的暖赭色树枝与圆眼小鸟构成天然画框，把读者带入「枝头偷看」的童趣视角。",
+        "远景用淡薄荷蓝绿水彩湿画法晕出朦胧冬林，和前景实画的枝干拉开清透的空间层次。",
+        "大面积冷调雪白中，用鹅黄与焦糖橘外套点亮奔跑的孩童，冷暖对比温柔又抓眼。"
+      ],
+      "source": "AOI World Illustration Awards 2024 · Carol Law",
+      "sourceUrl": "https://theaoi.com/wia/carol-law-the-guest/",
+      "image": "assets/inspiration/p-pb-the-guest-carol-law.jpg",
+      "addedAt": "2027-01-01",
+      "tags": [
+        "儿童绘本",
+        "水彩",
+        "彩铅",
+        "前景框景",
+        "季节自然",
+        "AOI插画奖"
+      ],
+      "screens": [
+        {
+          "no": "01",
+          "label": "雪林相遇单页",
+          "pageType": "详情页",
+          "image": "assets/inspiration/p-pb-the-guest-carol-law/01.jpg"
+        }
+      ],
+      "pictureBookRef": {
+        "styleMaterial": [
+          "传统透明水彩打底并保留自然笔触与水痕，局部以彩铅勾勒枝叶细节与人物表情",
+          "远景树林采用大量清水稀释的湿画法，边缘虚化出冬日薄雾般的空气透视",
+          "积雪部分巧妙利用纸面留白，仅在边缘轻扫浅蓝绿阴影，干净通透不发脏",
+          "手绘笔触松弛自然、带童书特有的拙朴节奏，冷暖色调过渡柔和"
+        ],
+        "palette": [
+          {
+            "role": "纸底色",
+            "hex": "#EEF9F9",
+            "name": "雪雾浅白"
+          },
+          {
+            "role": "主色",
+            "hex": "#C2DCCA",
+            "name": "薄荷冬雪绿"
+          },
+          {
+            "role": "辅助色",
+            "hex": "#CEA147",
+            "name": "暖赭树干黄"
+          },
+          {
+            "role": "点缀色",
+            "hex": "#BD793A",
+            "name": "焦糖橘棕"
+          },
+          {
+            "role": "暗部色",
+            "hex": "#5D4D33",
+            "name": "深褐羽色"
+          }
+        ],
+        "composition": [
+          "经典三层景深构图：前景大树枝与观察视角的小动物、中景奔跑的小人物、远景虚化森林",
+          "横向交错的雪枝在画面中段自然围出水平条状「舞台」，引导视线从左向右追踪动作",
+          "左下与右上厚重枝干形成对角平衡，中部大面积雪白留白让主体人物一目了然",
+          "底部点缀零星嫩绿小灌木，打破大块冷白的沉闷并增强户外生机"
+        ],
+        "topicIdeas": [
+          "善意与分享主题：迎接陌生新朋友、冬天里互相帮忙的暖心小故事",
+          "亲子季节观察与户外徒步：走进森林观察小鸟、树枝、脚印和四季变化",
+          "换位思考迷你绘本：借树上小鸟或小动物的眼睛，看孩子一天的可爱举动"
+        ],
+        "stylePrompt": "traditional watercolor and colored-pencil children's picture book illustration, translucent layered watercolor washes with visible organic brushstrokes and soft wet-on-wet misty background, untouched white paper preserved for snow highlights, cool pale mint-green and icy white forest backdrop contrasted with warm ochre branches, caramel-orange and mustard accents, deep warm brown foreground focal silhouette, layered three-plane framing where foreground branches form a natural window around small lively figures in the midground, gentle storybook warmth, no text"
+      }
+    },
+    {
+      "id": "p-pb-brown-hat-girl-chihiro",
+      "title": "《戴深棕色帽子的少女》水彩绘本原画",
+      "subtitle": "日式淡彩水彩晕染 + 极简大留白 · 浅灰蜡笔轮廓 · 经典童心肖像",
+      "category": "P",
+      "group": "儿童绘本与插画",
+      "platform": "平面",
+      "isFullSet": false,
+      "split": true,
+      "styles": [
+        "奶油暖色"
+      ],
+      "colors": [
+        "#FFFFFF",
+        "#584143",
+        "#E7E3CB",
+        "#6D243C",
+        "#9F9991"
+      ],
+      "notes": [
+        "超过七成画面纯白留白，仅在中央轻落人物剪影，把情绪与呼吸感放到最大。",
+        "外套几乎不涂色，只用松散的银灰蜡笔虚线勾出蓬松轮廓，虚实对比极具东方水墨意境。",
+        "深茶色帽子、浅暖颊红与一抹酒红手套形成三角重色节奏，极少笔墨却神态生动。"
+      ],
+      "source": "岩崎知弘美术馆 · Chihiro Art Museum",
+      "sourceUrl": "https://chihiro.jp/en/chihiro/works/",
+      "image": "assets/inspiration/p-pb-brown-hat-girl-chihiro.jpg",
+      "addedAt": "2027-01-01",
+      "tags": [
+        "儿童绘本",
+        "淡彩水彩",
+        "大留白",
+        "蜡笔线条",
+        "日系绘本",
+        "人物神态"
+      ],
+      "screens": [
+        {
+          "no": "01",
+          "label": "经典水彩原画",
+          "pageType": "详情页",
+          "image": "assets/inspiration/p-pb-brown-hat-girl-chihiro/01.jpg"
+        }
+      ],
+      "pictureBookRef": {
+        "styleMaterial": [
+          "日式水彩湿画晕染（にじみ）技法，深茶与酒红在水润纸面上自然洇开柔和边缘",
+          "人物白色衣着留白不填色，仅用断续、轻盈的银灰色蜡笔或炭铅细线暗示织物质感",
+          "面部肤色与双颊用极淡暖米色和粉红水彩轻轻点染，清透娇嫩、毫不厚重",
+          "整幅画极度克制，以「画得少、留得空」传递安静温柔的童年情绪"
+        ],
+        "palette": [
+          {
+            "role": "纸底色",
+            "hex": "#FFFFFF",
+            "name": "纯白大留白"
+          },
+          {
+            "role": "主色",
+            "hex": "#584143",
+            "name": "焦茶水彩棕"
+          },
+          {
+            "role": "辅助色",
+            "hex": "#E7E3CB",
+            "name": "浅暖肤米"
+          },
+          {
+            "role": "点缀色",
+            "hex": "#6D243C",
+            "name": "酒红点染"
+          },
+          {
+            "role": "线条色",
+            "hex": "#9F9991",
+            "name": "银灰蜡笔线"
+          }
+        ],
+        "composition": [
+          "极致中心留白构图，主体人物居于画面中轴，四周大面积纯白留出充裕呼吸感与排版位",
+          "上（深色帽檐）、中（酒红焦块）、下（深色鞋履）三处重色纵向呼应，稳住轻盈画面",
+          "中段衣身以极浅断续线条留白，让观众视线自然聚焦到清澈的眼神与微红脸颊",
+          "非常适合直接延展为绘本封面、扉页或单句金句页，留白区可轻松置入标题与童言文字"
+        ],
+        "topicIdeas": [
+          "入园 / 开学新体验：第一次穿上漂亮衣服去新学校、既紧张又充满好奇的心情绘本",
+          "情绪感知单页书：害羞、期待、安静等待等微妙儿童情绪的极简肖像表达",
+          "亲子成长纪念封面：用大留白淡彩风格制作宝宝成长小书封面与扉页"
+        ],
+        "stylePrompt": "Japanese poetic children's book watercolor illustration on expansive pure white paper, over 70 percent clean empty negative space, delicate wet-on-wet translucent watercolor blooms in deep sepia brown and muted wine-burgundy paired with pale warm cream washes and faint blush tint, clothing rendered purely as airy broken silver-grey dry crayon contour lines leaving the paper white inside, centered vertical figure rhythm anchored by three small dark watercolor accents top-middle-bottom, tender nostalgic innocence, minimal brushstrokes, no text"
       }
     }
   ],
